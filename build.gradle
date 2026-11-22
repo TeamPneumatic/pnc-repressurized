@@ -144,6 +144,12 @@ neoForge {
 			jvmArgument("-Xmx4G")
 			gameDirectory = project.file('runs/server')
 		}
+		// runs the in-world tests in common/gametest and exits; ./gradlew runGameTestServer
+		gameTestServer {
+			type = "gameTestServer"
+			jvmArgument("-Xmx4G")
+			gameDirectory = project.file('runs/gametest')
+		}
 	}
 
 	mods {

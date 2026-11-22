@@ -33,6 +33,7 @@ import me.desht.pneumaticcraft.common.event.MiscEventHandler;
 import me.desht.pneumaticcraft.common.event.PneumaticArmorHandler;
 import me.desht.pneumaticcraft.common.event.UniversalSensorHandler;
 import me.desht.pneumaticcraft.common.fluid.FluidSetup;
+import me.desht.pneumaticcraft.common.gametest.PNCGameTests;
 import me.desht.pneumaticcraft.common.hacking.HackEventListener;
 import me.desht.pneumaticcraft.common.hacking.HackManager;
 import me.desht.pneumaticcraft.common.heat.behaviour.HeatBehaviourManager;
@@ -138,6 +139,7 @@ public class PneumaticCraftRepressurized {
         ModParticleTypes.PARTICLES.register(modBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modBus);
         ModConditionSerializers.CONDITIONS.register(modBus);
+        PNCGameTests.register(modBus);
         ModIngredientTypes.INGREDIENT_TYPES.register(modBus);
         ModRecipeTypes.RECIPE_TYPES.register(modBus);
         ModVillagers.POI.register(modBus);
