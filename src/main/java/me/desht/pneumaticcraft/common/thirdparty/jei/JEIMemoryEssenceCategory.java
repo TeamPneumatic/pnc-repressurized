@@ -37,7 +37,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -58,11 +58,11 @@ public class JEIMemoryEssenceCategory extends AbstractPNCCategory<JEIMemoryEssen
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, MemoryEssenceRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 54, 29)
-                .addItemStack(recipe.input1)
+                .add(recipe.input1)
                 .addRichTooltipCallback(new Tooltip(recipe, 0));
         if (!recipe.input2.isEmpty()) {
             builder.addSlot(RecipeIngredientRole.INPUT, 76, 29)
-                    .addItemStack(recipe.input2)
+                    .add(recipe.input2)
                     .addRichTooltipCallback(new Tooltip(recipe, 1));
         }
         builder.addSlot(RecipeIngredientRole.OUTPUT, 112, 29)
@@ -70,12 +70,13 @@ public class JEIMemoryEssenceCategory extends AbstractPNCCategory<JEIMemoryEssen
     }
 
     @Override
-    public void draw(MemoryEssenceRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(MemoryEssenceRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
         Font fr = Minecraft.getInstance().font;
         int ratio = XPFluidManager.getInstance().getXPRatio(ModFluids.MEMORY_ESSENCE.get());
         String s = "1 XP = " + ratio + " mB";
         int w = fr.width(s);
-        graphics.drawString(fr, s, (getBackground().getWidth() - w) / 2, 0, 0x404040, false);
+        graphics.text(fr, s, (getWidth() - w) / 2, 0, 0xFF404040, false);
     }
 
     private record Tooltip(MemoryEssenceRecipe recipe, int slot) implements IRecipeSlotRichTooltipCallback {

@@ -27,15 +27,15 @@ public class JEIElectroStaticGridCategory extends AbstractPNCCategory<JEIElectro
     }
 
     public static List<ElectrostaticGridRecipe> getAllRecipes() {
-        return BuiltInRegistries.BLOCK.getTag(PneumaticCraftTags.Blocks.ELECTROSTATIC_GRID).orElseThrow().stream()
+        return BuiltInRegistries.BLOCK.get(PneumaticCraftTags.Blocks.ELECTROSTATIC_GRID).orElseThrow().stream()
                 .map(h -> ElectrostaticGridRecipe.ofBlock(h.value()))
                 .toList();
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ElectrostaticGridRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.CATALYST, 1, 1).addItemStack(new ItemStack(ModBlocks.ELECTROSTATIC_COMPRESSOR));
-        builder.addSlot(RecipeIngredientRole.INPUT, 1, 19).addItemStack(recipe.input);
+        builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 1, 1).add(new ItemStack(ModBlocks.ELECTROSTATIC_COMPRESSOR));
+        builder.addSlot(RecipeIngredientRole.INPUT, 1, 19).add(recipe.input);
     }
 
     @Override

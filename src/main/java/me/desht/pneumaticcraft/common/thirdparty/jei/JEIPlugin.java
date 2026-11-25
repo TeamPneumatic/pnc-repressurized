@@ -45,7 +45,7 @@ import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.IRecipeManager;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.*;
 import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.runtime.IRecipesGui;
@@ -143,7 +143,7 @@ public class JEIPlugin implements IModPlugin {
         }
     }
 
-    private <T extends PneumaticCraftRecipe> void addRecipeType(IRecipeRegistration registration, PneumaticCraftRecipeType<T> type, RecipeType<T> recipeType) {
+    private <T extends PneumaticCraftRecipe> void addRecipeType(IRecipeRegistration registration, PneumaticCraftRecipeType<T> type, IRecipeType<T> recipeType) {
         registration.addRecipes(recipeType, ImmutableList.copyOf(type.allRecipes(Minecraft.getInstance().level)));
     }
 
@@ -158,24 +158,28 @@ public class JEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(new ItemStack(ModItems.AMADRON_TABLET.get()), RecipeTypes.AMADRON_TRADE);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.ASSEMBLY_CONTROLLER.get()), RecipeTypes.ASSEMBLY);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESSURE_CHAMBER_WALL.get()), RecipeTypes.PRESSURE_CHAMBER);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESSURE_CHAMBER_VALVE.get()), RecipeTypes.PRESSURE_CHAMBER);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESSURE_CHAMBER_INTERFACE.get()), RecipeTypes.PRESSURE_CHAMBER);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESSURE_CHAMBER_GLASS.get()), RecipeTypes.PRESSURE_CHAMBER);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.REFINERY.get()), RecipeTypes.REFINERY);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.REFINERY_OUTPUT.get()), RecipeTypes.REFINERY);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.THERMOPNEUMATIC_PROCESSING_PLANT.get()), RecipeTypes.THERMO_PLANT);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.UV_LIGHT_BOX.get()), RecipeTypes.UV_LIGHT_BOX);
-        registration.addRecipeCatalyst(new ItemStack(ModItems.HEAT_FRAME.get()), RecipeTypes.HEAT_FRAME_COOLING);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.ETCHING_TANK.get()), RecipeTypes.ETCHING_TANK);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.FLUID_MIXER.get()), RecipeTypes.FLUID_MIXER);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.SPAWNER_EXTRACTOR.get()), RecipeTypes.SPAWNER_EXTRACTION);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.HEAT_PIPE.get()), RecipeTypes.HEAT_PROPERTIES);
-        registration.addRecipeCatalyst(new ItemStack(ModItems.MEMORY_ESSENCE_BUCKET.get()), RecipeTypes.MEMORY_ESSENCE);
-        registration.addRecipeCatalyst(new ItemStack(Blocks.TNT), RecipeTypes.EXPLOSION_CRAFTING);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.ELECTROSTATIC_COMPRESSOR), RecipeTypes.ELECTRO_GRID);
+        registration.addCraftingStation(RecipeTypes.AMADRON_TRADE, ModItems.AMADRON_TABLET.get());
+        registration.addCraftingStation(RecipeTypes.ASSEMBLY, ModBlocks.ASSEMBLY_CONTROLLER.get());
+        registration.addCraftingStation(RecipeTypes.PRESSURE_CHAMBER,
+                ModBlocks.PRESSURE_CHAMBER_WALL.get(),
+                ModBlocks.PRESSURE_CHAMBER_VALVE.get(),
+                ModBlocks.PRESSURE_CHAMBER_INTERFACE.get(),
+                ModBlocks.PRESSURE_CHAMBER_GLASS.get()
+        );
+        registration.addCraftingStation(RecipeTypes.REFINERY,
+                ModBlocks.REFINERY.get(),
+                ModBlocks.REFINERY_OUTPUT.get()
+        );
+        registration.addCraftingStation(RecipeTypes.THERMO_PLANT, ModBlocks.THERMOPNEUMATIC_PROCESSING_PLANT.get());
+        registration.addCraftingStation(RecipeTypes.UV_LIGHT_BOX, ModBlocks.UV_LIGHT_BOX.get());
+        registration.addCraftingStation(RecipeTypes.HEAT_FRAME_COOLING, ModItems.HEAT_FRAME.get());
+        registration.addCraftingStation(RecipeTypes.ETCHING_TANK, ModBlocks.ETCHING_TANK.get());
+        registration.addCraftingStation(RecipeTypes.FLUID_MIXER, ModBlocks.FLUID_MIXER.get());
+        registration.addCraftingStation(RecipeTypes.SPAWNER_EXTRACTION, ModBlocks.SPAWNER_EXTRACTOR.get());
+        registration.addCraftingStation(RecipeTypes.HEAT_PROPERTIES, ModBlocks.HEAT_PIPE.get());
+        registration.addCraftingStation(RecipeTypes.MEMORY_ESSENCE, ModItems.MEMORY_ESSENCE_BUCKET.get());
+        registration.addCraftingStation(RecipeTypes.EXPLOSION_CRAFTING, Blocks.TNT);
+        registration.addCraftingStation(RecipeTypes.ELECTRO_GRID, ModBlocks.ELECTROSTATIC_COMPRESSOR);
     }
 
     @Override
@@ -227,11 +231,6 @@ public class JEIPlugin implements IModPlugin {
         public @Nullable Object getSubtypeData(ItemStack ingredient, UidContext context) {
             return PNCCapabilities.getAirHandler(ingredient).map(IAirHandler::getPressure).orElse(null);
         }
-
-        @Override
-        public String getLegacyStringSubtypeInfo(ItemStack ingredient, UidContext context) {
-            return "";
-        }
     }
 
     private enum exposureSubtypeInterpreter implements ISubtypeInterpreter<ItemStack> {
@@ -240,11 +239,6 @@ public class JEIPlugin implements IModPlugin {
         @Override
         public @Nullable Object getSubtypeData(ItemStack stack, UidContext context) {
             return UVLightBoxBlockEntity.getExposureProgress(stack);
-        }
-
-        @Override
-        public String getLegacyStringSubtypeInfo(ItemStack ingredient, UidContext context) {
-            return "";
         }
     }
 }

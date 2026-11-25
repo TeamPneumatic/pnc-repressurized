@@ -35,10 +35,9 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
@@ -75,28 +74,29 @@ public class JEIThermopneumaticProcessingPlantCategory extends AbstractPNCCatego
 
         if (inputAmount > 0) {
             builder.addSlot(RecipeIngredientRole.INPUT, 8, 3 + (64 - inH))
-                    .addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.getInputFluid().orElseThrow().getFluids()))
+                    .addIngredients(NeoForgeTypes.FLUID_STACK, Helpers.fluidStacks(recipe.getInputFluid().orElseThrow()))
                     .setFluidRenderer(inputAmount, false, 16, inH)
                     .setOverlay(Helpers.makeTankOverlay(inH), 0, 0);
         }
         if (recipe.getInputItem().isPresent()) {
             builder.addSlot(RecipeIngredientRole.INPUT, 33, 3)
-                    .addIngredients(recipe.getInputItem().get());
+                    .add(recipe.getInputItem().get());
         }
         if (outputAmount > 0) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 74, 3 + (64 - outH))
-                    .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getOutputFluid())
+                    .add(NeoForgeTypes.FLUID_STACK, recipe.getOutputFluid())
                     .setFluidRenderer(outputAmount, false, 16, outH)
                     .setOverlay(Helpers.makeTankOverlay(outH), 0, 0);
         }
         if (!recipe.getOutputItem().isEmpty()) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 48, 51)
-                    .addItemStack(recipe.getOutputItem());
+                    .add(recipe.getOutputItem());
         }
     }
 
     @Override
-    public void draw(ThermoPlantRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(ThermoPlantRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
         if (recipe.getRequiredPressure() != 0) {
             float pressure = recipe.getRequiredPressure() * ((float) tickTimer.getValue() / tickTimer.getMaxValue());
             PressureGaugeRenderer2D.drawPressureGauge(graphics, Minecraft.getInstance().font, -1,
@@ -108,7 +108,7 @@ public class JEIThermopneumaticProcessingPlantCategory extends AbstractPNCCatego
             WidgetTemperature w = tempWidgets.computeIfAbsent(recipe,
                     id -> WidgetTemperature.fromOperatingRange(100, 12, recipe.getOperatingTemperature()));
             w.setTemperature(w.getTotalRange().getMin() + (w.getTotalRange().getMax() - w.getTotalRange().getMin()) * tickTimer.getValue() / tickTimer.getMaxValue());
-            w.render(graphics, (int) mouseX, (int) mouseY, 0f);
+            w.extractRenderState(graphics, (int) mouseX, (int) mouseY, 0f);
         }
         progressBar.draw(graphics, 25, 20);
     }

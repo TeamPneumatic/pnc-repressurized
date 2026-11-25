@@ -31,11 +31,10 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
@@ -57,7 +56,7 @@ public class JEIRefineryCategory extends AbstractPNCCategory<RefineryRecipe> {
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RefineryRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 2, 10)
-                .addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.getInput().getFluids()))
+                .addIngredients(NeoForgeTypes.FLUID_STACK, Helpers.fluidStacks(recipe.getInput()))
                 .setFluidRenderer(recipe.getInput().amount(), true, 16, 64)
                 .setOverlay(Helpers.makeTankOverlay(64), 0, 0);
 
@@ -66,7 +65,7 @@ public class JEIRefineryCategory extends AbstractPNCCategory<RefineryRecipe> {
             int h = out.getAmount() * 64 / recipe.getInput().amount();
             int yOff = 64 - h;
             builder.addSlot(RecipeIngredientRole.OUTPUT, 69 + n * 20, 18 - n * 4 + yOff)
-                    .addIngredient(NeoForgeTypes.FLUID_STACK, out)
+                    .add(NeoForgeTypes.FLUID_STACK, out)
                     .setFluidRenderer(out.getAmount(), true, 16, h)
                     .setOverlay(Helpers.makeTankOverlay(h), 0, 0);
             n++;
@@ -74,11 +73,12 @@ public class JEIRefineryCategory extends AbstractPNCCategory<RefineryRecipe> {
     }
 
     @Override
-    public void draw(RefineryRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(RefineryRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
         WidgetTemperature w = tempWidgets.computeIfAbsent(recipe,
                 id -> WidgetTemperature.fromOperatingRange(26, 18, recipe.getOperatingTemp()));
         w.setTemperature(w.getTotalRange().getMin() + (w.getTotalRange().getMax() - w.getTotalRange().getMin()) * tickTimer.getValue() / tickTimer.getMaxValue());
-        w.renderWidget(graphics, (int)mouseX, (int)mouseY, 0f);
+        w.extractWidgetRenderState(graphics, (int)mouseX, (int)mouseY, 0f);
     }
 
     @Override

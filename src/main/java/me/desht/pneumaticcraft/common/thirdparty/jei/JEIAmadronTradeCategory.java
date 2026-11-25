@@ -33,7 +33,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -59,26 +59,27 @@ public class JEIAmadronTradeCategory extends AbstractPNCCategory<AmadronRecipe> 
     public void setRecipe(IRecipeLayoutBuilder builder, AmadronRecipe recipe, IFocusGroup focuses) {
         IRecipeSlotBuilder inputSlot = builder.addSlot(RecipeIngredientRole.INPUT, 6, 15);
         recipe.getInput().accept(
-                inputSlot::addItemStack,
-                fluidStack -> inputSlot.addIngredient(NeoForgeTypes.FLUID_STACK, fluidStack)
+                inputSlot::add,
+                fluidStack -> inputSlot.add(NeoForgeTypes.FLUID_STACK, fluidStack)
                         .setOverlay(new FluidTextOverlay(fluidStack), 0, 0)
         );
         IRecipeSlotBuilder outputSlot = builder.addSlot(RecipeIngredientRole.OUTPUT, 51, 15);
         recipe.getOutput().accept(
-                outputSlot::addItemStack,
-                fluidStack -> outputSlot.addIngredient(NeoForgeTypes.FLUID_STACK, fluidStack)
+                outputSlot::add,
+                fluidStack -> outputSlot.add(NeoForgeTypes.FLUID_STACK, fluidStack)
                         .setOverlay(new FluidTextOverlay(fluidStack), 0, 0)
         );
     }
 
     @Override
-    public void draw(AmadronRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(AmadronRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
         Font fr = Minecraft.getInstance().font;
-        int x = (getBackground().getWidth() - fr.width(recipe.getVendorName())) / 2;
+        int x = (getWidth() - fr.width(recipe.getVendorName())) / 2;
         if (recipe.isLocationLimited()) {
             limitedIcon.draw(graphics, 60, -4);
         }
-        graphics.drawString(fr, recipe.getVendorName(), x, 3, 0xFF404040, false);
+        graphics.text(fr, recipe.getVendorName(), x, 3, 0xFF404040, false);
     }
 
     @Override
@@ -106,9 +107,9 @@ public class JEIAmadronTradeCategory extends AbstractPNCCategory<AmadronRecipe> 
         }
 
         @Override
-        public void draw(GuiGraphics graphics, int x, int y) {
+        public void draw(GuiGraphicsExtractor graphics, int x, int y) {
             Font fr = Minecraft.getInstance().font;
-            graphics.drawString(fr, text, x + getWidth() - fr.width(text), y + getHeight() - fr.lineHeight, 0xFFFFFFFF, false);
+            graphics.text(fr, text, x + getWidth() - fr.width(text), y + getHeight() - fr.lineHeight, 0xFFFFFFFF, false);
         }
     }
 }

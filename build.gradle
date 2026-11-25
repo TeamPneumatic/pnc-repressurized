@@ -113,7 +113,7 @@ sourceSets {
 //  is not ported yet) is excluded from compilation; ThirdPartyManager doesn't load it
 def disabledIntegrations = [
 		'botania', 'coldsweat', 'computercraft', 'crafttweaker', 'create', 'curios', 'ffs', 'ftbteams',
-		'gamestages', 'immersiveengineering', 'jei', 'mekanism', 'patchouli', 'theoneprobe', 'waila'
+		'gamestages', 'immersiveengineering', 'mekanism', 'patchouli', 'theoneprobe', 'waila'
 ]
 sourceSets.main.java {
 	disabledIntegrations.each { exclude "me/desht/pneumaticcraft/common/thirdparty/${it}/**" }

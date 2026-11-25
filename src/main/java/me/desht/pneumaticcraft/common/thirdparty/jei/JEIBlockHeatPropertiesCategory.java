@@ -40,7 +40,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -48,6 +48,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag.Default;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -119,10 +120,10 @@ public class JEIBlockHeatPropertiesCategory extends AbstractPNCCategory<HeatProp
         for (int idx = 0; idx < 2; idx++) {
             if (!fluids.get(idx).isEmpty()) {
                 builder.addSlot(RecipeIngredientRole.OUTPUT, OUTPUT_AREAS[idx].position().x() + 2, OUTPUT_AREAS[idx].position().y() - 1)
-                        .addIngredient(NeoForgeTypes.FLUID_STACK, fluids.get(idx));
+                        .add(NeoForgeTypes.FLUID_STACK, fluids.get(idx));
             } else if (!items.get(idx).isEmpty()) {
                 builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT)
-                        .addItemStack(items.get(idx));
+                        .add(items.get(idx));
             }
         }
     }
@@ -151,15 +152,16 @@ public class JEIBlockHeatPropertiesCategory extends AbstractPNCCategory<HeatProp
         if (block instanceof LiquidBlock l) {
             FluidStack stack = new FluidStack(l.fluid, FluidType.BUCKET_VOLUME);
             builder.addSlot(RecipeIngredientRole.INPUT, INPUT_AREA.position().x() + 2, INPUT_AREA.position().y() - 1)
-                            .addIngredient(NeoForgeTypes.FLUID_STACK, stack);
+                            .add(NeoForgeTypes.FLUID_STACK, stack);
         } else {
             // items are rendered as blocks by renderBlock()
-            builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStack(new ItemStack(block));
+            builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).add(new ItemStack(block));
         }
     }
 
     @Override
-    public void draw(HeatPropertiesRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(HeatPropertiesRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
         Font fontRenderer = Minecraft.getInstance().font;
 
         int h = fontRenderer.lineHeight;
@@ -167,14 +169,14 @@ public class JEIBlockHeatPropertiesCategory extends AbstractPNCCategory<HeatProp
         Component desc = recipe.getDescriptionKey().isEmpty() ?
                 Component.empty() :
                 Component.literal(" (" + I18n.get(recipe.getDescriptionKey()) + ")");
-        graphics.drawString(fontRenderer, recipe.getInputDisplayName().copy().append(desc), 0, 0, 0x4040a0, false);
+        graphics.text(fontRenderer, recipe.getInputDisplayName().copy().append(desc), 0, 0, 0xFF4040A0, false);
 
         Component temp = xlate("pneumaticcraft.waila.temperature").append(Component.literal((recipe.getTemperature() - 273) + "°C"));
-        graphics.drawString(fontRenderer, temp, 0, h * 2, 0x404040, false);
+        graphics.text(fontRenderer, temp, 0, h * 2, 0xFF404040, false);
 
         recipe.getThermalResistance().ifPresent(resistance -> {
             String res = NumberFormat.getNumberInstance(Locale.getDefault()).format(resistance);
-            graphics.drawString(fontRenderer, xlate("pneumaticcraft.gui.jei.thermalResistance").append(res), 0, h * 3, 0x404040, false);
+            graphics.text(fontRenderer, xlate("pneumaticcraft.gui.jei.thermalResistance").append(res), 0, h * 3, 0xFF404040, false);
         });
 
         boolean showCapacity = false;
@@ -193,10 +195,8 @@ public class JEIBlockHeatPropertiesCategory extends AbstractPNCCategory<HeatProp
 
         if (showCapacity) {
             recipe.getHeatCapacity().ifPresent(heatCapacity -> {
-                graphics.drawString(fontRenderer, xlate("pneumaticcraft.gui.jei.heatCapacity",
-                                NumberFormat.getNumberInstance(Locale.getDefault()).format(heatCapacity)),
-                        0, getBackground().getHeight() - h, 0x404040, false
-                );
+                graphics.text(fontRenderer, xlate("pneumaticcraft.gui.jei.heatCapacity",
+                                NumberFormat.getNumberInstance(Locale.getDefault()).format(heatCapacity)), 0, getHeight() - h, 0xFF404040, false);
             });
         }
     }
@@ -222,7 +222,7 @@ public class JEIBlockHeatPropertiesCategory extends AbstractPNCCategory<HeatProp
         ItemStack stack = new ItemStack(block);
         tooltip.add(stack.getHoverName());
         List<Component> list = new ArrayList<>();
-        stack.getItem().appendHoverText(stack, Item.TooltipContext.of(ClientUtils.getClientLevel()), list, ClientUtils.hasShiftDown() ? Default.ADVANCED : Default.NORMAL);
+        stack.getItem().appendHoverText(stack, Item.TooltipContext.of(ClientUtils.getClientLevel()), TooltipDisplay.DEFAULT, list::add, ClientUtils.hasShiftDown() ? Default.ADVANCED : Default.NORMAL);
         tooltip.addAll(list);
         if (Minecraft.getInstance().options.advancedItemTooltips) {
             String regName = PneumaticCraftUtils.getRegistryName(stack.getItem()).map(Identifier::toString).orElse("?");
@@ -231,7 +231,7 @@ public class JEIBlockHeatPropertiesCategory extends AbstractPNCCategory<HeatProp
         tooltip.add(Component.literal(ModNameCache.getModName(stack.getItem())).withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC));
     }
 
-    private void renderBlock(BlockState state, GuiGraphics graphics, int x, int y) {
+    private void renderBlock(BlockState state, GuiGraphicsExtractor graphics, int x, int y) {
         // note: fluid rendering is done by JEI (fluidstacks are registered in the recipe layout)
         if (state != null) {
             if (state.getBlock() == Blocks.AIR) {

@@ -22,6 +22,7 @@ import me.desht.pneumaticcraft.client.gui.semiblock.AbstractLogisticsScreen;
 import me.desht.pneumaticcraft.client.util.PointXY;
 import me.desht.pneumaticcraft.common.entity.semiblock.AbstractLogisticsFrameEntity;
 import me.desht.pneumaticcraft.common.inventory.slot.PhantomSlot;
+import me.desht.pneumaticcraft.common.util.FluidUtils;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.ingredients.ITypedIngredient;
@@ -30,7 +31,6 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidUtil;
 
 import java.util.List;
 
@@ -45,12 +45,13 @@ public class LogisticsFilterGhost<S extends AbstractLogisticsScreen<T>, T extend
                     builder.add((Target<I>) new ItemStackTarget(ps, gui));
                 }
             }
-            FluidUtil.getFluidContained(ingredient.getIngredient(VanillaTypes.ITEM_STACK).orElse(ItemStack.EMPTY)).ifPresent(fluidStack -> {
+            ItemStack stack = ingredient.getIngredient(VanillaTypes.ITEM_STACK).orElse(ItemStack.EMPTY);
+            if (!FluidUtils.getFirstFluidContained(stack).isEmpty()) {
                 for (int i = 0; i < AbstractLogisticsFrameEntity.FLUID_FILTER_SLOTS; i++) {
                     //noinspection unchecked
                     builder.add((Target<I>) new FluidStackItemTarget(i, gui));
                 }
-            });
+            }
         } else if (ingredient.getType() == NeoForgeTypes.FLUID_STACK) {
             for (int i = 0; i < AbstractLogisticsFrameEntity.FLUID_FILTER_SLOTS; i++) {
                 //noinspection unchecked
@@ -99,7 +100,10 @@ public class LogisticsFilterGhost<S extends AbstractLogisticsScreen<T>, T extend
 
         @Override
         public void accept(ItemStack ingredient) {
-            FluidUtil.getFluidContained(ingredient).ifPresent(fluidStack -> gui.updateFluidFilter(slotNumber, fluidStack));
+            FluidStack fluidStack = FluidUtils.getFirstFluidContained(ingredient);
+            if (!fluidStack.isEmpty()) {
+                gui.updateFluidFilter(slotNumber, fluidStack);
+            }
         }
     }
 }

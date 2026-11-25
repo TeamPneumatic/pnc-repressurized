@@ -30,8 +30,8 @@ import mezz.jei.api.gui.drawable.IDrawableStatic;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import net.minecraft.Util;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.util.Util;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -63,12 +63,13 @@ public class JEIUVLightBoxCategory extends AbstractPNCCategory<UVLightBoxRecipe>
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, UVLightBoxRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).addIngredients(recipe.in());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 65, 1).addItemStack(recipe.out());
+        builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).add(recipe.in());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 65, 1).add(recipe.out());
     }
 
     @Override
-    public void draw(UVLightBoxRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(UVLightBoxRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
         progressBar.draw(graphics, 22, 0);
         getIcon().draw(graphics, 30, -2);
     }
