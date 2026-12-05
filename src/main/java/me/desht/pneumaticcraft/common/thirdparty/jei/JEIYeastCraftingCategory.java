@@ -49,11 +49,11 @@ public class JEIYeastCraftingCategory extends AbstractPNCCategory<JEIYeastCrafti
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, YeastCraftingRecipe recipe, IFocusGroup focuses) {
-        List<FluidStack> yeastStack = List.of(recipe.fluidInput().getFluids());
+        List<FluidStack> yeastStack = Helpers.asFluidStacks(recipe.fluidInput());
         List<FluidStack> waterStack = List.of(new FluidStack(Fluids.WATER, 1000));
 
-        builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).addItemStack(recipe.itemInput);
-        builder.addSlot(RecipeIngredientRole.CATALYST, 16, 16).addIngredients(NeoForgeTypes.FLUID_STACK, yeastStack);
+        builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).add(recipe.itemInput);
+        builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 16, 16).addIngredients(NeoForgeTypes.FLUID_STACK, yeastStack);
         builder.addSlot(RecipeIngredientRole.INPUT, 32, 16).addIngredients(NeoForgeTypes.FLUID_STACK, waterStack);
         builder.addSlot(RecipeIngredientRole.OUTPUT, 80, 16).addIngredients(NeoForgeTypes.FLUID_STACK, yeastStack);
         builder.addSlot(RecipeIngredientRole.OUTPUT, 96, 16).addIngredients(NeoForgeTypes.FLUID_STACK, yeastStack);

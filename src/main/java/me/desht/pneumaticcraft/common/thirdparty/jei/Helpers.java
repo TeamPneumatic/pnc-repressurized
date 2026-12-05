@@ -22,6 +22,10 @@ import me.desht.pneumaticcraft.lib.Textures;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.handlers.IGuiProperties;
 import net.minecraft.client.gui.screens.Screen;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+
+import java.util.List;
 
 class Helpers {
     static IDrawable makeTankOverlay(int height) {
@@ -32,6 +36,12 @@ class Helpers {
 
     static IGuiProperties getGuiProperties(AbstractPneumaticCraftScreen gui) {
         return gui.width == 0 || gui.height == 0 ? null : new GuiProps(gui);
+    }
+
+    static List<FluidStack> asFluidStacks(SizedFluidIngredient ingredient) {
+        return ingredient.ingredient().fluids().stream()
+                .map(h -> new FluidStack(h, ingredient.amount()))
+                .toList();
     }
 
     private record GuiProps(AbstractPneumaticCraftScreen gui) implements IGuiProperties {

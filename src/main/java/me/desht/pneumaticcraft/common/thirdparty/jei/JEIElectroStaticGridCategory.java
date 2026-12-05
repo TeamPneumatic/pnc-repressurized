@@ -13,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
@@ -27,15 +28,16 @@ public class JEIElectroStaticGridCategory extends AbstractPNCCategory<JEIElectro
     }
 
     public static List<ElectrostaticGridRecipe> getAllRecipes() {
-        return BuiltInRegistries.BLOCK.getTag(PneumaticCraftTags.Blocks.ELECTROSTATIC_GRID).orElseThrow().stream()
-                .map(h -> ElectrostaticGridRecipe.ofBlock(h.value()))
-                .toList();
+        List<ElectrostaticGridRecipe> res = new ArrayList<>();
+        BuiltInRegistries.BLOCK.getTagOrEmpty(PneumaticCraftTags.Blocks.ELECTROSTATIC_GRID)
+                .forEach(h -> res.add(ElectrostaticGridRecipe.ofBlock(h.value())));
+        return res;
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ElectrostaticGridRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.CATALYST, 1, 1).addItemStack(new ItemStack(ModBlocks.ELECTROSTATIC_COMPRESSOR));
-        builder.addSlot(RecipeIngredientRole.INPUT, 1, 19).addItemStack(recipe.input);
+        builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 1, 1).add(new ItemStack(ModBlocks.ELECTROSTATIC_COMPRESSOR));
+        builder.addSlot(RecipeIngredientRole.INPUT, 1, 19).add(recipe.input);
     }
 
     @Override

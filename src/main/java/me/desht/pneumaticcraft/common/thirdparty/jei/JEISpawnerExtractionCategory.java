@@ -46,10 +46,10 @@ public class JEISpawnerExtractionCategory extends AbstractPNCCategory<JEISpawner
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SpawnerExtractionRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 53, 3).addItemStack(recipe.itemInput);
-        builder.addSlot(RecipeIngredientRole.INPUT, 53, 34).addItemStack(new ItemStack(Blocks.SPAWNER));
+        builder.addSlot(RecipeIngredientRole.INPUT, 53, 3).add(recipe.itemInput);
+        builder.addSlot(RecipeIngredientRole.INPUT, 53, 34).add(new ItemStack(Blocks.SPAWNER));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 18,34).addItemStacks(recipe.cores);
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 88, 34).addItemStack(recipe.itemOutput);
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 88, 34).add(recipe.itemOutput);
     }
 
     private static final List<EntityType<?>> ENTITY_TYPES = new ArrayList<>();

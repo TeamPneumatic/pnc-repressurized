@@ -31,7 +31,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Arrays;
@@ -54,24 +54,26 @@ public class JEIAssemblyControllerCategory extends AbstractPNCCategory<AssemblyR
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AssemblyRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 29, 56)
-                .addItemStacks(Arrays.asList(recipe.getInput().getItems()));
-        builder.addSlot(RecipeIngredientRole.CATALYST, 133, 22)
-                .addItemStack(new ItemStack(AssemblyProgramItem.fromProgramType(recipe.getProgramType())));
+                .add(recipe.getInput().ingredient());
+        builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 133, 22)
+                .add(new ItemStack(AssemblyProgramItem.fromProgramType(recipe.getProgramType())));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 96, 56)
-                .addItemStack(recipe.getOutput());
+                .add(recipe.getOutput());
 
         int xPos = 5;
         for (AssemblyProgram.EnumMachine machine : AssemblyProgram.fromRecipe(recipe).getRequiredMachines()) {
-            builder.addSlot(RecipeIngredientRole.CATALYST, xPos, 25).addItemStack(new ItemStack(machine.getMachineBlock()));
+            builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, xPos, 25).add(new ItemStack(machine.getMachineBlock()));
             xPos += 18;
         }
     }
 
     @Override
-    public void draw(AssemblyRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(AssemblyRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
+
         progressBar.draw(graphics, 68, 65);
         Font fontRenderer = Minecraft.getInstance().font;
-        graphics.drawString(fontRenderer, "Required Machines", 5, 15, 0xFF404040, false);
-        graphics.drawString(fontRenderer, "Prog.", 129, 9, 0xFF404040, false);
+        graphics.text(fontRenderer, "Required Machines", 5, 15, 0xFF404040, false);
+        graphics.text(fontRenderer, "Prog.", 129, 9, 0xFF404040, false);
     }
 }

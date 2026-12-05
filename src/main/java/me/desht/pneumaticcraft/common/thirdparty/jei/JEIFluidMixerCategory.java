@@ -34,13 +34,14 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
@@ -61,23 +62,27 @@ public class JEIFluidMixerCategory extends AbstractPNCCategory<FluidMixerRecipe>
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, FluidMixerRecipe recipe, IFocusGroup focuses) {
-        FluidStack in1 = recipe.getInput1().getFluids()[0];
-        FluidStack in2 = recipe.getInput2().getFluids()[0];
+        int amount1 = recipe.getInput1().amount();
+        List<FluidStack> fStacks1 = Helpers.asFluidStacks(recipe.getInput1());
+
+        int amount2 = recipe.getInput2().amount();
+        List<FluidStack> fStacks2 = Helpers.asFluidStacks(recipe.getInput2());
+
         FluidStack outF = recipe.getOutputFluid();
-        int[] amounts = new int[] { in1.getAmount(), in2.getAmount(), outF.getAmount() };
+        int[] amounts = new int[] { amount1, amount2, outF.getAmount() };
         int max = Arrays.stream(amounts).max().getAsInt();
 
-        int inH1 = Math.min(64, in1.getAmount() * 64 / max);
-        int inH2 = Math.min(64, in2.getAmount() * 64 / max);
+        int inH1 = Math.min(64, amount1 * 64 / max);
+        int inH2 = Math.min(64, amount2 * 64 / max);
         int outH = Math.min(64, outF.getAmount() * 64 / max);
 
         builder.addSlot(RecipeIngredientRole.INPUT, 5, 3 + (64 - inH1))
-                .addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.getInput1().getFluids()))
-                .setFluidRenderer(in1.getAmount(), false, 16, inH1)
+                .addIngredients(NeoForgeTypes.FLUID_STACK, fStacks1)
+                .setFluidRenderer(amount1, false, 16, inH1)
                 .setOverlay(Helpers.makeTankOverlay(inH1), 0, 0);
         builder.addSlot(RecipeIngredientRole.INPUT, 28, 3 + (64 - inH2))
-                .addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.getInput2().getFluids()))
-                .setFluidRenderer(in2.getAmount(), false, 16, inH2)
+                .addIngredients(NeoForgeTypes.FLUID_STACK, fStacks2)
+                .setFluidRenderer(amount2, false, 16, inH2)
                 .setOverlay(Helpers.makeTankOverlay(inH2), 0, 0);
 
         if (!recipe.getOutputFluid().isEmpty()) {
@@ -88,12 +93,14 @@ public class JEIFluidMixerCategory extends AbstractPNCCategory<FluidMixerRecipe>
         }
         if (!recipe.getOutputItem().isEmpty()) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 64, 51)
-                    .addItemStack(recipe.getOutputItem());
+                    .add(recipe.getOutputItem());
         }
     }
 
     @Override
-    public void draw(FluidMixerRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(FluidMixerRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
+
         float pressure = recipe.getRequiredPressure() * ((float) tickTimer.getValue() / tickTimer.getMaxValue());
         PressureGaugeRenderer2D.drawPressureGauge(graphics, Minecraft.getInstance().font, -1, PneumaticValues.MAX_PRESSURE_TIER_ONE, PneumaticValues.DANGER_PRESSURE_TIER_ONE, recipe.getRequiredPressure(), pressure, 138, 35);
 

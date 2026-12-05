@@ -31,7 +31,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.item.ItemStack;
 
@@ -59,15 +59,17 @@ public class JEIHeatFrameCoolingCategory extends AbstractPNCCategory<HeatFrameCo
     public void setRecipe(IRecipeLayoutBuilder builder, HeatFrameCoolingRecipe recipe, IFocusGroup focuses) {
         recipe.getInput()
                 .ifLeft(ingredient -> builder.addSlot(RecipeIngredientRole.INPUT, 1, 1)
-                        .addIngredients(ingredient))
+                        .add(ingredient))
                 .ifRight(fluidContainerIngredient -> builder.addSlot(RecipeIngredientRole.INPUT, 1, 1)
-                        .addIngredients(VanillaTypes.ITEM_STACK, fluidContainerIngredient.getItems().toList()));
+                        .add(fluidContainerIngredient.display()));
 
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 65, 1).addItemStack(recipe.getOutput());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 65, 1).add(recipe.getOutput());
     }
 
     @Override
-    public void draw(HeatFrameCoolingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(HeatFrameCoolingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
+
         progressBar.draw(graphics, 22, 0);
         if (recipe.getBonusMultiplier() > 0f) {
             bonusIcon.draw(graphics, 30, 0);

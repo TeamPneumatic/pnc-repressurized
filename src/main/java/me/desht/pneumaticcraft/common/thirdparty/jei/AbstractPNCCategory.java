@@ -20,9 +20,11 @@ package me.desht.pneumaticcraft.common.thirdparty.jei;
 import com.google.common.collect.ImmutableList;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.recipe.types.IRecipeType;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 
@@ -31,16 +33,26 @@ import java.util.List;
 import java.util.function.BiPredicate;
 
 public abstract class AbstractPNCCategory<T> implements IRecipeCategory<T> {
-    private final RecipeType<T> type;
+    private final IRecipeType<T> type;
     private final Component localizedName;
     private final IDrawable background;
     private final IDrawable icon;
 
-    protected AbstractPNCCategory(RecipeType<T> type, Component localizedName, IDrawable background, IDrawable icon) {
+    protected AbstractPNCCategory(IRecipeType<T> type, Component localizedName, IDrawable background, IDrawable icon) {
         this.type = type;
         this.localizedName = localizedName;
         this.background = background;
         this.icon = icon;
+    }
+
+    @Override
+    public int getWidth() {
+        return background.getWidth();
+    }
+
+    @Override
+    public int getHeight() {
+        return background.getHeight();
     }
 
     @Override
@@ -49,8 +61,8 @@ public abstract class AbstractPNCCategory<T> implements IRecipeCategory<T> {
     }
 
     @Override
-    public IDrawable getBackground() {
-        return background;
+    public void draw(T recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
+        background.draw(guiGraphics);
     }
 
     @Override
@@ -59,8 +71,12 @@ public abstract class AbstractPNCCategory<T> implements IRecipeCategory<T> {
     }
 
     @Override
-    public RecipeType<T> getRecipeType() {
+    public IRecipeType<T> getRecipeType() {
         return type;
+    }
+
+    protected IDrawable getBackground() {
+        return background;
     }
 
     static IGuiHelper guiHelper() {

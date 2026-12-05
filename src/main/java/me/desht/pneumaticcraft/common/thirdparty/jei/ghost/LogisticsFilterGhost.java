@@ -30,7 +30,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
 import java.util.List;
 
@@ -45,12 +45,13 @@ public class LogisticsFilterGhost<S extends AbstractLogisticsScreen<T>, T extend
                     builder.add((Target<I>) new ItemStackTarget(ps, gui));
                 }
             }
-            FluidUtil.getFluidContained(ingredient.getIngredient(VanillaTypes.ITEM_STACK).orElse(ItemStack.EMPTY)).ifPresent(fluidStack -> {
+            FluidStack fluidStack = FluidUtil.getFirstStackContained(ingredient.getIngredient(VanillaTypes.ITEM_STACK).orElse(ItemStack.EMPTY));
+            if (!fluidStack.isEmpty()) {
                 for (int i = 0; i < AbstractLogisticsFrameEntity.FLUID_FILTER_SLOTS; i++) {
                     //noinspection unchecked
                     builder.add((Target<I>) new FluidStackItemTarget(i, gui));
                 }
-            });
+            }
         } else if (ingredient.getType() == NeoForgeTypes.FLUID_STACK) {
             for (int i = 0; i < AbstractLogisticsFrameEntity.FLUID_FILTER_SLOTS; i++) {
                 //noinspection unchecked
@@ -99,7 +100,10 @@ public class LogisticsFilterGhost<S extends AbstractLogisticsScreen<T>, T extend
 
         @Override
         public void accept(ItemStack ingredient) {
-            FluidUtil.getFluidContained(ingredient).ifPresent(fluidStack -> gui.updateFluidFilter(slotNumber, fluidStack));
+            FluidStack fluidStack = FluidUtil.getFirstStackContained(ingredient);
+            if (!fluidStack.isEmpty()) {
+                gui.updateFluidFilter(slotNumber, fluidStack);
+            }
         }
     }
 }

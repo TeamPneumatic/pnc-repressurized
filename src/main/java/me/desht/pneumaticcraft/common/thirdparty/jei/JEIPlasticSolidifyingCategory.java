@@ -26,14 +26,12 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 
-import java.util.Arrays;
 import java.util.List;
 
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
@@ -51,12 +49,12 @@ public class JEIPlasticSolidifyingCategory extends AbstractPNCCategory<JEIPlasti
     public void setRecipe(IRecipeLayoutBuilder builder, PlasticSolidifyingRecipe recipe, IFocusGroup focuses) {
         recipe.input
                 .ifLeft(ingredient -> builder.addSlot(RecipeIngredientRole.INPUT, 1, 1)
-                        .addIngredients(ingredient))
+                        .add(ingredient))
                 .ifRight(fluidIngredient -> builder.addSlot(RecipeIngredientRole.INPUT, 1, 1)
-                        .addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(fluidIngredient.getStacks())));
+                        .add(fluidIngredient.display()));
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 65, 1)
-                .addItemStack(recipe.output);
+                .add(recipe.output);
     }
 
     @Override
@@ -71,7 +69,7 @@ public class JEIPlasticSolidifyingCategory extends AbstractPNCCategory<JEIPlasti
                         new ItemStack(ModItems.PLASTIC.get())
                 ),
                 new PlasticSolidifyingRecipe(
-                        Either.left(Ingredient.of(new ItemStack(ModItems.PLASTIC_BUCKET.get()))),
+                        Either.left(Ingredient.of(ModItems.PLASTIC_BUCKET.get())),
                         new ItemStack(ModItems.PLASTIC.get())
                 )
         );

@@ -29,11 +29,13 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 
@@ -58,31 +60,38 @@ public class JEIEtchingTankCategory extends AbstractPNCCategory<JEIEtchingTankCa
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, EtchingTankRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 1, 13)
-                .addIngredients(recipe.input);
+                .addIngredients(VanillaTypes.ITEM_STACK, recipe.input);
         builder.addSlot(RecipeIngredientRole.INPUT, 26, 13)
                 .addIngredients(NeoForgeTypes.FLUID_STACK, List.of(recipe.etchingFluid().copyWithAmount(FluidType.BUCKET_VOLUME)));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 66, 1)
-                .addItemStack(recipe.output);
+                .add(recipe.output);
         builder.addSlot(RecipeIngredientRole.OUTPUT, 66, 25)
-                .addItemStack(recipe.failed);
+                .add(recipe.failed);
     }
 
     @Override
-    public void draw(EtchingTankRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(EtchingTankRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, graphics, mouseX, mouseY);
+
         progressBar.draw(graphics, 20, 0);
     }
 
     static List<EtchingTankRecipe> getAllRecipes() {
         List<EtchingTankRecipe> recipes = new ArrayList<>();
+
+        List<Item> pcbs = BuiltInRegistries.ITEM.stream().filter(i -> i instanceof EmptyPCBItem).toList();
+
+
+
         for (Item item : BuiltInRegistries.ITEM) {
             if (item instanceof EmptyPCBItem emptyPCBItem) {
-                ItemStack[] inputs = new ItemStack[4];
-                for (int i = 0; i < inputs.length; i++) {
-                    inputs[i] = new ItemStack(emptyPCBItem);
-                    UVLightBoxBlockEntity.setExposureProgress(inputs[i], 25 + 25 * i);
+                List<ItemStack> inputs = new ArrayList<>();
+                for (int i = 0; i < 4; i++) {
+                    inputs.add(new ItemStack(emptyPCBItem));
+                    UVLightBoxBlockEntity.setExposureProgress(inputs.getLast(), 25 + 25 * i);
                 }
                 recipes.add(new EtchingTankRecipe(
-                        Ingredient.of(inputs),
+                        inputs,
                         emptyPCBItem.getSuccessItem(),
                         emptyPCBItem.getFailedItem(),
                         EmptyPCBItem.getEtchingFluid())
@@ -93,6 +102,6 @@ public class JEIEtchingTankCategory extends AbstractPNCCategory<JEIEtchingTankCa
     }
 
     // pseudo-recipe
-    public record EtchingTankRecipe(Ingredient input, ItemStack output, ItemStack failed, FluidStack etchingFluid) {
+    public record EtchingTankRecipe(List<ItemStack> input, ItemStack output, ItemStack failed, FluidStack etchingFluid) {
     }
 }
