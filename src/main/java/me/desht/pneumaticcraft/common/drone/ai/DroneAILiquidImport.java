@@ -108,7 +108,7 @@ public class DroneAILiquidImport<W extends ProgWidgetInventoryBase & ILiquidFilt
                 if (progWidget.useCount())
                     filledAmount = Math.min(filledAmount, getRemainingCount());
                 if (!simulate) {
-                    decreaseCount(FluidUtils.fill(drone.getFluidTank(), FluidUtils.drain(sourceHandler, filledAmount, false), false));
+                    decreaseCount(FluidUtils.transfer(sourceHandler, drone.getFluidTank(), filledAmount, false).getAmount());
                 }
                 return true;
             } else {

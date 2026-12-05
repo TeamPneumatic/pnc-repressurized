@@ -28,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 public class DroneEntityAIInventoryImport extends DroneAIImportExportBase<ProgWidgetInventoryBase> {
 
@@ -70,10 +71,18 @@ public class DroneEntityAIInventoryImport extends DroneAIImportExportBase<ProgWi
                     if (progWidget.useCount()) {
                         importedStack.setCount(Math.min(importedStack.getCount(), getRemainingCount()));
                     }
-                    ItemStack remainder = IOHelper.insert(drone.getInv(), importedStack, simulate);
-                    int removedItems = importedStack.getCount() - remainder.getCount();
+                    int removedItems;
+                    try (Transaction tx = Transaction.openRoot()) {
+                        removedItems = importedStack.getCount() - IOHelper.insert(drone.getInv(), importedStack, tx).getCount();
+                        if (!simulate) {
+                            if (IOHelper.extract(inv, i, removedItems, tx).getCount() == removedItems) {
+                                tx.commit();
+                            } else {
+                                removedItems = 0;
+                            }
+                        }
+                    }
                     if (!simulate) {
-                        IOHelper.extract(inv, i, removedItems, false);
                         decreaseCount(removedItems);
                         drone.addAirToDrone(-PneumaticValues.DRONE_USAGE_INV);
                         if (progWidget.useCount() && getRemainingCount() <= 0) {

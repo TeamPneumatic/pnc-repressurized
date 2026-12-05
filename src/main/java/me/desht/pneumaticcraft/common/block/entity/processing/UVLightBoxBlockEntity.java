@@ -54,6 +54,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -116,9 +117,11 @@ public class UVLightBoxBlockEntity extends AbstractAirHandlingBlockEntity implem
                     setExposureProgress(stack, progress);
                 }
                 if (progress >= threshold) {
-                    if (IOHelper.insert(outputHandler, 0, inputHandler.getStackInSlot(0), true).isEmpty()) {
-                        ItemStack toMove = IOHelper.extract(inputHandler, 0, 1, false);
-                        IOHelper.insert(outputHandler, 0, toMove, false);
+                    try (Transaction tx = Transaction.openRoot()) {
+                        ItemStack toMove = IOHelper.extract(inputHandler, 0, 1, tx);
+                        if (!toMove.isEmpty() && IOHelper.insert(outputHandler, 0, toMove, tx).isEmpty()) {
+                            tx.commit();
+                        }
                     }
                 }
                 didWork = true;
@@ -167,9 +170,11 @@ public class UVLightBoxBlockEntity extends AbstractAirHandlingBlockEntity implem
         getUpgradeCache().getEjectDirection().ifPresent(dir -> {
             ResourceHandler<ItemResource> dstHandler = IOHelper.getCapability(getEjectionCache(dir));
             if (dstHandler != null) {
-                ItemStack stack = IOHelper.extract(outputHandler, 0, 1, true);
-                if (!stack.isEmpty() && IOHelper.insert(dstHandler, stack, false).isEmpty()) {
-                    IOHelper.extract(outputHandler, 0, 1, false);
+                try (Transaction tx = Transaction.openRoot()) {
+                    ItemStack stack = IOHelper.extract(outputHandler, 0, 1, tx);
+                    if (!stack.isEmpty() && IOHelper.insert(dstHandler, stack, tx).isEmpty()) {
+                        tx.commit();
+                    }
                 }
             }
         });

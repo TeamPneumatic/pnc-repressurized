@@ -53,6 +53,7 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.function.Consumer;
 
@@ -199,12 +200,12 @@ public class HeatFrameEntity extends AbstractSemiblockEntity {
                 return VanillaRecipeCache.SMELTING.getCachedRecipe(level(), input).map(recipe -> {
                     ItemStack result = recipe.assemble(input);
                     if (!result.isEmpty()) {
-                        ItemStack remainder = IOHelper.insert(handler, result, true);
-                        if (remainder.isEmpty()) {
-                            IOHelper.extract(handler, slot, 1, false);
-                            IOHelper.insert(handler, result, false);
-                            lastValidSlot = slot;
-                            return true;
+                        try (Transaction tx = Transaction.openRoot()) {
+                            if (IOHelper.insert(handler, result, tx).isEmpty() && IOHelper.extract(handler, slot, 1, tx).getCount() == 1) {
+                                tx.commit();
+                                lastValidSlot = slot;
+                                return true;
+                            }
                         }
                     }
                     return false;
@@ -248,26 +249,24 @@ public class HeatFrameEntity extends AbstractSemiblockEntity {
             return ModRecipeTypes.HEAT_FRAME_COOLING.get().findFirst(level(), r -> r.matches(stack)).map(holder -> {
                 HeatFrameCoolingRecipe recipe = holder.value();
                 ItemStack result = recipe.getOutput().copyWithCount(recipe.calculateOutputQuantity(logic.getTemperature()));
-                boolean spaceForOutput = IOHelper.insert(handler, result, true).isEmpty();
-                boolean extractedOK = spaceForOutput && recipe.getInput().map(
-                        ingredient -> IOHelper.extract(handler, slot, 1, false).getCount() == 1,
-                        fluidIngredient -> {
-                            if (stack.getCount() != 1) return false;  // fluid-containing items must not be stacked!
-                            // the item access updates the item in the slot, e.g. water bucket -> empty bucket
-                            ResourceHandler<FluidResource> fluidHandler = ItemAccess.forHandlerIndexStrict(handler, slot).getCapability(Capabilities.Fluid.ITEM);
-                            if (fluidHandler == null) return false;
-                            int toDrain = fluidIngredient.amount();
-                            if (FluidUtils.drain(fluidHandler, toDrain, true).getAmount() == toDrain) {
-                                FluidUtils.drain(fluidHandler, toDrain, false);
-                                return true;
-                            }
-                            return false;
-                        });
-                if (extractedOK) {
-                    IOHelper.insert(handler, result, false);
-                    lastValidSlot = slot;
+                try (Transaction tx = Transaction.openRoot()) {
+                    boolean spaceForOutput = IOHelper.insert(handler, result, tx).isEmpty();
+                    boolean extractedOK = spaceForOutput && recipe.getInput().map(
+                            ingredient -> IOHelper.extract(handler, slot, 1, tx).getCount() == 1,
+                            fluidIngredient -> {
+                                if (stack.getCount() != 1) return false;  // fluid-containing items must not be stacked!
+                                // the item access updates the item in the slot, e.g. water bucket -> empty bucket
+                                ResourceHandler<FluidResource> fluidHandler = ItemAccess.forHandlerIndexStrict(handler, slot).getCapability(Capabilities.Fluid.ITEM);
+                                if (fluidHandler == null) return false;
+                                int toDrain = fluidIngredient.amount();
+                                return FluidUtils.drain(fluidHandler, toDrain, tx).getAmount() == toDrain;
+                            });
+                    if (extractedOK) {
+                        tx.commit();
+                        lastValidSlot = slot;
+                    }
+                    return extractedOK;
                 }
-                return extractedOK;
             }).orElse(false);
         }
 

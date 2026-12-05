@@ -44,6 +44,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
@@ -218,6 +219,19 @@ public class IOHelper {
     }
 
     /**
+     * Insert an item stack into a specific slot of an item handler, as part of a transaction.
+     *
+     * @param handler the item handler
+     * @param slot the slot
+     * @param stack the stack to insert; not modified
+     * @param tx the transaction
+     * @return the items which could not be inserted
+     */
+    public static ItemStack insert(ResourceHandler<ItemResource> handler, int slot, ItemStack stack, TransactionContext tx) {
+        return ItemUtil.insertItemReturnRemaining(handler, slot, stack, false, tx);
+    }
+
+    /**
      * Insert an item stack into an item handler, trying each slot in turn.
      *
      * @param handler the item handler
@@ -231,6 +245,19 @@ public class IOHelper {
     }
 
     /**
+     * Insert an item stack into an item handler, trying each slot in turn, as part of a transaction.
+     *
+     * @param handler the item handler
+     * @param stack the stack to insert; not modified
+     * @param tx the transaction
+     * @return the items which could not be inserted
+     */
+    public static ItemStack insert(@Nullable ResourceHandler<ItemResource> handler, ItemStack stack, TransactionContext tx) {
+        if (handler == null) return stack;
+        return ItemUtil.insertItemReturnRemaining(handler, stack, false, tx);
+    }
+
+    /**
      * Insert an item stack into an item handler, preferring slots which already contain the item.
      *
      * @param handler the item handler
@@ -239,12 +266,26 @@ public class IOHelper {
      * @return the items which could not be inserted
      */
     public static ItemStack insertStacked(@Nullable ResourceHandler<ItemResource> handler, ItemStack stack, boolean simulate) {
-        if (handler == null || stack.isEmpty()) return stack;
         try (Transaction tx = Transaction.openRoot()) {
-            int inserted = ResourceHandlerUtil.insertStacking(handler, ItemResource.of(stack), stack.getCount(), tx);
+            ItemStack remainder = insertStacked(handler, stack, tx);
             if (!simulate) tx.commit();
-            return stack.copyWithCount(stack.getCount() - inserted);
+            return remainder;
         }
+    }
+
+    /**
+     * Insert an item stack into an item handler, preferring slots which already contain the item, as part of a
+     * transaction.
+     *
+     * @param handler the item handler
+     * @param stack the stack to insert; not modified
+     * @param tx the transaction
+     * @return the items which could not be inserted
+     */
+    public static ItemStack insertStacked(@Nullable ResourceHandler<ItemResource> handler, ItemStack stack, TransactionContext tx) {
+        if (handler == null || stack.isEmpty()) return stack;
+        int inserted = ResourceHandlerUtil.insertStacking(handler, ItemResource.of(stack), stack.getCount(), tx);
+        return stack.copyWithCount(stack.getCount() - inserted);
     }
 
     /**
@@ -257,13 +298,26 @@ public class IOHelper {
      * @return the extracted items
      */
     public static ItemStack extract(ResourceHandler<ItemResource> handler, int slot, int amount, boolean simulate) {
+        try (Transaction tx = Transaction.openRoot()) {
+            ItemStack extracted = extract(handler, slot, amount, tx);
+            if (!simulate) tx.commit();
+            return extracted;
+        }
+    }
+
+    /**
+     * Extract items from a specific slot of an item handler, as part of a transaction.
+     *
+     * @param handler the item handler
+     * @param slot the slot
+     * @param amount the maximum number of items to extract
+     * @param tx the transaction
+     * @return the extracted items
+     */
+    public static ItemStack extract(ResourceHandler<ItemResource> handler, int slot, int amount, TransactionContext tx) {
         ItemResource resource = handler.getResource(slot);
         if (resource.isEmpty() || amount <= 0) return ItemStack.EMPTY;
-        try (Transaction tx = Transaction.openRoot()) {
-            int extracted = handler.extract(slot, resource, amount, tx);
-            if (!simulate) tx.commit();
-            return resource.toStack(extracted);
-        }
+        return resource.toStack(handler.extract(slot, resource, amount, tx));
     }
 
     /**

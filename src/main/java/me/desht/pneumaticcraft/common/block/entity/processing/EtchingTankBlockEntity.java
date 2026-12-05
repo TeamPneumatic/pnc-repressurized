@@ -55,6 +55,7 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -146,17 +147,13 @@ public class EtchingTankBlockEntity extends AbstractTickingBlockEntity
     }
 
     private void tryMoveFinishedItem(int slot, boolean success) {
-        ItemStack inputStack = IOHelper.extract(itemHandler, slot, 1, true);
-        if (!inputStack.isEmpty()) {
-            ItemStack result = getResultItem(inputStack, success);
-            ItemStack excess;
-            if (success) {
-                excess = IOHelper.insert(outputHandler, 0, result, false);
-            } else {
-                excess = IOHelper.insert(failedHandler, 0, result, false);
-            }
-            if (excess.isEmpty()) {
-                IOHelper.extract(itemHandler, slot, 1, false);
+        try (Transaction tx = Transaction.openRoot()) {
+            ItemStack inputStack = IOHelper.extract(itemHandler, slot, 1, tx);
+            if (!inputStack.isEmpty()) {
+                ItemStack result = getResultItem(inputStack, success);
+                if (IOHelper.insert(success ? outputHandler : failedHandler, 0, result, tx).isEmpty()) {
+                    tx.commit();
+                }
             }
         }
     }

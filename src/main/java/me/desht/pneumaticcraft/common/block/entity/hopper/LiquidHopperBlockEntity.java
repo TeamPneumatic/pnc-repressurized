@@ -174,15 +174,7 @@ public class LiquidHopperBlockEntity extends AbstractHopperBlockEntity<LiquidHop
     protected boolean doImport(int maxItems) {
         ResourceHandler<FluidResource> srcHandler = IOHelper.getCapability(getInputCache());
         if (srcHandler != null) {
-            FluidStack fluid = FluidUtils.drain(srcHandler, maxItems * 100, true);
-            if (!fluid.isEmpty()) {
-                int filledFluid = FluidUtils.fill(tank, fluid, false);
-                if (filledFluid > 0) {
-                    FluidUtils.drain(srcHandler, filledFluid, false);
-                    return true;
-                }
-            }
-            return false;
+            return !FluidUtils.transfer(srcHandler, tank, maxItems * 100, false).isEmpty();
         } else if (getUpgrades(ModUpgrades.ENTITY_TRACKER.get()) > 0) {
             for (Entity e : cachedInputEntities) {
                 if (!e.isAlive()) continue;

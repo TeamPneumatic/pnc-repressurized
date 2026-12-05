@@ -51,6 +51,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import javax.annotation.Nullable;
@@ -230,14 +231,13 @@ public class PressureChamberInterfaceBlockEntity extends PressureChamberWallBloc
                     int transferredItems = Math.min(chamberStack.getCount(), maxAllowedItems);
                     if (transferredItems > 0) {
                         ItemStack toTransferStack = chamberStack.copy().split(transferredItems);
-                        ItemStack excess = IOHelper.insert(inventory, 0, toTransferStack, true);
-                        if (excess.getCount() < toTransferStack.getCount()) {
-                            // we can transfer at least some of the items
-                            transferredItems = toTransferStack.getCount() - excess.getCount();
-                            core.addAir((coreAirHandler.getAir() > 0 ? -1 : 1) * transferredItems * PneumaticValues.USAGE_CHAMBER_INTERFACE);
-                            toTransferStack.setCount(transferredItems);
-                            IOHelper.insert(inventory, 0, toTransferStack, false);
-                            IOHelper.extract(chamberHandler, i, transferredItems, false);
+                        try (Transaction tx = Transaction.openRoot()) {
+                            transferredItems = toTransferStack.getCount() - IOHelper.insert(inventory, 0, toTransferStack, tx).getCount();
+                            if (transferredItems > 0 && IOHelper.extract(chamberHandler, i, transferredItems, tx).getCount() == transferredItems) {
+                                // we can transfer at least some of the items
+                                tx.commit();
+                                core.addAir((coreAirHandler.getAir() > 0 ? -1 : 1) * transferredItems * PneumaticValues.USAGE_CHAMBER_INTERFACE);
+                            }
                         }
                     }
                 }

@@ -52,6 +52,7 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.RootCommitJournal;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import javax.annotation.Nullable;
@@ -122,10 +123,14 @@ public class OmnidirectionalHopperBlockEntity extends AbstractHopperBlockEntity<
             ItemStack exportedStack = IOHelper.extract(itemHandler, slot, amount - leaveMaterialCount, true);  //getStackInSlot(actualSlot(i));
             if (exportedStack.getCount() > leaveMaterialCount) {
                 exportedStack.setCount(Math.min(exportedStack.getCount(), remaining));
-                ItemStack excess = IOHelper.insert(otherHandler, exportedStack, false);
-                int exportedCount = exportedStack.getCount() - excess.getCount();
-                if (!isCreative && exportedCount > 0) {
-                    IOHelper.extract(itemHandler, slot, exportedCount, false);
+                int exportedCount;
+                try (Transaction tx = Transaction.openRoot()) {
+                    exportedCount = exportedStack.getCount() - IOHelper.insert(otherHandler, exportedStack, tx).getCount();
+                    if (exportedCount > 0 && (isCreative || IOHelper.extract(itemHandler, slot, exportedCount, tx).getCount() == exportedCount)) {
+                        tx.commit();
+                    } else {
+                        exportedCount = 0;
+                    }
                 }
                 remaining -= exportedCount;
                 if (remaining <= leaveMaterialCount) {
@@ -212,10 +217,16 @@ public class OmnidirectionalHopperBlockEntity extends AbstractHopperBlockEntity<
             if (playerArmor && EnchantmentHelper.has(toExtract, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE)) {
                 continue;
             }
-            ItemStack excess = IOHelper.insertStacked(itemHandler, toExtract, false);
-            int transferred = toExtract.getCount() - excess.getCount();
+            int transferred;
+            try (Transaction tx = Transaction.openRoot()) {
+                transferred = toExtract.getCount() - IOHelper.insertStacked(itemHandler, toExtract, tx).getCount();
+                if (transferred > 0 && IOHelper.extract(inv, i, transferred, tx).getCount() == transferred) {
+                    tx.commit();
+                } else {
+                    transferred = 0;
+                }
+            }
             if (transferred > 0) {
-                IOHelper.extract(inv, i, transferred, false);
                 remaining -= transferred;
                 if (remaining <= 0) {
                     return maxItems;

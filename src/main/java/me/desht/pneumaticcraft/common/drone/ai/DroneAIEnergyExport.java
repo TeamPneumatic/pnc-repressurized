@@ -24,6 +24,7 @@ import me.desht.pneumaticcraft.common.util.IOHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
 
 public class DroneAIEnergyExport extends DroneAIImportExportBase<ProgWidgetInventoryBase> {
     public DroneAIEnergyExport(IDrone drone, ProgWidgetInventoryBase widget) {
@@ -65,9 +66,7 @@ public class DroneAIEnergyExport extends DroneAIImportExportBase<ProgWidgetInven
             int toTransfer = extractFromDrone(receivable, true);
             if (toTransfer > 0) {
                 if (!simulate) {
-                    decreaseCount(toTransfer);
-                    extractFromDrone(toTransfer, false);
-                    IOHelper.insertEnergy(tileHandler, toTransfer, false);
+                    decreaseCount(EnergyHandlerUtil.move(drone.getEnergyStorage(), tileHandler, toTransfer, null));
                 }
                 return true;
             }

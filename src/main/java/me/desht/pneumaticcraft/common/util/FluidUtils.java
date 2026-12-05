@@ -57,6 +57,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import javax.annotation.Nullable;
 
@@ -72,12 +73,24 @@ public class FluidUtils {
      * @return the amount of fluid inserted (or which would be inserted)
      */
     public static int fill(@Nullable ResourceHandler<FluidResource> handler, FluidStack stack, boolean simulate) {
-        if (handler == null || stack.isEmpty()) return 0;
         try (Transaction tx = Transaction.openRoot()) {
-            int filled = handler.insert(FluidResource.of(stack), stack.getAmount(), tx);
+            int filled = fill(handler, stack, tx);
             if (!simulate) tx.commit();
             return filled;
         }
+    }
+
+    /**
+     * Insert fluid into a fluid handler, as part of a transaction.
+     *
+     * @param handler the fluid handler
+     * @param stack the fluid to insert; not modified
+     * @param tx the transaction
+     * @return the amount of fluid inserted
+     */
+    public static int fill(@Nullable ResourceHandler<FluidResource> handler, FluidStack stack, TransactionContext tx) {
+        if (handler == null || stack.isEmpty()) return 0;
+        return handler.insert(FluidResource.of(stack), stack.getAmount(), tx);
     }
 
     /**
@@ -89,12 +102,24 @@ public class FluidUtils {
      * @return the fluid extracted (or which would be extracted)
      */
     public static FluidStack drain(@Nullable ResourceHandler<FluidResource> handler, FluidStack stack, boolean simulate) {
-        if (handler == null || stack.isEmpty()) return FluidStack.EMPTY;
         try (Transaction tx = Transaction.openRoot()) {
-            int drained = handler.extract(FluidResource.of(stack), stack.getAmount(), tx);
+            FluidStack drained = drain(handler, stack, tx);
             if (!simulate) tx.commit();
-            return stack.copyWithAmount(drained);
+            return drained;
         }
+    }
+
+    /**
+     * Extract a specific fluid from a fluid handler, as part of a transaction.
+     *
+     * @param handler the fluid handler
+     * @param stack the fluid and the maximum amount to extract; not modified
+     * @param tx the transaction
+     * @return the fluid extracted
+     */
+    public static FluidStack drain(@Nullable ResourceHandler<FluidResource> handler, FluidStack stack, TransactionContext tx) {
+        if (handler == null || stack.isEmpty()) return FluidStack.EMPTY;
+        return stack.copyWithAmount(handler.extract(FluidResource.of(stack), stack.getAmount(), tx));
     }
 
     /**
@@ -106,13 +131,25 @@ public class FluidUtils {
      * @return the fluid extracted (or which would be extracted)
      */
     public static FluidStack drain(@Nullable ResourceHandler<FluidResource> handler, int maxAmount, boolean simulate) {
-        if (handler == null || maxAmount <= 0) return FluidStack.EMPTY;
         try (Transaction tx = Transaction.openRoot()) {
-            ResourceStack<FluidResource> drained = ResourceHandlerUtil.extractFirst(handler, r -> true, maxAmount, tx);
-            if (drained == null) return FluidStack.EMPTY;
+            FluidStack drained = drain(handler, maxAmount, tx);
             if (!simulate) tx.commit();
-            return drained.resource().toStack(drained.amount());
+            return drained;
         }
+    }
+
+    /**
+     * Extract the first available fluid from a fluid handler, as part of a transaction.
+     *
+     * @param handler the fluid handler
+     * @param maxAmount the maximum amount to extract
+     * @param tx the transaction
+     * @return the fluid extracted
+     */
+    public static FluidStack drain(@Nullable ResourceHandler<FluidResource> handler, int maxAmount, TransactionContext tx) {
+        if (handler == null || maxAmount <= 0) return FluidStack.EMPTY;
+        ResourceStack<FluidResource> drained = ResourceHandlerUtil.extractFirst(handler, r -> true, maxAmount, tx);
+        return drained == null ? FluidStack.EMPTY : drained.resource().toStack(drained.amount());
     }
 
     /**
