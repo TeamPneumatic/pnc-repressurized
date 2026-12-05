@@ -1,0 +1,73 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic"
+      },
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic_secondary"
+      },
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic_eyepiece"
+      },
+      {
+        "texture": "pneumaticcraft:pneumatic_translucent"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic"
+      },
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic_secondary"
+      },
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic_eyepiece"
+      },
+      {
+        "texture": "pneumaticcraft:pneumatic_translucent"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic"
+      },
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic_secondary"
+      },
+      {
+        "dyeable": {
+          "color_when_undyed": -6265536
+        },
+        "texture": "pneumaticcraft:pneumatic_eyepiece"
+      },
+      {
+        "texture": "pneumaticcraft:pneumatic_translucent"
+      }
+    ]
+  }
+}

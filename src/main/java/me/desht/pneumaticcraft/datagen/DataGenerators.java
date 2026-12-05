@@ -53,5 +53,6 @@ public class DataGenerators {
         event.createProvider(ModAdvancementProvider::new);
         event.createProvider(ModGLMProvider::new);
         event.createProvider(ModDataMapProvider::new);
+        event.createProvider(ModEquipmentAssetProvider::new);
     }
 }

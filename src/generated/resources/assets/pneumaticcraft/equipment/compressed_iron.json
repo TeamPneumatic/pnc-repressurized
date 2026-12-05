@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "pneumaticcraft:compressed_iron"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "pneumaticcraft:compressed_iron"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "pneumaticcraft:compressed_iron"
+      }
+    ]
+  }
+}
