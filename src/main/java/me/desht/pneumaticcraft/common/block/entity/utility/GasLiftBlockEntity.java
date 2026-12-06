@@ -57,6 +57,7 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import javax.annotation.Nonnull;
@@ -166,13 +167,15 @@ public class GasLiftBlockEntity extends AbstractAirHandlingBlockEntity implement
             if (isPipe(level, getBlockPos().offset(0, -currentDepth, 0))) {
                 BlockPos pos1 = getBlockPos().relative(Direction.DOWN, currentDepth);
                 ItemStack toInsert = new ItemStack(level.getBlockState(pos1).getBlock());
-                if (IOHelper.insert(inventory, 0, toInsert, true).isEmpty()) {
-                    IOHelper.insert(inventory, 0, toInsert, false);
-                    level.destroyBlock(pos1, false);
-                    addAir(-100);
-                    currentDepth--;
-                } else {
-                    status = Status.IDLE;
+                try (Transaction tx = Transaction.openRoot()) {
+                    if (IOHelper.insert(inventory, 0, toInsert, tx).isEmpty()) {
+                        tx.commit();
+                        level.destroyBlock(pos1, false);
+                        addAir(-100);
+                        currentDepth--;
+                    } else {
+                        status = Status.IDLE;
+                    }
                 }
             } else {
                 currentDepth--;
@@ -189,27 +192,29 @@ public class GasLiftBlockEntity extends AbstractAirHandlingBlockEntity implement
             BlockPos pos1 = getBlockPos().relative(Direction.DOWN, currentDepth);
             final Level level = nonNullLevel();
             if (!isPipe(level, pos1)) {
-                ItemStack extracted = IOHelper.extract(inventory, 0, 1, true);
-                if (extracted.getItem() == ModBlocks.DRILL_PIPE.get().asItem()) {
-                    BlockState currentState = level.getBlockState(pos1);
-                    BlockState newState = ((BlockItem) extracted.getItem()).getBlock().defaultBlockState();
+                try (Transaction tx = Transaction.openRoot()) {
+                    ItemStack extracted = IOHelper.extract(inventory, 0, 1, tx);
+                    if (extracted.getItem() == ModBlocks.DRILL_PIPE.get().asItem()) {
+                        BlockState currentState = level.getBlockState(pos1);
+                        BlockState newState = ((BlockItem) extracted.getItem()).getBlock().defaultBlockState();
 
-                    int airRequired = Math.round(66.66f * currentState.getDestroySpeed(level, pos1));
-                    if (airHandler.getAir() > airRequired) {
-                        IOHelper.extract(inventory, 0, 1, false);
-                        level.destroyBlock(pos1, false);
-                        level.setBlockAndUpdate(pos1, newState);
-                        // kludge: don't permit placing more than one tube per tick
-                        // causes BE cache problems - root cause to be determined
-                        workTimer = 19;
-                        addAir(-airRequired);
+                        int airRequired = Math.round(66.66f * currentState.getDestroySpeed(level, pos1));
+                        if (airHandler.getAir() > airRequired) {
+                            tx.commit();
+                            level.destroyBlock(pos1, false);
+                            level.setBlockAndUpdate(pos1, newState);
+                            // kludge: don't permit placing more than one tube per tick
+                            // causes BE cache problems - root cause to be determined
+                            workTimer = 19;
+                            addAir(-airRequired);
+                        } else {
+                            status = Status.IDLE;
+                            currentDepth--;
+                        }
                     } else {
                         status = Status.IDLE;
                         currentDepth--;
                     }
-                } else {
-                    status = Status.IDLE;
-                    currentDepth--;
                 }
             }
         } else {

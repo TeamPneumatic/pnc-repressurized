@@ -54,6 +54,7 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.*;
 import java.util.Optional;
@@ -91,10 +92,12 @@ public class MemoryStickItem extends Item implements ColorHandlers.ITintableItem
                     // take XP fluid from the stick and give to player
                     int xpToGive = EnchantmentUtils.getExperienceForLevel(playerIn.experienceLevel + 1) - playerXp;
                     int fluidAmount = xpToGive * ratio;
-                    FluidStack toDrain = FluidUtils.drain(handler, fluidAmount, true);
-                    if (!toDrain.isEmpty()) {
-                        EnchantmentUtils.addPlayerXP(playerIn, toDrain.getAmount() / ratio);
-                        FluidUtils.drain(handler, toDrain.getAmount(), false);
+                    try (Transaction tx = Transaction.openRoot()) {
+                        FluidStack drained = FluidUtils.drain(handler, fluidAmount, tx);
+                        if (!drained.isEmpty()) {
+                            tx.commit();
+                            EnchantmentUtils.addPlayerXP(playerIn, drained.getAmount() / ratio);
+                        }
                     }
                 } else {
                     if (playerXp > 0) {
@@ -105,11 +108,13 @@ public class MemoryStickItem extends Item implements ColorHandlers.ITintableItem
                         }
                         int fluidAmount = xpToTake * ratio;
                         FluidStack toFill = new FluidStack(ModFluids.MEMORY_ESSENCE.get(), fluidAmount);
-                        int filled = FluidUtils.fill(handler, toFill, true);
-                        if (filled >= ratio) {
-                            EnchantmentUtils.addPlayerXP(playerIn, -(filled / ratio));
-                            FluidUtils.fill(handler, new FluidStack(ModFluids.MEMORY_ESSENCE.get(), filled), false);
+                        try (Transaction tx = Transaction.openRoot()) {
+                            int filled = FluidUtils.fill(handler, toFill, tx);
+                            if (filled >= ratio) {
+                                tx.commit();
+                                EnchantmentUtils.addPlayerXP(playerIn, -(filled / ratio));
                             }
+                        }
                     }
                 }
             });

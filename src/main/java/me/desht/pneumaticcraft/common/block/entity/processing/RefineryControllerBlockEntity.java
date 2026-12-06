@@ -264,13 +264,7 @@ public class RefineryControllerBlockEntity extends AbstractTickingBlockEntity
     }
 
     private void tryMoveFluid(ResourceHandler<FluidResource> sourceHandler, ResourceHandler<FluidResource> destHandler) {
-        FluidStack fluid = FluidUtils.drain(sourceHandler, sourceHandler.getCapacityAsInt(0, FluidResource.EMPTY), true);
-        if (!fluid.isEmpty()) {
-            int moved = FluidUtils.fill(destHandler, fluid, false);
-            if (moved > 0) {
-                FluidUtils.drain(sourceHandler, moved, false);
-            }
-        }
+        FluidUtils.transfer(sourceHandler, destHandler, sourceHandler.getCapacityAsInt(0, FluidResource.EMPTY), false);
     }
 
     public void clearOutputCache() {

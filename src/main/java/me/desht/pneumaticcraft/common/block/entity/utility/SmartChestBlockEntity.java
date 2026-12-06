@@ -62,6 +62,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.joml.Vector3f;
 
 import javax.annotation.Nonnull;
@@ -130,11 +131,8 @@ public class SmartChestBlockEntity extends AbstractTickingBlockEntity
                 // empty inventory
                 return false;
             }
-            ItemStack excess = IOHelper.insert(dstHandler, toPush, false);
-            int transferred = toPush.getCount() - excess.getCount();
-            if (transferred > 0) {
+            if (moveItems(inventory, pushSlots.getOrDefault(dir, 0), dstHandler, toPush)) {
                 // success!
-                IOHelper.extract(inventory, pushSlots.getOrDefault(dir, 0), transferred, false);
                 return true;
             } else {
                 // this item can't be pushed... move on
@@ -174,11 +172,8 @@ public class SmartChestBlockEntity extends AbstractTickingBlockEntity
                 // source inventory is empty
                 return false;
             }
-            ItemStack excess = IOHelper.insert(inventory, toPull, false);
-            int transferred = toPull.getCount() - excess.getCount();
-            if (transferred > 0) {
+            if (moveItems(srcHandler, pullSlots.getOrDefault(dir, 0), inventory, toPull)) {
                 // success!
-                IOHelper.extract(srcHandler, pullSlots.getOrDefault(dir, 0), transferred, false);
                 return true;
             } else {
                 // this item can't be inserted into this chest... move on to next item next tick
@@ -225,6 +220,17 @@ public class SmartChestBlockEntity extends AbstractTickingBlockEntity
         if (slotMap.getOrDefault(dir, 0) >= handler.size()) {
             slotMap.remove(dir);
         }
+    }
+
+    private static boolean moveItems(ResourceHandler<ItemResource> from, int slot, ResourceHandler<ItemResource> to, ItemStack stack) {
+        try (Transaction tx = Transaction.openRoot()) {
+            int transferred = stack.getCount() - IOHelper.insert(to, stack, tx).getCount();
+            if (transferred > 0 && IOHelper.extract(from, slot, transferred, tx).getCount() == transferred) {
+                tx.commit();
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

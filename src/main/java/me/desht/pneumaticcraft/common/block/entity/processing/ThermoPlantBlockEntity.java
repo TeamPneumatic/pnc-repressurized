@@ -65,6 +65,7 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -209,16 +210,16 @@ public class ThermoPlantBlockEntity extends AbstractAirHandlingBlockEntity imple
             heatExchanger.addHeat(-currentRecipe.heatUsed(heatExchanger.getAmbientTemperature()) * speedBoost * 0.75f * progressDivider);
         }
         if (craftingProgress >= CRAFTING_TIME) {
-            int filled = FluidUtils.fill(outputTank, currentRecipe.getOutputFluid().copy(), true);
-            ItemStack excess = IOHelper.insert(outputItemHandler, 0, currentRecipe.getOutputItem().copy(), true);
-            if (filled == currentRecipe.getOutputFluid().getAmount() && excess.isEmpty()) {
-                FluidUtils.fill(outputTank, currentRecipe.getOutputFluid().copy(), false);
-                IOHelper.insert(outputItemHandler, 0, currentRecipe.getOutputItem().copy(), false);
-                FluidUtils.drain(inputTank, currentRecipe.getInputFluidAmount(), false);
-                IOHelper.extract(inputItemHandler, 0, getInputItemCount(), false);
-                craftingProgress -= CRAFTING_TIME;
-            } else {
-                problem = TPProblem.OUTPUT_BLOCKED;
+            try (Transaction tx = Transaction.openRoot()) {
+                if (FluidUtils.fill(outputTank, currentRecipe.getOutputFluid(), tx) == currentRecipe.getOutputFluid().getAmount()
+                        && IOHelper.insert(outputItemHandler, 0, currentRecipe.getOutputItem(), tx).isEmpty()) {
+                    FluidUtils.drain(inputTank, currentRecipe.getInputFluidAmount(), tx);
+                    IOHelper.extract(inputItemHandler, 0, getInputItemCount(), tx);
+                    tx.commit();
+                    craftingProgress -= CRAFTING_TIME;
+                } else {
+                    problem = TPProblem.OUTPUT_BLOCKED;
+                }
             }
         }
         didWork = problem == TPProblem.OK;

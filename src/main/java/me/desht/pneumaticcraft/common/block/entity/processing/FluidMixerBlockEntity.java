@@ -60,6 +60,7 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import javax.annotation.Nonnull;
@@ -153,7 +154,7 @@ public class FluidMixerBlockEntity extends AbstractAirHandlingBlockEntity implem
         }
         if (rsController.shouldRun() && currentRecipe != null) {
             if (craftingProgress < maxProgress) {
-                if (getPressure() >= requiredPressure && takeInputIngredients(true)) {
+                if (getPressure() >= requiredPressure && hasInputIngredients()) {
                     craftingProgress += 100 * (1 + Math.min(getPressure() - requiredPressure, 1.5f));
                     didWork = true;
                     airUsed += 2.5f * getPressure();
@@ -164,14 +165,13 @@ public class FluidMixerBlockEntity extends AbstractAirHandlingBlockEntity implem
                     }
                 }
             } else {
-                if (hasOutputSpace() && takeInputIngredients(false)) {
-                    if (!currentRecipe.getOutputFluid().isEmpty()) {
-                        FluidUtils.fill(outputTank, currentRecipe.getOutputFluid().copy(), false);
+                try (Transaction tx = Transaction.openRoot()) {
+                    if (takeInputIngredients(tx)
+                            && FluidUtils.fill(outputTank, currentRecipe.getOutputFluid(), tx) == currentRecipe.getOutputFluid().getAmount()
+                            && IOHelper.insert(outputInv, 0, currentRecipe.getOutputItem(), tx).isEmpty()) {
+                        tx.commit();
+                        craftingProgress -= maxProgress;
                     }
-                    if (!currentRecipe.getOutputItem().isEmpty()) {
-                        IOHelper.insert(outputInv, 0, currentRecipe.getOutputItem().copy(), false);
-                    }
-                    craftingProgress -= maxProgress;
                 }
             }
         }
@@ -196,25 +196,23 @@ public class FluidMixerBlockEntity extends AbstractAirHandlingBlockEntity implem
         return currentRecipeIdSynced;
     }
 
-    private boolean takeInputIngredients(boolean simulate) {
+    private boolean hasInputIngredients() {
+        try (Transaction tx = Transaction.openRoot()) {
+            return takeInputIngredients(tx);
+        }
+    }
+
+    private boolean takeInputIngredients(TransactionContext tx) {
         if (currentRecipe.getInput1().test(inputTank1.getFluid()) && currentRecipe.getInput2().test(inputTank2.getFluid())) {
-            FluidStack f1 = FluidUtils.drain(inputTank1, currentRecipe.getInput1().amount(), simulate);
-            FluidStack f2 = FluidUtils.drain(inputTank2, currentRecipe.getInput2().amount(), simulate);
+            FluidStack f1 = FluidUtils.drain(inputTank1, currentRecipe.getInput1().amount(), tx);
+            FluidStack f2 = FluidUtils.drain(inputTank2, currentRecipe.getInput2().amount(), tx);
             return f1.getAmount() == currentRecipe.getInput1().amount() && f2.getAmount() == currentRecipe.getInput2().amount();
         } else if (currentRecipe.getInput2().test(inputTank1.getFluid()) && currentRecipe.getInput1().test(inputTank2.getFluid())) {
-            FluidStack f1 = FluidUtils.drain(inputTank1, currentRecipe.getInput2().amount(), simulate);
-            FluidStack f2 = FluidUtils.drain(inputTank2, currentRecipe.getInput1().amount(), simulate);
+            FluidStack f1 = FluidUtils.drain(inputTank1, currentRecipe.getInput2().amount(), tx);
+            FluidStack f2 = FluidUtils.drain(inputTank2, currentRecipe.getInput1().amount(), tx);
             return f1.getAmount() == currentRecipe.getInput2().amount() && f2.getAmount() == currentRecipe.getInput1().amount();
         }
         return false;
-    }
-
-    public boolean hasOutputSpace() {
-        if (!currentRecipe.getOutputItem().isEmpty() && !IOHelper.insert(outputInv, 0, currentRecipe.getOutputItem(), true).isEmpty()) {
-            return false;
-        }
-        return currentRecipe.getOutputFluid().isEmpty()
-                || FluidUtils.fill(outputTank, currentRecipe.getOutputFluid(), true) >= currentRecipe.getOutputFluid().getAmount();
     }
 
     private Optional<RecipeHolder<FluidMixerRecipe>> findApplicableRecipe() {
