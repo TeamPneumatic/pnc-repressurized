@@ -34,24 +34,24 @@ import snownee.jade.api.WailaPlugin;
 public class WailaRegistration implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration iRegistrar) {
-        iRegistrar.registerBlockDataProvider(new PneumaticProvider.DataProvider(), AbstractPneumaticCraftBlockEntity.class);
-        iRegistrar.registerBlockDataProvider(new SemiblockProvider.DataProvider(), BlockEntity.class);
-        iRegistrar.registerBlockDataProvider(new RedstoneControlProvider.DataProvider(), AbstractPneumaticCraftBlockEntity.class);
-        iRegistrar.registerBlockDataProvider(new TubeModuleProvider.DataProvider(), PressureTubeBlockEntity.class);
+        iRegistrar.registerBlockDataProvider(new PneumaticDataProvider(), AbstractPneumaticCraftBlockEntity.class);
+        iRegistrar.registerBlockDataProvider(new SemiblockDataProvider(), BlockEntity.class);
+        iRegistrar.registerBlockDataProvider(new RedstoneControlDataProvider(), AbstractPneumaticCraftBlockEntity.class);
+        iRegistrar.registerBlockDataProvider(new TubeModuleDataProvider(), PressureTubeBlockEntity.class);
 
-        iRegistrar.registerEntityDataProvider(new EntityProvider.DataProvider(), LivingEntity.class);
-        iRegistrar.registerEntityDataProvider(new EntityProvider.DataProvider(), AbstractSemiblockEntity.class);
+        iRegistrar.registerEntityDataProvider(new EntityDataProvider(), LivingEntity.class);
+        iRegistrar.registerEntityDataProvider(new EntityDataProvider(), AbstractSemiblockEntity.class);
     }
 
     @Override
     public void registerClient(IWailaClientRegistration iRegistrar) {
-        iRegistrar.registerBlockComponent(new PneumaticProvider.ComponentProvider(), Block.class);
-        iRegistrar.registerBlockComponent(new SemiblockProvider.ComponentProvider(), Block.class);
-        iRegistrar.registerBlockComponent(new RedstoneControlProvider.ComponentProvider(), AbstractPneumaticCraftBlock.class);
-        iRegistrar.registerBlockComponent(new TubeModuleProvider.ComponentProvider(), PressureTubeBlock.class);
-        iRegistrar.registerBlockComponent(new CamoProvider.ComponentProvider(), AbstractPneumaticCraftBlock.class);
+        iRegistrar.registerBlockComponent(new PneumaticComponentProvider(), Block.class);
+        iRegistrar.registerBlockComponent(new SemiblockComponentProvider(), Block.class);
+        iRegistrar.registerBlockComponent(new RedstoneControlComponentProvider(), AbstractPneumaticCraftBlock.class);
+        iRegistrar.registerBlockComponent(new TubeModuleComponentProvider(), PressureTubeBlock.class);
+        iRegistrar.registerBlockComponent(new CamoComponentProvider(), AbstractPneumaticCraftBlock.class);
 
-        iRegistrar.registerEntityComponent(new EntityProvider.ComponentProvider(), LivingEntity.class);
-        iRegistrar.registerEntityComponent(new EntityProvider.ComponentProvider(), AbstractSemiblockEntity.class);
+        iRegistrar.registerEntityComponent(new EntityComponentProvider(), LivingEntity.class);
+        iRegistrar.registerEntityComponent(new EntityComponentProvider(), AbstractSemiblockEntity.class);
     }
 }

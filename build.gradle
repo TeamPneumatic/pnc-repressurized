@@ -113,7 +113,7 @@ sourceSets {
 //  is not ported yet) is excluded from compilation; ThirdPartyManager doesn't load it
 def disabledIntegrations = [
 		'botania', 'coldsweat', 'computercraft', 'crafttweaker', 'create', 'curios', 'ffs', 'ftbteams',
-		'gamestages', 'immersiveengineering', 'mekanism', 'patchouli', 'theoneprobe', 'waila'
+		'gamestages', 'immersiveengineering', 'mekanism', 'patchouli', 'theoneprobe'
 ]
 sourceSets.main.java {
 	disabledIntegrations.each { exclude "me/desht/pneumaticcraft/common/thirdparty/${it}/**" }
@@ -199,7 +199,7 @@ dependencies {
 
 //	compileOnly("com.simibubi.create:create-1.20.1:${create_version}:slim") { transitive = false }
 
-//	localImplementation("curse.maven:jade-324717:${jade_curse_id}")
+	localImplementation("curse.maven:jade-324717:${jade_curse_id}")
 
 //	localImplementation("curse.maven:cold-sweat-506194:${cold_sweat_curse_id}-sources-${cold_sweat_curse_sources_id}")
 
