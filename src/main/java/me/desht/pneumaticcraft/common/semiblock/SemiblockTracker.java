@@ -54,7 +54,7 @@ public enum SemiblockTracker implements SemiblockAccess {
 
     @Override
     public ISemiBlock getSemiblock(Level level, BlockPos pos, Direction direction) {
-        if (!level.isLoaded(pos)) return null;
+        if (!level.isLoaded(pos) || level.isClientSide()) return null;
 
         Map<BlockPos, SemiblockCollection> map = semiblockMap.get(getKey(level));
         if (map == null) return null;
@@ -69,7 +69,7 @@ public enum SemiblockTracker implements SemiblockAccess {
 
     @Override
     public Stream<ISemiBlock> getAllSemiblocks(Level level, BlockPos pos, Direction offsetDir) {
-        if (!level.isLoaded(pos)) return Stream.empty();
+        if (!level.isLoaded(pos) || level.isClientSide()) return Stream.empty();
 
         Map<BlockPos, SemiblockCollection> map = semiblockMap.computeIfAbsent(getKey(level), k -> new HashMap<>());
         if (map.isEmpty()) return Stream.empty();
@@ -87,12 +87,14 @@ public enum SemiblockTracker implements SemiblockAccess {
      * @param direction the side of the block, or null for the block itself
      */
     public void clearSemiblock(Level level, BlockPos pos, Direction direction) {
-        Map<BlockPos, SemiblockCollection> map = semiblockMap.computeIfAbsent(getKey(level), k -> new HashMap<>());
-        SemiblockCollection sc = map.get(pos);
-        if (sc != null) {
-            sc.clear(direction);
-            if (sc.isEmpty()) {
-                map.remove(pos);
+        if (!level.isClientSide()) {
+            Map<BlockPos, SemiblockCollection> map = semiblockMap.computeIfAbsent(getKey(level), k -> new HashMap<>());
+            SemiblockCollection sc = map.get(pos);
+            if (sc != null) {
+                sc.clear(direction);
+                if (sc.isEmpty()) {
+                    map.remove(pos);
+                }
             }
         }
     }
@@ -105,13 +107,15 @@ public enum SemiblockTracker implements SemiblockAccess {
      * @param entity the semiblock entity
      */
     public void putSemiblock(Level level, BlockPos pos, ISemiBlock entity) {
-        Map<BlockPos, SemiblockCollection> map = semiblockMap.computeIfAbsent(getKey(level), k -> new HashMap<>());
+        if (!level.isClientSide()) {
+            Map<BlockPos, SemiblockCollection> map = semiblockMap.computeIfAbsent(getKey(level), k -> new HashMap<>());
 
-        SemiblockCollection sc = map.get(pos);
-        if (sc == null) {
-            map.put(pos, new SemiblockCollection(entity));
-        } else {
-            sc.set(entity);
+            SemiblockCollection sc = map.get(pos);
+            if (sc == null) {
+                map.put(pos, new SemiblockCollection(entity));
+            } else {
+                sc.set(entity);
+            }
         }
     }
 

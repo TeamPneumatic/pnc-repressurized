@@ -14,7 +14,7 @@ public class BaseSpawnerMixin {
     @Inject(method="isNearPlayer", at = @At("RETURN"), cancellable = true)
     private void onIsNearPlayer(Level pLevel, BlockPos pPos, CallbackInfoReturnable<Boolean> cir) {
         //noinspection ConstantConditions
-        if (SpawnerAgitatorEntity.isAgitated((BaseSpawner)(Object) this)) {
+        if (!pLevel.isClientSide() && SpawnerAgitatorEntity.isAgitated((BaseSpawner)(Object) this)) {
             cir.setReturnValue(true);
             cir.cancel();
         }
