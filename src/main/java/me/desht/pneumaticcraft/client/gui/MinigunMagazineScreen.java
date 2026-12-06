@@ -22,14 +22,19 @@ import me.desht.pneumaticcraft.client.util.GuiUtils;
 import me.desht.pneumaticcraft.common.block.entity.AbstractPneumaticCraftBlockEntity;
 import me.desht.pneumaticcraft.common.inventory.MinigunMagazineMenu;
 import me.desht.pneumaticcraft.common.item.minigun.MinigunItem;
+import me.desht.pneumaticcraft.common.network.PacketGuiButton;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.lib.Textures;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
@@ -70,6 +75,22 @@ public class MinigunMagazineScreen extends AbstractPneumaticCraftContainerScreen
     }
 
     @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClicked) {
+        if (event.button() == 2) {
+            // middle mouse button to lock/unlock a slot
+            // we can't check for "mouse pick" action in the MinigunMagazineMenu because that only works in creative mode
+            int slot = findAmmoSlot(event.x(), event.y());
+            if (slot >= 0) {
+                ClientPacketDistributor.sendToServer(new PacketGuiButton("toggle_lock:" + slot));
+                ClientUtils.getClientPlayer().playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.5f, 1.0f);
+                return true;
+            }
+        }
+
+        return super.mouseClicked(event, doubleClicked);
+    }
+
+    @Override
     public void drawExtras(ScreenEvent.Render.Foreground event) {
         if (lockedSlot >= 0) {
             // highlight the locked slot with a semitransparent green tint
@@ -82,5 +103,16 @@ public class MinigunMagazineScreen extends AbstractPneumaticCraftContainerScreen
             event.getGuiGraphics().verticalLine(minX, minY, minY + 16, 0xFF00D000);
             event.getGuiGraphics().verticalLine(minX + 16, minY, minY + 16, 0xFF00D000);
         }
+    }
+
+    private int findAmmoSlot(double mouseX, double mouseY) {
+        for (int i = 0; i < MinigunItem.MAGAZINE_SIZE && i < menu.slots.size(); ++i) {
+            Slot slot = menu.slots.get(i);
+            if (isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY) && slot.isActive()) {
+                return i;
+            }
+        }
+
+        return -1;
     }
 }

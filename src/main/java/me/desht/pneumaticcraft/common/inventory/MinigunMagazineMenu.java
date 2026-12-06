@@ -24,6 +24,7 @@ import me.desht.pneumaticcraft.common.registry.ModDataComponents;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.registry.ModMenuTypes;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
@@ -67,21 +68,26 @@ public class MinigunMagazineMenu extends AbstractPneumaticCraftMenu<AbstractPneu
     }
 
     @Override
-    public void clicked(int slotId, int dragType, ContainerInput clickType, Player player) {
-        if (clickType == ContainerInput.CLONE && slotId >= 0 && slotId < MinigunItem.MAGAZINE_SIZE) {
-            // middle-click (or whatever "pick block" is bound to) to lock a slot
-            ItemStack gunStack = player.getItemInHand(hand);
-            if (gunStack.getItem() instanceof MinigunItem) {
-                int slot = MinigunItem.getLockedSlot(gunStack);
-                gunStack.set(ModDataComponents.MINIGUN_LOCKED_SLOT, slot == slotId ? NOT_LOCKED : slotId);
-                if (player.level().isClientSide()) {
-                    player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.5f, 1.0f);
+    public void handleGUIButtonPress(String tag, boolean shiftHeld, ServerPlayer player) {
+        if (tag.startsWith("toggle_lock:")) {
+            try {
+                int newSlot = Integer.parseInt(tag.substring(12));
+                ItemStack gunStack = player.getItemInHand(hand);
+                if (gunStack.getItem() instanceof MinigunItem && newSlot >= 0 && newSlot < MinigunItem.MAGAZINE_SIZE) {
+                    int slot = MinigunItem.getLockedSlot(gunStack);
+                    gunStack.set(ModDataComponents.MINIGUN_LOCKED_SLOT, slot == newSlot ? NOT_LOCKED : newSlot);
                 }
+            } catch (NumberFormatException ignore) {
             }
         } else {
-            super.clicked(slotId, dragType, clickType, player);
-            gunInv.save();
+            super.handleGUIButtonPress(tag, shiftHeld, player);
         }
+    }
+
+    @Override
+    public void clicked(int slotId, int dragType, ContainerInput clickType, Player player) {
+        super.clicked(slotId, dragType, clickType, player);
+        gunInv.save();
     }
 
     public InteractionHand getHand() {
