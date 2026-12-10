@@ -53,9 +53,9 @@ import static me.desht.pneumaticcraft.common.registry.ModBlocks.*;
 import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 /**
- * Blockstates for all blocks, and models for the blocks which use template models (cubes, slabs, stairs, walls
- * and child models which only set textures). Models with their own elements, OBJ models and custom loader models
- * are hand-made and stay in src/main/resources.
+ * Blockstates for all blocks, and models for the blocks which use template models (cubes, slabs, stairs, walls,
+ * particle-only fluid blocks and child models which only set textures). Models with their own elements, OBJ models
+ * and custom loader models are hand-made and stay in src/main/resources.
  */
 class ModBlockModelGenerators {
     private final BlockModelGenerators gen;
@@ -80,10 +80,7 @@ class ModBlockModelGenerators {
                 ASSEMBLY_PLATFORM, COMPRESSED_BRICK_TILE, COMPRESSED_BRICKS, COMPRESSED_IRON_BLOCK, COMPRESSED_STONE,
                 CREATIVE_COMPRESSED_IRON_BLOCK, CREATIVE_COMPRESSOR, DRILL_PIPE, ELECTROSTATIC_COMPRESSOR, EMPTY_SPAWNER,
                 ETCHING_TANK, PRESSURE_CHAMBER_GLASS, PRESSURIZED_SPAWNER, REINFORCED_BRICK_TILE, REINFORCED_BRICKS,
-                REINFORCED_STONE, SENTRY_TURRET, THERMAL_COMPRESSOR,
-                // fluid blocks
-                BIODIESEL, DIESEL, ETHANOL, GASOLINE, KEROSENE, LPG, LUBRICANT, MEMORY_ESSENCE, OIL, PLASTIC,
-                VEGETABLE_OIL, YEAST_CULTURE
+                REINFORCED_STONE, SENTRY_TURRET, THERMAL_COMPRESSOR
         }) {
             simple(b.get(), ModelLocationUtils.getModelLocation(b.get()));
         }
@@ -93,6 +90,7 @@ class ModBlockModelGenerators {
         simple(DRONE_REDSTONE_EMITTER.get(), Identifier.withDefaultNamespace("block/air"));
         simple(KEROSENE_LAMP_LIGHT.get(), Identifier.withDefaultNamespace("block/air"));
         simple(ETCHING_ACID.get(), Identifier.withDefaultNamespace("block/water"));
+        fluidBlocks();
 
         pressureTube(PRESSURE_TUBE.get(), "");
         pressureTube(REINFORCED_PRESSURE_TUBE.get(), "reinforced");
@@ -164,6 +162,22 @@ class ModBlockModelGenerators {
 
     private void simple(Block block, Identifier model) {
         gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, plainVariant(model)));
+    }
+
+    private void fluidBlocks() {
+        for (Supplier<? extends Block> b : new Supplier[]{BIODIESEL, DIESEL, ETHANOL, GASOLINE, KEROSENE, LPG, LUBRICANT, VEGETABLE_OIL, YEAST_CULTURE}) {
+            fluidBlock(b.get(), "thick_fluid_still");
+        }
+        fluidBlock(MEMORY_ESSENCE.get(), "memory_essence_still");
+        fluidBlock(OIL.get(), "oil_still");
+        fluidBlock(PLASTIC.get(), "plastic_still");
+    }
+
+    /**
+     * Liquid blocks are drawn by the fluid renderer, so their model only provides the particle texture.
+     */
+    private void fluidBlock(Block block, String particle) {
+        gen.createAirLikeBlock(block, texture("fluid/" + particle));
     }
 
     private void pressureTube(Block block, String prefix) {
