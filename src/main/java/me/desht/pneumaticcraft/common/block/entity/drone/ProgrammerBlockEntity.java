@@ -34,12 +34,11 @@ import me.desht.pneumaticcraft.common.registry.ModSounds;
 import me.desht.pneumaticcraft.common.util.DirectionUtil;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import net.minecraft.util.Util;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -52,6 +51,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -99,26 +100,27 @@ public class ProgrammerBlockEntity extends AbstractTickingBlockEntity implements
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        inventory.deserializeNBT(provider, tag.getCompoundOrEmpty("Items"));
+        inventory.deserialize(input.childOrEmpty("Items"));
         displayedStack = inventory.getStackInSlot(0);
-        programOnInsert = tag.getBooleanOr("ProgramOnInsert", false);
-        history.addAll(tag.getListOrEmpty("history"));
+        programOnInsert = input.getBooleanOr("ProgramOnInsert", false);
+        input.listOrEmpty("history", ExtraCodecs.NBT).forEach(history::add);
         if (history.isEmpty()) {
             history.add(new ListTag());
         }
-        readProgWidgetsFromNBT(tag.getListOrEmpty(IProgrammable.NBT_WIDGETS), provider);
+        setProgWidgets(ProgWidgetUtils.readWidgets(input, IProgrammable.NBT_WIDGETS));
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.put("Items", inventory.serializeNBT(provider));
-        tag.put("history", Util.make(new ListTag(), l -> l.addAll(history)));
-        tag.putBoolean("ProgramOnInsert", programOnInsert);
-        tag.put(IProgrammable.NBT_WIDGETS, ProgWidgetUtils.putWidgetsToNBT(provider, progWidgets));
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        inventory.serialize(output.child("Items"));
+        ValueOutput.TypedOutputList<Tag> historyList = output.list("history", ExtraCodecs.NBT);
+        history.forEach(historyList::add);
+        output.putBoolean("ProgramOnInsert", programOnInsert);
+        ProgWidgetUtils.writeWidgets(output, IProgrammable.NBT_WIDGETS, progWidgets);
     }
 
     public List<IProgWidget> mergeWidgetsFromNBT(List<IProgWidget> toMerge) {
@@ -174,8 +176,12 @@ public class ProgrammerBlockEntity extends AbstractTickingBlockEntity implements
     }
 
     public void readProgWidgetsFromNBT(Tag tag, HolderLookup.Provider provider) {
+        setProgWidgets(ProgWidgetUtils.getWidgetsFromNBT(provider, tag));
+    }
+
+    private void setProgWidgets(List<IProgWidget> widgets) {
         progWidgets.clear();
-        progWidgets.addAll(ProgWidgetUtils.getWidgetsFromNBT(provider, tag));
+        progWidgets.addAll(widgets);
         ProgWidgetUtils.updatePuzzleConnections(progWidgets);
     }
 

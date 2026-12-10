@@ -28,12 +28,10 @@ import me.desht.pneumaticcraft.common.util.ContainerWrappedItemHandler;
 import net.minecraft.IdentifierException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -44,6 +42,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -54,6 +54,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 public class ReinforcedChestBlockEntity extends AbstractPneumaticCraftBlockEntity implements MenuProvider, IComparatorSupport {
     public static final int CHEST_SIZE = 36;
@@ -82,33 +83,34 @@ public class ReinforcedChestBlockEntity extends AbstractPneumaticCraftBlockEntit
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         if (lootTable != null) {
-            tag.putString(NBT_LOOT_TABLE, lootTable.identifier().toString());
+            output.putString(NBT_LOOT_TABLE, lootTable.identifier().toString());
             if (lootTableSeed != 0L) {
-                tag.putLong(NBT_LOOT_TABLE_SEED, lootTableSeed);
+                output.putLong(NBT_LOOT_TABLE_SEED, lootTableSeed);
             }
         } else {
-            tag.put(NBT_ITEMS, inventory.serializeNBT(provider));
+            inventory.serialize(output.child(NBT_ITEMS));
         }
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        if (tag.contains(NBT_LOOT_TABLE)) {
+        Optional<String> lootTableId = input.getString(NBT_LOOT_TABLE);
+        if (lootTableId.isPresent()) {
             try {
-                lootTable = ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(tag.getStringOr(NBT_LOOT_TABLE, "")));
-                lootTableSeed = tag.getLongOr(NBT_LOOT_TABLE_SEED, 0L);
+                lootTable = ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(lootTableId.get()));
+                lootTableSeed = input.getLongOr(NBT_LOOT_TABLE_SEED, 0L);
                 setChanged();
             } catch (IdentifierException e) {
                 lootTable = null;
                 lootTableSeed = 0L;
             }
         } else {
-            inventory.deserializeNBT(provider, tag.getCompoundOrEmpty(NBT_ITEMS));
+            inventory.deserialize(input.childOrEmpty(NBT_ITEMS));
         }
     }
 

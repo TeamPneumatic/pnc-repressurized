@@ -24,9 +24,7 @@ import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -38,6 +36,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
@@ -98,35 +98,35 @@ public class TagWorkbenchBlockEntity extends DisplayTableBlockEntity implements 
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.put("Items", inventory.serializeNBT(provider));
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        inventory.serialize(output.child("Items"));
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        inventory.deserializeNBT(provider, tag.getCompoundOrEmpty("Items"));
+        inventory.deserialize(input.childOrEmpty("Items"));
         displayedStack = inventory.getStackInSlot(0);
         paperItemId = Item.getId(inventory.getStackInSlot(1).getItem());
         outputItemId = Item.getId(inventory.getStackInSlot(2).getItem());
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
 
-        paperItemId = tag.getIntOr("PaperItemId", 0);
-        outputItemId = tag.getIntOr("OutputItemId", 0);
+        paperItemId = input.getIntOr("PaperItemId", 0);
+        outputItemId = input.getIntOr("OutputItemId", 0);
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
 
-        tag.putInt("PaperItemId", paperItemId);
-        tag.putInt("OutputItemId", outputItemId);
+        output.putInt("PaperItemId", paperItemId);
+        output.putInt("OutputItemId", outputItemId);
     }
 
     @Nullable

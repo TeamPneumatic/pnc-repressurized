@@ -31,14 +31,11 @@ import me.desht.pneumaticcraft.common.registry.ModDataComponents;
 import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PNCFluidTank;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -47,6 +44,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -192,21 +191,21 @@ public class LiquidCompressorBlockEntity extends AbstractAirHandlingBlockEntity 
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.put("Items", ValueIOBridge.serialize(itemHandler, provider));
-        tag.putDouble("internalFuelBuffer", internalFuelBuffer);
-        tag.putFloat("burnMultiplier", burnMultiplier);
+        itemHandler.serialize(output.child("Items"));
+        output.putDouble("internalFuelBuffer", internalFuelBuffer);
+        output.putFloat("burnMultiplier", burnMultiplier);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        ValueIOBridge.deserialize(itemHandler, provider, tag.getCompoundOrEmpty("Items"));
-        internalFuelBuffer = tag.getDoubleOr("internalFuelBuffer", 0.0);
-        burnMultiplier = tag.getFloatOr("burnMultiplier", 0f);
+        itemHandler.deserialize(input.childOrEmpty("Items"));
+        internalFuelBuffer = input.getDoubleOr("internalFuelBuffer", 0.0);
+        burnMultiplier = input.getFloatOr("burnMultiplier", 0f);
     }
 
     @Override

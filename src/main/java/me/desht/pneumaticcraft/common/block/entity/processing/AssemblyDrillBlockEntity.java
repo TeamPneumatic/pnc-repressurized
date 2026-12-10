@@ -25,12 +25,12 @@ import me.desht.pneumaticcraft.common.registry.ModRecipeTypes;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import me.desht.pneumaticcraft.lib.BlockEntityConstants;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class AssemblyDrillBlockEntity extends AbstractAssemblyRobotBlockEntity {
     @DescSynced
@@ -107,20 +107,20 @@ public class AssemblyDrillBlockEntity extends AbstractAssemblyRobotBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putBoolean("drill", isDrillOn);
-        tag.putFloat("drillSpeed", drillSpeed);
-        tag.putInt("drillStep", drillStep);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putBoolean("drill", isDrillOn);
+        output.putFloat("drillSpeed", drillSpeed);
+        output.putInt("drillStep", drillStep);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        isDrillOn = tag.getBooleanOr("drill", false);
-        drillSpeed = tag.getFloatOr("drillSpeed", 0f);
-        drillStep = tag.getIntOr("drillStep", 0);
+        isDrillOn = input.getBooleanOr("drill", false);
+        drillSpeed = input.getFloatOr("drillSpeed", 0f);
+        drillStep = input.getIntOr("drillStep", 0);
     }
 
     @Override

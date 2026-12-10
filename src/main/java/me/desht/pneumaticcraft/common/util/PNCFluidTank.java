@@ -17,10 +17,6 @@
 
 package me.desht.pneumaticcraft.common.util;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -81,16 +77,6 @@ public class PNCFluidTank extends FluidStacksResourceHandler {
 
     public int getFluidAmount() {
         return getFluid().getAmount();
-    }
-
-    public PNCFluidTank readFromNBT(HolderLookup.Provider provider, CompoundTag nbt) {
-        FluidStack fluid = FluidStack.OPTIONAL_CODEC.parse(provider.createSerializationContext(NbtOps.INSTANCE), nbt).result().orElse(FluidStack.EMPTY);
-        setFluid(fluid);
-        return this;
-    }
-
-    public Tag writeToNBT(HolderLookup.Provider provider) {
-        return FluidStack.OPTIONAL_CODEC.encodeStart(provider.createSerializationContext(NbtOps.INSTANCE), getFluid()).getOrThrow();
     }
 
     // Same format as the legacy FluidTank, so existing saved tanks still load

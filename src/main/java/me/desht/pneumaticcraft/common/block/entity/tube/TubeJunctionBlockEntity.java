@@ -8,10 +8,12 @@ import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 public class TubeJunctionBlockEntity extends AbstractAirHandlingBlockEntity {
@@ -48,14 +50,14 @@ public class TubeJunctionBlockEntity extends AbstractAirHandlingBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.put("tube2", tube2Handler.serializeNBT());
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.store("tube2", ExtraCodecs.NBT, tube2Handler.serializeNBT());
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
-        tube2Handler.deserializeNBT(tag.getCompoundOrEmpty("tube2"));
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        tube2Handler.deserializeNBT(input.read("tube2", CompoundTag.CODEC).orElseGet(CompoundTag::new));
     }
 }

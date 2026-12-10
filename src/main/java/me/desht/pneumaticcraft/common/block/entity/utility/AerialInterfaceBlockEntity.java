@@ -42,10 +42,8 @@ import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -67,6 +65,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
@@ -371,26 +371,26 @@ public class AerialInterfaceBlockEntity extends AbstractAirHandlingBlockEntity
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        playerUUID = UUID.fromString(tag.getStringOr("playerUUID", ""));
-        feedMode = FeedMode.valueOf(tag.getStringOr("feedMode", ""));
-        curXpFluid = tag.contains("curXpFluid") ? BuiltInRegistries.FLUID.getValue(Identifier.parse(tag.getStringOr("curXpFluid", ""))) : Fluids.EMPTY;
+        playerUUID = UUID.fromString(input.getStringOr("playerUUID", ""));
+        feedMode = FeedMode.valueOf(input.getStringOr("feedMode", ""));
+        curXpFluid = input.getString("curXpFluid").map(id -> BuiltInRegistries.FLUID.getValue(Identifier.parse(id))).orElse(Fluids.EMPTY);
         curXpRatio = XPFluidManager.getInstance().getXPRatio(curXpFluid);
-        energyStorage.readFromNBT(tag);
+        energyStorage.load(input);
 
         curXPFluidIndex = curXpFluid == Fluids.EMPTY ? -1 : XPFluidManager.getInstance().getAvailableLiquidXPs().indexOf(curXpFluid);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.putString("playerUUID", playerUUID.toString());
-        tag.putString("feedMode", feedMode.toString());
-        tag.putString("curXpFluid", PneumaticCraftUtils.getRegistryName(curXpFluid).orElseThrow().toString());
-        energyStorage.writeToNBT(tag);
+        output.putString("playerUUID", playerUUID.toString());
+        output.putString("feedMode", feedMode.toString());
+        output.putString("curXpFluid", PneumaticCraftUtils.getRegistryName(curXpFluid).orElseThrow().toString());
+        energyStorage.save(output);
     }
 
     @Override

@@ -47,7 +47,6 @@ import me.desht.pneumaticcraft.common.util.DirectionUtil;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PNCFluidTank;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.common.util.chunkloading.DynamicChunkLoader;
 import me.desht.pneumaticcraft.common.util.chunkloading.PlayerLogoutTracker;
 import me.desht.pneumaticcraft.common.util.fakeplayer.DroneFakePlayer;
@@ -57,7 +56,6 @@ import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -84,6 +82,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -469,60 +469,60 @@ public class ProgrammableControllerBlockEntity extends AbstractAirHandlingBlockE
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        inventory.deserializeNBT(provider, tag.getCompoundOrEmpty("Items"));
-        ValueIOBridge.deserialize(tank, provider, tag.getCompoundOrEmpty("tank"));
+        inventory.deserialize(input.childOrEmpty("Items"));
+        tank.deserialize(input.childOrEmpty("tank"));
 
-        ownerID = tag.contains("ownerID") ? UUID.fromString(tag.getStringOr("ownerID", "")) : FALLBACK_UUID;
-        ownerName = Component.literal(tag.getStringOr("ownerName", FALLBACK_NAME));
+        ownerID = input.getString("ownerID").map(UUID::fromString).orElse(FALLBACK_UUID);
+        ownerName = Component.literal(input.getStringOr("ownerName", FALLBACK_NAME));
         ownerNameClient = ownerName.getString();
 
         BaseItemStackHandler tmpInv = new BaseItemStackHandler(1);
-        ValueIOBridge.deserialize(tmpInv, provider, tag.getCompoundOrEmpty("droneItems"));
+        tmpInv.deserialize(input.childOrEmpty("droneItems"));
         droneItemHandler.setUseableSlots(tmpInv.size());
         PneumaticCraftUtils.copyItemHandler(tmpInv, droneItemHandler);
 
-        energy.readFromNBT(tag);
+        energy.load(input);
 
         itemHandlerSideConfigurator.updateHandler("droneInv", () -> droneItemHandler);
 
-        shouldChargeHeldItem = tag.getBooleanOr("chargeHeld", false);
+        shouldChargeHeldItem = input.getBooleanOr("chargeHeld", false);
 
-        variablesNBT = tag.getCompoundOrEmpty("variables");
+        variablesNBT = input.read("variables", CompoundTag.CODEC).orElseGet(CompoundTag::new);
 
-        chunkloadSelf = tag.getBooleanOr("chunkload_self", false);
-        chunkloadWorkingChunk = tag.getBooleanOr("chunkload_work", false);
-        chunkloadWorkingChunk3x3 = tag.getBooleanOr("chunkload_work_3x3", false);
+        chunkloadSelf = input.getBooleanOr("chunkload_self", false);
+        chunkloadWorkingChunk = input.getBooleanOr("chunkload_work", false);
+        chunkloadWorkingChunk3x3 = input.getBooleanOr("chunkload_work_3x3", false);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.put("Items", inventory.serializeNBT(provider));
+        inventory.serialize(output.child("Items"));
 
-        tag.put("tank", ValueIOBridge.serialize(tank, provider));
+        tank.serialize(output.child("tank"));
 
         BaseItemStackHandler handler = new BaseItemStackHandler(droneItemHandler.size());
         for (int i = 0; i < droneItemHandler.size(); i++) {
             handler.setStackInSlot(i, droneItemHandler.getStackInSlot(i));
         }
-        tag.put("droneItems", ValueIOBridge.serialize(handler, provider));
+        handler.serialize(output.child("droneItems"));
 
-        if (ownerID != null) tag.putString("ownerID", ownerID.toString());
-        if (ownerName != null) tag.putString("ownerName", ownerName.getString());
+        if (ownerID != null) output.putString("ownerID", ownerID.toString());
+        if (ownerName != null) output.putString("ownerName", ownerName.getString());
 
-        energy.writeToNBT(tag);
+        energy.save(output);
 
-        tag.putBoolean("chargeHeld", shouldChargeHeldItem);
+        output.putBoolean("chargeHeld", shouldChargeHeldItem);
 
-        if (aiManager != null) tag.put("variables", aiManager.writeToNBT(new CompoundTag()));
+        if (aiManager != null) output.store("variables", CompoundTag.CODEC, aiManager.writeToNBT(new CompoundTag()));
 
-        tag.putBoolean("chunkload_self", chunkloadSelf);
-        tag.putBoolean("chunkload_work", chunkloadWorkingChunk);
-        tag.putBoolean("chunkload_work_3x3", chunkloadWorkingChunk3x3);
+        output.putBoolean("chunkload_self", chunkloadSelf);
+        output.putBoolean("chunkload_work", chunkloadWorkingChunk);
+        output.putBoolean("chunkload_work_3x3", chunkloadWorkingChunk3x3);
     }
 
     @Override

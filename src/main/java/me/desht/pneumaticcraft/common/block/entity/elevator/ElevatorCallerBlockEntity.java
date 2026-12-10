@@ -25,9 +25,9 @@ import me.desht.pneumaticcraft.common.block.entity.RedstoneController;
 import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.Nullable;
@@ -84,40 +84,40 @@ public class ElevatorCallerBlockEntity extends AbstractTickingBlockEntity implem
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
-        emittingRedstone = tag.getBooleanOr("emittingRedstone", false);
-        thisFloor = tag.getIntOr("thisFloor", 0);
-        shouldUpdateNeighbors = tag.getBooleanOr("shouldUpdateNeighbors", false);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        emittingRedstone = input.getBooleanOr("emittingRedstone", false);
+        thisFloor = input.getIntOr("thisFloor", 0);
+        shouldUpdateNeighbors = input.getBooleanOr("shouldUpdateNeighbors", false);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putBoolean("emittingRedstone", emittingRedstone);
-        tag.putInt("thisFloor", thisFloor);
-        tag.putBoolean("shouldUpdateNeighbors", shouldUpdateNeighbors);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putBoolean("emittingRedstone", emittingRedstone);
+        output.putInt("thisFloor", thisFloor);
+        output.putBoolean("shouldUpdateNeighbors", shouldUpdateNeighbors);
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
-        int floorAmount = tag.getIntOr("floors", 0);
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
+        int floorAmount = input.getIntOr("floors", 0);
         floors = new ElevatorButton[floorAmount];
         for (int i = 0; i < floorAmount; i++) {
-            floors[i] = new ElevatorButton(tag.getCompoundOrEmpty("floor" + i));
+            floors[i] = new ElevatorButton(input.childOrEmpty("floor" + i));
         }
-        camoState = CamouflageableBlockEntity.readCamo(tag);
+        camoState = CamouflageableBlockEntity.readCamo(input);
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
-        tag.putInt("floors", floors.length);
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
+        output.putInt("floors", floors.length);
         for (ElevatorButton floor : floors) {
-            tag.put("floor" + floor.floorNumber, floor.writeToNBT(new CompoundTag()));
+            floor.save(output.child("floor" + floor.floorNumber));
         }
-        CamouflageableBlockEntity.writeCamo(tag, camoState);
+        CamouflageableBlockEntity.writeCamo(output, camoState);
     }
 
     @Override
@@ -177,17 +177,17 @@ public class ElevatorCallerBlockEntity extends AbstractTickingBlockEntity implem
             this.buttonText = floorNumber + 1 + "";
         }
 
-        ElevatorButton(CompoundTag tag) {
-            this.posX = tag.getFloatOr("posX", 0f);
-            this.posY = tag.getFloatOr("posY", 0f);
-            this.width = tag.getFloatOr("width", 0f);
-            this.height = tag.getFloatOr("height", 0f);
-            this.buttonText = tag.getStringOr("buttonText", "");
-            this.floorNumber = tag.getIntOr("floorNumber", 0);
-            this.floorHeight = tag.getIntOr("floorHeight", 0);
-            this.red = tag.getFloatOr("red", 0f);
-            this.green = tag.getFloatOr("green", 0f);
-            this.blue = tag.getFloatOr("blue", 0f);
+        ElevatorButton(ValueInput input) {
+            this.posX = input.getFloatOr("posX", 0f);
+            this.posY = input.getFloatOr("posY", 0f);
+            this.width = input.getFloatOr("width", 0f);
+            this.height = input.getFloatOr("height", 0f);
+            this.buttonText = input.getStringOr("buttonText", "");
+            this.floorNumber = input.getIntOr("floorNumber", 0);
+            this.floorHeight = input.getIntOr("floorHeight", 0);
+            this.red = input.getFloatOr("red", 0f);
+            this.green = input.getFloatOr("green", 0f);
+            this.blue = input.getFloatOr("blue", 0f);
         }
 
         void setColor(float red, float green, float blue) {
@@ -196,18 +196,17 @@ public class ElevatorCallerBlockEntity extends AbstractTickingBlockEntity implem
             this.blue = blue;
         }
 
-        public CompoundTag writeToNBT(CompoundTag tag) {
-            tag.putFloat("posX", posX);
-            tag.putFloat("posY", posY);
-            tag.putFloat("width", width);
-            tag.putFloat("height", height);
-            tag.putString("buttonText", buttonText);
-            tag.putInt("floorNumber", floorNumber);
-            tag.putInt("floorHeight", floorHeight);
-            tag.putFloat("red", red);
-            tag.putFloat("green", green);
-            tag.putFloat("blue", blue);
-            return tag;
+        public void save(ValueOutput output) {
+            output.putFloat("posX", posX);
+            output.putFloat("posY", posY);
+            output.putFloat("width", width);
+            output.putFloat("height", height);
+            output.putString("buttonText", buttonText);
+            output.putInt("floorNumber", floorNumber);
+            output.putInt("floorHeight", floorHeight);
+            output.putFloat("red", red);
+            output.putFloat("green", green);
+            output.putFloat("blue", blue);
         }
     }
 }

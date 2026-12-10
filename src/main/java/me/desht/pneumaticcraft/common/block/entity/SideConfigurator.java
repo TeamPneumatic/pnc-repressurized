@@ -22,12 +22,7 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.desht.pneumaticcraft.api.misc.ITranslatableEnum;
-import me.desht.pneumaticcraft.lib.Log;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -37,6 +32,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.BaseCapability;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.apache.commons.lang3.Validate;
@@ -212,17 +209,12 @@ public class SideConfigurator<T> {
         return faces.getOrDefault(relativeFace, 0);
     }
 
-    public static Tag writeToNBT(ISideConfigurable sideConfigurable, HolderLookup.Provider provider) {
-        Map<String,Saved> saveMap = buildSavedMap(sideConfigurable);
-        return CODEC.encodeStart(provider.createSerializationContext(NbtOps.INSTANCE), saveMap)
-                .resultOrPartial(err -> Log.error("can't encode side config: {}", err))
-                .orElse(new CompoundTag());
+    public static void save(ValueOutput output, String key, ISideConfigurable sideConfigurable) {
+        output.store(key, CODEC, buildSavedMap(sideConfigurable));
     }
 
-    public static void readFromNBT(CompoundTag tag, ISideConfigurable sideConfigurable, HolderLookup.Provider provider) {
-        CODEC.parse(provider.createSerializationContext(NbtOps.INSTANCE), tag)
-                .resultOrPartial(err -> Log.error("can't decode side config: {}", err))
-                .ifPresent(data -> loadSavedData(sideConfigurable, data));
+    public static void load(ValueInput input, String key, ISideConfigurable sideConfigurable) {
+        input.read(key, CODEC).ifPresent(data -> loadSavedData(sideConfigurable, data));
     }
 
     public static @NotNull Map<String, Saved> buildSavedMap(ISideConfigurable sideConfigurable) {

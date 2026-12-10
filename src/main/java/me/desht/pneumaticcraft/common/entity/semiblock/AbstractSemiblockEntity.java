@@ -26,7 +26,6 @@ import me.desht.pneumaticcraft.common.registry.ModDataComponents;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.semiblock.SemiblockTracker;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -45,6 +44,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -63,6 +63,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -302,29 +303,29 @@ public abstract class AbstractSemiblockEntity extends Entity implements ISemiBlo
     }
 
     @Override
-    public CompoundTag serializeNBT(CompoundTag tag, HolderLookup.Provider provider) {
-        return tag;
+    public final CompoundTag serializeNBT(CompoundTag tag, HolderLookup.Provider provider) {
+        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
+        saveSemiblockData(output);
+        return tag.merge(output.buildResult());
     }
 
-    // TODO 26.1 ValueInput/ValueOutput: temporary bridge to the CompoundTag-based methods below, see ValueIOBridge.
-    //  The saved data format is unchanged.
+    /**
+     * Write the semiblock's data. This is saved with the entity, and also copied to the semiblock's item when it's
+     * dropped (see {@link #serializeNBT(CompoundTag, HolderLookup.Provider)}). It's read back in
+     * {@link #readAdditionalSaveData(ValueInput)}.
+     *
+     * @param output the output to write to
+     */
+    protected void saveSemiblockData(ValueOutput output) {
+    }
+
     @Override
-    protected final void readAdditionalSaveData(ValueInput input) {
-        readAdditionalSaveData(ValueIOBridge.readAll(input));
+    protected void readAdditionalSaveData(ValueInput input) {
     }
 
     @Override
-    protected final void addAdditionalSaveData(ValueOutput output) {
-        CompoundTag tag = new CompoundTag();
-        addAdditionalSaveData(tag);
-        output.store(tag);
-    }
-
-    protected void readAdditionalSaveData(CompoundTag compound) {
-    }
-
-    protected void addAdditionalSaveData(CompoundTag compound) {
-        serializeNBT(compound, registryAccess());
+    protected void addAdditionalSaveData(ValueOutput output) {
+        saveSemiblockData(output);
     }
 
     @Override

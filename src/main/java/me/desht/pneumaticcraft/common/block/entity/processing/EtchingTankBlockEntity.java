@@ -38,10 +38,8 @@ import me.desht.pneumaticcraft.common.util.PNCFluidTank;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -50,6 +48,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -220,21 +220,21 @@ public class EtchingTankBlockEntity extends AbstractTickingBlockEntity
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.put("Inventory", itemHandler.serializeNBT(provider));
-        tag.put("Output", outputHandler.serializeNBT(provider));
-        tag.put("Failed", failedHandler.serializeNBT(provider));
+        itemHandler.serialize(output.child("Inventory"));
+        outputHandler.serialize(output.child("Output"));
+        failedHandler.serialize(output.child("Failed"));
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        itemHandler.deserializeNBT(provider, tag.getCompoundOrEmpty("Inventory"));
-        outputHandler.deserializeNBT(provider, tag.getCompoundOrEmpty("Output"));
-        failedHandler.deserializeNBT(provider, tag.getCompoundOrEmpty("Failed"));
+        itemHandler.deserialize(input.childOrEmpty("Inventory"));
+        outputHandler.deserialize(input.childOrEmpty("Output"));
+        failedHandler.deserialize(input.childOrEmpty("Failed"));
     }
 
     @Override

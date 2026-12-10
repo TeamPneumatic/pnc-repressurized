@@ -44,10 +44,8 @@ import me.desht.pneumaticcraft.lib.PneumaticValues;
 import me.desht.pneumaticcraft.lib.Textures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
@@ -58,6 +56,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -247,27 +247,27 @@ public class ChargingStationBlockEntity extends AbstractAirHandlingBlockEntity i
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
         itemHandler = new ChargingStationHandler();
-        itemHandler.deserializeNBT(provider, tag.getCompoundOrEmpty("Items"));
+        itemHandler.deserialize(input.childOrEmpty("Items"));
 
         ItemStack chargeSlot = getChargingStack();
         if (chargeSlot.getItem() instanceof IChargeableContainerProvider) {
             chargeableInventory = new ChargeableItemHandler(this);
         }
-        upgradeOnly = tag.getBooleanOr("UpgradeOnly", false);
+        upgradeOnly = input.getBooleanOr("UpgradeOnly", false);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         if (chargeableInventory != null) {
             chargeableInventory.writeToChargingStack();
         }
-        tag.put("Items", itemHandler.serializeNBT(provider));
-        if (upgradeOnly) tag.putBoolean("UpgradeOnly", true);
+        itemHandler.serialize(output.child("Items"));
+        if (upgradeOnly) output.putBoolean("UpgradeOnly", true);
     }
 
     @Override
@@ -287,17 +287,17 @@ public class ChargingStationBlockEntity extends AbstractAirHandlingBlockEntity i
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
 
-        CamouflageableBlockEntity.writeCamo(tag, camoState);
+        CamouflageableBlockEntity.writeCamo(output, camoState);
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
 
-        camoState = CamouflageableBlockEntity.readCamo(tag);
+        camoState = CamouflageableBlockEntity.readCamo(input);
     }
 
     @Override

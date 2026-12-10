@@ -23,13 +23,13 @@ import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import me.desht.pneumaticcraft.common.registry.ModRecipeTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.Nullable;
@@ -129,17 +129,17 @@ public class AssemblyLaserBlockEntity extends AbstractAssemblyRobotBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putBoolean("laser", isLaserOn);
-        tag.putInt("laserStep", laserStep);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putBoolean("laser", isLaserOn);
+        output.putInt("laserStep", laserStep);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
-        isLaserOn = tag.getBooleanOr("laser", false);
-        laserStep = tag.getIntOr("laserStep", 0);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        isLaserOn = input.getBooleanOr("laser", false);
+        laserStep = input.getIntOr("laserStep", 0);
     }
 
     @Override

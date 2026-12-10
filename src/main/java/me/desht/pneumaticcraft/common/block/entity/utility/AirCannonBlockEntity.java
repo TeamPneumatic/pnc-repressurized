@@ -44,10 +44,7 @@ import me.desht.pneumaticcraft.mixin.accessors.ItemEntityAccess;
 import me.desht.pneumaticcraft.mixin.accessors.ServerPlayerAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -67,6 +64,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -462,29 +461,28 @@ public class AirCannonBlockEntity extends AbstractAirHandlingBlockEntity
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
-        targetRotationAngle = tag.getFloatOr("targetRotationAngle", 0f);
-        targetHeightAngle = tag.getFloatOr("targetHeightAngle", 0f);
-        rotationAngle = tag.getFloatOr("rotationAngle", 0f);
-        heightAngle = tag.getFloatOr("heightAngle", 0f);
-        gpsX = tag.getIntOr("gpsX", 0);
-        gpsY = tag.getIntOr("gpsY", 0);
-        gpsZ = tag.getIntOr("gpsZ", 0);
-        coordWithinReach = tag.getBooleanOr("targetWithinReach", false);
-        itemHandler.deserializeNBT(provider, tag.getCompoundOrEmpty("Items"));
-        forceMult = tag.getIntOr("forceMult", 0);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        targetRotationAngle = input.getFloatOr("targetRotationAngle", 0f);
+        targetHeightAngle = input.getFloatOr("targetHeightAngle", 0f);
+        rotationAngle = input.getFloatOr("rotationAngle", 0f);
+        heightAngle = input.getFloatOr("heightAngle", 0f);
+        gpsX = input.getIntOr("gpsX", 0);
+        gpsY = input.getIntOr("gpsY", 0);
+        gpsZ = input.getIntOr("gpsZ", 0);
+        coordWithinReach = input.getBooleanOr("targetWithinReach", false);
+        itemHandler.deserialize(input.childOrEmpty("Items"));
+        forceMult = input.getIntOr("forceMult", 0);
 
         trackedItemIds = new HashSet<>();
-        ListTag tagList = tag.getListOrEmpty("trackedItems");
-        for (int i = 0; i < tagList.size(); i++) {
-            CompoundTag t = tagList.getCompoundOrEmpty(i);
+        for (ValueInput t : input.childrenListOrEmpty("trackedItems")) {
             trackedItemIds.add(new UUID(t.getLongOr("UUIDMost", 0L), t.getLongOr("UUIDLeast", 0L)));
         }
 
-        if (tag.contains("inventoryX")) {
-            lastInsertingInventory = new BlockPos(tag.getIntOr("inventoryX", 0), tag.getIntOr("inventoryY", 0), tag.getIntOr("inventoryZ", 0));
-            lastInsertingInventorySide = Direction.from3DDataValue(tag.getByteOr("inventorySide", (byte) 0));
+        Optional<Integer> inventoryX = input.getInt("inventoryX");
+        if (inventoryX.isPresent()) {
+            lastInsertingInventory = new BlockPos(inventoryX.get(), input.getIntOr("inventoryY", 0), input.getIntOr("inventoryZ", 0));
+            lastInsertingInventorySide = Direction.from3DDataValue(input.getByteOr("inventorySide", (byte) 0));
         } else {
             lastInsertingInventory = null;
             lastInsertingInventorySide = null;
@@ -492,34 +490,32 @@ public class AirCannonBlockEntity extends AbstractAirHandlingBlockEntity
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putFloat("targetRotationAngle", targetRotationAngle);
-        tag.putFloat("targetHeightAngle", targetHeightAngle);
-        tag.putFloat("rotationAngle", rotationAngle);
-        tag.putFloat("heightAngle", heightAngle);
-        tag.putInt("gpsX", gpsX);
-        tag.putInt("gpsY", gpsY);
-        tag.putInt("gpsZ", gpsZ);
-        tag.putBoolean("targetWithinReach", coordWithinReach);
-        tag.put("Items", itemHandler.serializeNBT(provider));
-        tag.putInt("forceMult", forceMult);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putFloat("targetRotationAngle", targetRotationAngle);
+        output.putFloat("targetHeightAngle", targetHeightAngle);
+        output.putFloat("rotationAngle", rotationAngle);
+        output.putFloat("heightAngle", heightAngle);
+        output.putInt("gpsX", gpsX);
+        output.putInt("gpsY", gpsY);
+        output.putInt("gpsZ", gpsZ);
+        output.putBoolean("targetWithinReach", coordWithinReach);
+        itemHandler.serialize(output.child("Items"));
+        output.putInt("forceMult", forceMult);
 
-        ListTag tagList = new ListTag();
+        ValueOutput.ValueOutputList trackedList = output.childrenList("trackedItems");
         for (ItemEntity entity : trackedItems) {
             UUID uuid = entity.getUUID();
-            CompoundTag t = new CompoundTag();
+            ValueOutput t = trackedList.addChild();
             t.putLong("UUIDMost", uuid.getMostSignificantBits());
             t.putLong("UUIDLeast", uuid.getLeastSignificantBits());
-            tagList.add(t);
         }
-        tag.put("trackedItems", tagList);
 
         if (lastInsertingInventory != null) {
-            tag.putInt("inventoryX", lastInsertingInventory.getX());
-            tag.putInt("inventoryY", lastInsertingInventory.getY());
-            tag.putInt("inventoryZ", lastInsertingInventory.getZ());
-            tag.putByte("inventorySide", (byte) lastInsertingInventorySide.get3DDataValue());
+            output.putInt("inventoryX", lastInsertingInventory.getX());
+            output.putInt("inventoryY", lastInsertingInventory.getY());
+            output.putInt("inventoryZ", lastInsertingInventory.getZ());
+            output.putByte("inventorySide", (byte) lastInsertingInventorySide.get3DDataValue());
         }
     }
 

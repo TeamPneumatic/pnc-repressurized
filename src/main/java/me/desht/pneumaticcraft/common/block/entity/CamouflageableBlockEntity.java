@@ -18,13 +18,12 @@
 package me.desht.pneumaticcraft.common.block.entity;
 
 import me.desht.pneumaticcraft.common.block.AbstractCamouflageBlock;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Implement this interface in tile entities which should store a camouflaged state.  The corresponding block should
@@ -69,16 +68,12 @@ public interface CamouflageableBlockEntity {
         }
     }
 
-    static BlockState readCamo(CompoundTag tag) {
-        BlockState state = tag.contains("camoState") ?
-                NbtUtils.readBlockState(BuiltInRegistries.BLOCK, tag.getCompoundOrEmpty("camoState")) :
-                null;
+    static BlockState readCamo(ValueInput input) {
+        BlockState state = input.read("camoState", BlockState.CODEC).orElse(null);
         return state != null && state.getBlock() == Blocks.AIR ? null : state;
     }
 
-    static void writeCamo(CompoundTag tag, BlockState state) {
-        if (state != null) {
-            tag.put("camoState", NbtUtils.writeBlockState(state));
-        }
+    static void writeCamo(ValueOutput output, BlockState state) {
+        output.storeNullable("camoState", BlockState.CODEC, state);
     }
 }

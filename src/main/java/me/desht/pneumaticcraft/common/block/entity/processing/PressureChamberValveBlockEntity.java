@@ -49,17 +49,12 @@ import me.desht.pneumaticcraft.common.util.CountedItemStacks;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.ItemStackHandlerIterable;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.lib.Log;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
@@ -77,6 +72,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.transfer.RangedResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -86,7 +83,6 @@ import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public abstract class PressureChamberValveBlockEntity extends AbstractAirHandlingBlockEntity
         implements IMinWorkingPressure, IAirListener, MenuProvider {
@@ -435,48 +431,40 @@ public abstract class PressureChamberValveBlockEntity extends AbstractAirHandlin
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        setupMultiBlock(tag.getIntOr("multiBlockSize", 0), tag.getIntOr("multiBlockX", 0), tag.getIntOr("multiBlockY", 0), tag.getIntOr("multiBlockZ", 0));
+        setupMultiBlock(input.getIntOr("multiBlockSize", 0), input.getIntOr("multiBlockX", 0), input.getIntOr("multiBlockY", 0), input.getIntOr("multiBlockZ", 0));
         BaseItemStackHandler handler = new BaseItemStackHandler(1);
-        ValueIOBridge.deserialize(handler, provider, tag.getCompoundOrEmpty("itemsInChamber"));
+        handler.deserialize(input.childOrEmpty("itemsInChamber"));
         for (int i = 0; i < handler.size() && i < CHAMBER_INV_SIZE; i++) {
             itemsInChamber.setStackInSlot(i, handler.getStackInSlot(i));
         }
         BaseItemStackHandler outHandler = new BaseItemStackHandler(1);
-        ValueIOBridge.deserialize(outHandler, provider, tag.getCompoundOrEmpty("craftedItems"));
+        outHandler.deserialize(input.childOrEmpty("craftedItems"));
         for (int i = 0; i < outHandler.size() && i < OUTPUT_INV_SIZE; i++) {
             craftedItems.setStackInSlot(i, outHandler.getStackInSlot(i));
         }
 
         // Read in the accessory valves from NBT
-        ListTag accList = tag.getListOrEmpty("Valves");
         nbtValveList.clear();
-        for (int i = 0; i < accList.size(); ++i) {
-            int[] p = accList.getIntArray(i).orElse(new int[0]);
-            if (p.length == 3) {
-                nbtValveList.add(new BlockPos(p[0], p[1], p[2]));
-            }
-        }
+        input.listOrEmpty("Valves", BlockPos.CODEC).forEach(nbtValveList::add);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.putInt("multiBlockX", multiBlockX);
-        tag.putInt("multiBlockY", multiBlockY);
-        tag.putInt("multiBlockZ", multiBlockZ);
-        tag.putInt("multiBlockSize", multiBlockSize);
-        tag.put("itemsInChamber", ValueIOBridge.serialize(itemsInChamber, provider));
-        tag.put("craftedItems", ValueIOBridge.serialize(craftedItems, provider));
+        output.putInt("multiBlockX", multiBlockX);
+        output.putInt("multiBlockY", multiBlockY);
+        output.putInt("multiBlockZ", multiBlockZ);
+        output.putInt("multiBlockSize", multiBlockSize);
+        itemsInChamber.serialize(output.child("itemsInChamber"));
+        craftedItems.serialize(output.child("craftedItems"));
 
         // Write the accessory valve list to NBT
-        ListTag accList = accessoryValves.stream()
-                .map(valve -> BlockPos.CODEC.encodeStart(NbtOps.INSTANCE, valve.getBlockPos()).getOrThrow())
-                .collect(Collectors.toCollection(ListTag::new));
-        tag.put("Valves", accList);
+        ValueOutput.TypedOutputList<BlockPos> valveList = output.list("Valves", BlockPos.CODEC);
+        accessoryValves.forEach(valve -> valveList.add(valve.getBlockPos()));
     }
 
     public void onMultiBlockBreak(boolean isMoving) {
