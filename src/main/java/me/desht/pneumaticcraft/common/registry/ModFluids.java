@@ -36,7 +36,7 @@ public class ModFluids {
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.FLUID_TYPES, Names.MOD_ID);
 
     public static final Supplier<FluidType> OIL_FLUID_TYPE = FLUID_TYPES.register("oil",
-            () -> new FluidOil.OilFluidType(standardProps(800, 20000)));
+            () -> new FluidOil.OilFluidType(standardProps(800, 20000).isWaterLike(false)));
     public static final Supplier<FluidType> BIODIESEL_FLUID_TYPE = registerFluidType("biodiesel",
             standardProps(880, 4000));
     public static final Supplier<FluidType> DIESEL_FLUID_TYPE = registerFluidType("diesel",
@@ -115,6 +115,7 @@ public class ModFluids {
                 .viscosity(viscosity)
                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
                 .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
-                .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH);
+                .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH)
+                .isWaterLike(true);
     }
 }
