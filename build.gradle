@@ -112,7 +112,7 @@ sourceSets {
 // TODO 26.1 integration: integration code for mods that have no 26.1.2 build yet (or whose integration
 //  is not ported yet) is excluded from compilation; ThirdPartyManager doesn't load it
 def disabledIntegrations = [
-		'botania', 'coldsweat', 'computercraft', 'crafttweaker', 'create', 'curios', 'ffs', 'ftbteams',
+		'botania', 'coldsweat', 'computercraft', 'crafttweaker', 'create', 'curios',
 		'gamestages', 'immersiveengineering', 'mekanism', 'patchouli', 'theoneprobe'
 ]
 sourceSets.main.java {
@@ -189,8 +189,8 @@ dependencies {
 
 //	localImplementation("curse.maven:cc-tweaked-282001:${cc_tweaked_curse_id}")
 
-//	compileOnly("dev.ftb.mods:ftb-filter-system-neoforge:${ffs_version}") { transitive = false }
-//	compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
+	compileOnly("dev.ftb.mods:ftb-filter-system-neoforge:${ffs_version}") { transitive = false }
+	compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}")
 
 //	localImplementation("blusunrize.immersiveengineering:ImmersiveEngineering:${immersive_engineering_version}")
 
