@@ -117,8 +117,6 @@ def disabledIntegrations = [
 ]
 sourceSets.main.java {
 	disabledIntegrations.each { exclude "me/desht/pneumaticcraft/common/thirdparty/${it}/**" }
-	// TODO 26.1 trades: villager trades are data-driven trade sets now; ported with the trade sets
-	exclude "me/desht/pneumaticcraft/common/util/RandomTradeBuilder.java"
 }
 
 neoForge {
