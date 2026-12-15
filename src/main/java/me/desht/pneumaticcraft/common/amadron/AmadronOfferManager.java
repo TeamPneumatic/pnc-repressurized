@@ -35,14 +35,16 @@ import me.desht.pneumaticcraft.common.registry.ModEntityTypes;
 import me.desht.pneumaticcraft.common.registry.ModRecipeTypes;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.lib.Log;
+import me.desht.pneumaticcraft.mixin.accessors.ChunkMapAccess;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -63,6 +65,7 @@ import net.neoforged.neoforge.transfer.CombinedResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
@@ -346,6 +349,12 @@ public enum AmadronOfferManager {
     private void discoverVillagerTrades(ServerLevel serverLevel) {
         if (!villagerTrades.isEmpty()) return;
 
+        BlockPos loadedPos = findLoadedPos(serverLevel);
+        if (loadedPos == null) {
+            Log.warning("can't find a loaded blockpos in overworld!? skipping Amadron villager trades discovery");
+            return;
+        }
+
         Set<Holder.Reference<VillagerProfession>> validSet = new HashSet<>();
         var professions = serverLevel.registryAccess().lookupOrThrow(Registries.VILLAGER_PROFESSION);
         var sets = serverLevel.registryAccess().lookupOrThrow(Registries.TRADE_SET);
@@ -353,8 +362,7 @@ public enum AmadronOfferManager {
         professions.listElements().forEach(profession ->
                 profession.value().tradeSetsByLevel().forEach((tradeLevel, tradeSetKey) -> {
                     TradeSet tradeSet = sets.getOrThrow(tradeSetKey).value();
-                    LootContext lootContext = makeDummyLootContext(serverLevel, tradeSet);
-
+                    LootContext lootContext = makeDummyLootContext(serverLevel, loadedPos, tradeSet);
                     int idx = 1;
                     for (var tradeHolder : tradeSet.getTrades()) {
                         MerchantOffer offer = tradeHolder.value().getOffer(lootContext);
@@ -371,12 +379,25 @@ public enum AmadronOfferManager {
         validProfessions.addAll(validSet);
     }
 
-    private LootContext makeDummyLootContext(ServerLevel serverLevel, TradeSet tradeSet) {
-        // TODO check that this is safe to do (specifically, can it cause worldgen-related lockups...)
+    @Nullable
+    private BlockPos findLoadedPos(ServerLevel serverLevel) {
+        // find an already-loaded chunk so that we know we definitely aren't forcing any chunk loading
+        // note: serverLevel is the overworld
+        var updating = ((ChunkMapAccess) serverLevel.getChunkSource().chunkMap).getUpdatingChunkMap();
+        return updating.values().stream()
+                .filter(c -> c.getFullStatus() == FullChunkStatus.FULL)
+                .findFirst()
+                .map(c -> c.getPos().getMiddleBlockPosition(64))
+                .orElse(null);
+    }
+
+    private LootContext makeDummyLootContext(ServerLevel serverLevel, BlockPos pos, TradeSet tradeSet) {
         var dummy = new AmadroneEntity(ModEntityTypes.AMADRONE.get(), serverLevel);
+        dummy.setPos(Vec3.atCenterOf(pos));
+
         return new LootContext.Builder(
                 new LootParams.Builder(serverLevel)
-                        .withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                        .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                         .withParameter(LootContextParams.THIS_ENTITY, dummy)
                         .withParameter(LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED, Unit.INSTANCE)
                         .create(LootContextParamSets.VILLAGER_TRADE)

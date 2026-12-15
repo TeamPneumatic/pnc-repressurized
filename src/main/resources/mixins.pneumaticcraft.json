@@ -10,6 +10,7 @@
     "accessors.BaseSpawnerAccess",
     "accessors.BlockEntityTypeAccess",
     "accessors.BoatItemAccess",
+    "accessors.ChunkMapAccess",
     "accessors.EntityAccess",
     "accessors.ItemEntityAccess",
     "accessors.MinecartItemAccess",
