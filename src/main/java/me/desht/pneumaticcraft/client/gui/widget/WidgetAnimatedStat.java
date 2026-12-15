@@ -665,21 +665,26 @@ public class WidgetAnimatedStat extends AbstractWidget implements IGuiAnimatedSt
 
     @Override
     public boolean mouseScrolled(double x, double y, double dirX, double dirY) {
-        Rect2i bounds = getBounds();
-        for (AbstractWidget widget : subWidgets) {
-            if (widget.isFocused() && widget.mouseScrolled(x - bounds.getX(), y - bounds.getY(), dirX, dirY)) {
-                return true;
+        if (isHovered()) {
+            Rect2i bounds = getBounds();
+            for (AbstractWidget widget : subWidgets) {
+                if (widget.isFocused() && widget.mouseScrolled(x - bounds.getX(), y - bounds.getY(), dirX, dirY)) {
+                    return true;
+                }
             }
+            return scrollBar != null && scrollBar.mouseScrolled(x, y, dirX, dirY);
         }
-        return scrollBar != null && scrollBar.mouseScrolled(x, y, dirX, dirY);
+        return false;
     }
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        int keyCode = event.key();
-        for (AbstractWidget widget : subWidgets) {
-            if (widget.keyPressed(event) || (widget instanceof EditBox && widget.isFocused()) && keyCode != GLFW.GLFW_KEY_ESCAPE) {
-                return true;
+        if (isHovered()) {
+            int keyCode = event.key();
+            for (AbstractWidget widget : subWidgets) {
+                if (widget.keyPressed(event) || (widget instanceof EditBox && widget.isFocused()) && keyCode != GLFW.GLFW_KEY_ESCAPE) {
+                    return true;
+                }
             }
         }
         return false;
@@ -687,9 +692,11 @@ public class WidgetAnimatedStat extends AbstractWidget implements IGuiAnimatedSt
 
     @Override
     public boolean charTyped(CharacterEvent event) {
-        for (AbstractWidget widget : subWidgets) {
-            if (widget.charTyped(event)) {
-                return true;
+        if (isHovered()) {
+            for (AbstractWidget widget : subWidgets) {
+                if (widget.charTyped(event)) {
+                    return true;
+                }
             }
         }
         return false;

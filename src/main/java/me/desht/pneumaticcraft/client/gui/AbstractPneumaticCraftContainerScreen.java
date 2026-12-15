@@ -368,6 +368,16 @@ public abstract class AbstractPneumaticCraftContainerScreen<C extends AbstractPn
         return super.mouseDragged(event, dragX, dragY);
     }
 
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        for (IGuiAnimatedStat w : statWidgets) {
+            if (w.mouseScrolled(x, y, scrollX, scrollY)) {
+                return true;
+            }
+        }
+        return super.mouseScrolled(x, y, scrollX, scrollY);
+    }
+
     protected PointXY getGaugeLocation() {
         return new PointXY(getLeftPos() + imageWidth * 3 / 4, getTopPos() + imageHeight / 4 + 4);
     }
