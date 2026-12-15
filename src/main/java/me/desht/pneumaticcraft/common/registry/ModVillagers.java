@@ -20,13 +20,16 @@ package me.desht.pneumaticcraft.common.registry;
 import com.google.common.collect.ImmutableSet;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import me.desht.pneumaticcraft.api.lib.Names;
+import me.desht.pneumaticcraft.datagen.ModVillagerTradeProvider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -58,10 +61,17 @@ public class ModVillagers {
         ResourceKey<PoiType> poiName = Objects.requireNonNull(poi.getKey());
         // same translation key as in 1.21.1
         Component displayName = Component.translatable("entity.minecraft.villager." + name.getNamespace() + "." + name.getPath());
-        // TODO 26.1 trades: villager trades are data-driven trade sets now (see VillagerTradesRegistration)
+        Int2ObjectOpenHashMap<ResourceKey<TradeSet>> tradeSets = Util.make(new Int2ObjectOpenHashMap<>(), map -> {
+            map.put(1, ModVillagerTradeProvider.PRESSURE_MECHANIC_LEVEL_1);
+            map.put(2, ModVillagerTradeProvider.PRESSURE_MECHANIC_LEVEL_2);
+            map.put(3, ModVillagerTradeProvider.PRESSURE_MECHANIC_LEVEL_3);
+            map.put(4, ModVillagerTradeProvider.PRESSURE_MECHANIC_LEVEL_4);
+            map.put(5, ModVillagerTradeProvider.PRESSURE_MECHANIC_LEVEL_5);
+        });
+
         return new VillagerProfession(
                 displayName, holder -> holder.is(poiName), holder -> holder.is(poiName),
-                ImmutableSet.of(), ImmutableSet.of(), sound, new Int2ObjectOpenHashMap<>()
+                ImmutableSet.of(), ImmutableSet.of(), sound, tradeSets
         );
     }
 

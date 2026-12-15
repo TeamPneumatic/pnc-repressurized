@@ -24,11 +24,14 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.material.Fluid;
+
+import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
 
 public class PneumaticCraftTags {
     public static class Blocks extends PneumaticCraftTags {
@@ -235,6 +238,18 @@ public class PneumaticCraftTags {
 
         static TagKey<GameEvent> modTag(String name) {
             return tag(Names.MOD_ID, name);
+        }
+    }
+
+    public static class VillagerTrades extends PneumaticCraftTags {
+        public static final TagKey<VillagerTrade> PRESSURE_MECHANIC_LEVEL_1 = tag("pressure_mechanic/level_1");
+        public static final TagKey<VillagerTrade> PRESSURE_MECHANIC_LEVEL_2 = tag("pressure_mechanic/level_2");
+        public static final TagKey<VillagerTrade> PRESSURE_MECHANIC_LEVEL_3 = tag("pressure_mechanic/level_3");
+        public static final TagKey<VillagerTrade> PRESSURE_MECHANIC_LEVEL_4 = tag("pressure_mechanic/level_4");
+        public static final TagKey<VillagerTrade> PRESSURE_MECHANIC_LEVEL_5 = tag("pressure_mechanic/level_5");
+
+        static TagKey<VillagerTrade> tag(String tagName) {
+            return TagKey.create(Registries.VILLAGER_TRADE, RL(tagName));
         }
     }
 }

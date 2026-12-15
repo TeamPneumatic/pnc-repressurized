@@ -1,0 +1,16 @@
+{
+  "gives": {
+    "id": "pneumaticcraft:stop_worm"
+  },
+  "max_uses": 2.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 25.0,
+      "min": 11.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 10.0
+}

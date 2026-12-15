@@ -1,0 +1,16 @@
+{
+  "gives": {
+    "id": "pneumaticcraft:compressed_iron_block"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 11.0,
+      "min": 7.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

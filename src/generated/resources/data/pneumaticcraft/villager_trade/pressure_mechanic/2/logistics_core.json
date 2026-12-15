@@ -1,0 +1,17 @@
+{
+  "gives": {
+    "count": 4,
+    "id": "pneumaticcraft:logistics_core"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 6.0,
+      "min": 2.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

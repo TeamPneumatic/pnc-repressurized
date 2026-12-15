@@ -1,0 +1,16 @@
+{
+  "gives": {
+    "id": "pneumaticcraft:micromissiles"
+  },
+  "max_uses": 30.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 35.0,
+      "min": 15.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 15.0
+}

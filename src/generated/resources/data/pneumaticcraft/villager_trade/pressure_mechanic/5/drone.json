@@ -1,0 +1,15 @@
+{
+  "gives": {
+    "id": "pneumaticcraft:drone"
+  },
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 40.0,
+      "min": 30.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 15.0
+}

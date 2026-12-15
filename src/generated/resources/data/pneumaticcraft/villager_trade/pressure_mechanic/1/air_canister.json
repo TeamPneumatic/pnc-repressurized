@@ -1,0 +1,16 @@
+{
+  "gives": {
+    "id": "pneumaticcraft:air_canister"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 12.0,
+      "min": 3.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

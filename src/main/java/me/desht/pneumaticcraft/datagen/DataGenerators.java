@@ -37,6 +37,8 @@ public class DataGenerators {
                 .add(Registries.PLACED_FEATURE, ModWorldGenProvider.PlacedFeatures::bootstrap)
                 .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModWorldGenProvider.BiomeModifiers::bootstrap)
                 .add(Registries.DAMAGE_TYPE, ModDamageTypeProvider::bootstrap)
+                .add(Registries.TRADE_SET, ModVillagerTradeProvider::bootstrapTradeSets)
+                .add(Registries.VILLAGER_TRADE, ModVillagerTradeProvider::bootstrapTrades)
         );
 
         event.createProvider(output -> new ModModelProvider(output, event.getResourceManager(PackType.CLIENT_RESOURCES)));
@@ -50,6 +52,7 @@ public class DataGenerators {
         event.createProvider(ModStructureTagsProvider::new);
         event.createProvider(ModGameEventTagsProvider::new);
         event.createProvider(ModDamageTypeTagsProvider::new);
+        event.createProvider(ModVillagerTradeTagsProvider::new);
         event.createProvider(ModAdvancementProvider::new);
         event.createProvider(ModGLMProvider::new);
         event.createProvider(ModDataMapProvider::new);

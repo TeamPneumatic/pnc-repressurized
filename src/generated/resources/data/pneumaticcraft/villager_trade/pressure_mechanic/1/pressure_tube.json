@@ -1,0 +1,17 @@
+{
+  "gives": {
+    "count": 8,
+    "id": "pneumaticcraft:pressure_tube"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 2.0,
+      "min": 1.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 2.0
+}

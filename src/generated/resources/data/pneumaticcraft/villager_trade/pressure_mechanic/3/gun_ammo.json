@@ -1,0 +1,16 @@
+{
+  "gives": {
+    "id": "pneumaticcraft:gun_ammo"
+  },
+  "max_uses": 12.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 16.0,
+      "min": 8.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 10.0
+}

@@ -31,17 +31,29 @@ import me.desht.pneumaticcraft.common.network.NetworkHandler;
 import me.desht.pneumaticcraft.common.network.PacketSyncAmadronOffers;
 import me.desht.pneumaticcraft.common.recipes.amadron.AmadronOffer;
 import me.desht.pneumaticcraft.common.recipes.amadron.AmadronPlayerOffer;
+import me.desht.pneumaticcraft.common.registry.ModEntityTypes;
 import me.desht.pneumaticcraft.common.registry.ModRecipeTypes;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.lib.Log;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -68,7 +80,7 @@ public enum AmadronOfferManager {
     // maps villager profession/level to list of trades
     private final Map<String,List<AmadronOffer>> villagerTrades = new HashMap<>();
     // villager professions which actually have some trades
-    private final List<VillagerProfession> validProfessions = new ArrayList<>();
+    private final List<Holder.Reference<VillagerProfession>> validProfessions = new ArrayList<Holder.Reference<VillagerProfession>>();
     // A complete collection of all known offers
     private final Map<Identifier, AmadronOffer> allOffers = new HashMap<>();
     // And these are the offers which are actually available via the Amadron Tablet (and shown in JEI) at this time
@@ -300,10 +312,10 @@ public enum AmadronOfferManager {
         return null;
     }
 
-    private Optional<AmadronOffer> pickRandomVillagerTrade(VillagerProfession profession, Random rand) {
+    private Optional<AmadronOffer> pickRandomVillagerTrade(Holder.Reference<VillagerProfession> profession, Random rand) {
         int level = getWeightedTradeLevel(rand);
         do {
-            String key = profession.toString() + "_" + level;
+            String key = profession.getRegisteredName() + "_" + level;
             List<AmadronOffer> offers = villagerTrades.get(key);
             if (offers != null && !offers.isEmpty()) {
                 int idx = rand.nextInt(offers.size());
@@ -331,16 +343,51 @@ public enum AmadronOfferManager {
         }
     }
 
-    private void setupVillagerTrades() {
-        // TODO 26.1 trades: VillagerTrades.TRADES is gone; villager trades are data-driven trade sets now, so this
-        //  needs to build offers from the TradeSet registry instead. No villager trades are offered until then.
+    private void discoverVillagerTrades(ServerLevel serverLevel) {
+        if (!villagerTrades.isEmpty()) return;
+
+        Set<Holder.Reference<VillagerProfession>> validSet = new HashSet<>();
+        var professions = serverLevel.registryAccess().lookupOrThrow(Registries.VILLAGER_PROFESSION);
+        var sets = serverLevel.registryAccess().lookupOrThrow(Registries.TRADE_SET);
+
+        professions.listElements().forEach(profession ->
+                profession.value().tradeSetsByLevel().forEach((tradeLevel, tradeSetKey) -> {
+                    TradeSet tradeSet = sets.getOrThrow(tradeSetKey).value();
+                    LootContext lootContext = makeDummyLootContext(serverLevel, tradeSet);
+
+                    int idx = 1;
+                    for (var tradeHolder : tradeSet.getTrades()) {
+                        MerchantOffer offer = tradeHolder.value().getOffer(lootContext);
+                        if (offer != null && !offer.getBaseCostA().isEmpty() && !offer.getResult().isEmpty()) {
+                            String key = profession.getRegisteredName() + "_" + tradeLevel;
+                            Identifier offerId = Identifier.parse(key + "_" + idx++);
+                            villagerTrades.computeIfAbsent(key, _ -> new ArrayList<>())
+                                    .add(AmadronOffer.villagerTrade(offerId, offer, tradeLevel));
+                            validSet.add(profession);
+                        }
+                    }
+                }));
+
+        validProfessions.addAll(validSet);
+    }
+
+    private LootContext makeDummyLootContext(ServerLevel serverLevel, TradeSet tradeSet) {
+        // TODO check that this is safe to do (specifically, can it cause worldgen-related lockups...)
+        var dummy = new AmadroneEntity(ModEntityTypes.AMADRONE.get(), serverLevel);
+        return new LootContext.Builder(
+                new LootParams.Builder(serverLevel)
+                        .withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                        .withParameter(LootContextParams.THIS_ENTITY, dummy)
+                        .withParameter(LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED, Unit.INSTANCE)
+                        .create(LootContextParamSets.VILLAGER_TRADE)
+        ).create(tradeSet.randomSequence());
     }
 
     public void rebuildRequired() {
         rebuildRequired = true;
     }
 
-    public void checkForFullRebuild(Level level) {
+    public void checkForFullRebuild(ServerLevel level) {
         if (rebuildRequired) {
             Log.debug("Rebuilding Amadron offer list");
 
@@ -357,7 +404,7 @@ public enum AmadronOfferManager {
                 }
             });
 
-            setupVillagerTrades();
+            discoverVillagerTrades(level);
             compileActiveOffersList();
 
             rebuildRequired = false;
@@ -366,6 +413,12 @@ public enum AmadronOfferManager {
 
     public boolean isActive(Identifier offerId) {
         return activeOffers.containsKey(offerId);
+    }
+
+    public void clearVillagerTrades() {
+        // clear discovered villager trades on reload since trades are now data-driven
+        villagerTrades.clear();
+        validProfessions.clear();
     }
 
     @EventBusSubscriber(modid = Names.MOD_ID, value = Dist.CLIENT)

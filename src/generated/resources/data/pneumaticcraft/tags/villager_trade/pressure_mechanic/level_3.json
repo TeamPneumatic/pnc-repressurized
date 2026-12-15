@@ -1,0 +1,10 @@
+{
+  "values": [
+    "pneumaticcraft:pressure_mechanic/3/logistics_drone",
+    "pneumaticcraft:pressure_mechanic/3/collector_drone",
+    "pneumaticcraft:pressure_mechanic/3/harvesting_drone",
+    "pneumaticcraft:pressure_mechanic/3/guard_drone",
+    "pneumaticcraft:pressure_mechanic/3/pneumatic_cylinder",
+    "pneumaticcraft:pressure_mechanic/3/gun_ammo"
+  ]
+}

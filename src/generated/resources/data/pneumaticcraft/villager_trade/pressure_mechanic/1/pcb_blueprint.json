@@ -1,0 +1,15 @@
+{
+  "gives": {
+    "id": "pneumaticcraft:pcb_blueprint"
+  },
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 19.0,
+      "min": 10.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 10.0
+}

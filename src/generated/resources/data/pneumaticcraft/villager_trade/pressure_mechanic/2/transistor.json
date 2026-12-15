@@ -1,0 +1,17 @@
+{
+  "gives": {
+    "count": 2,
+    "id": "pneumaticcraft:transistor"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 4.0,
+      "min": 3.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 6.0
+}

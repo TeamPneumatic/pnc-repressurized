@@ -19,7 +19,6 @@ package me.desht.pneumaticcraft.common.config;
 
 import com.google.common.collect.Lists;
 import me.desht.pneumaticcraft.common.util.WildcardedRLMatcher;
-import me.desht.pneumaticcraft.common.villages.VillagerTradesRegistration;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -172,7 +171,6 @@ public class CommonConfig {
     }
     public static class Villagers {
         public ModConfigSpec.IntValue mechanicHouseWeight;
-        public ModConfigSpec.EnumValue<VillagerTradesRegistration.WhichTrades> whichTrades;
     }
     public static class Drones {
         public ModConfigSpec.BooleanValue dronesRenderHeldItem;
@@ -725,11 +723,6 @@ public class CommonConfig {
                 .translation("pneumaticcraft.config.common.villagers.mechanic_house_weight")
                 .worldRestart()
                 .defineInRange("add_mechanic_house", 8, 0, Integer.MAX_VALUE);
-        villagers.whichTrades = builder
-                .comment("Which trades should the Pressure Mechanic offer? ALL will offer all trades. PCB_BLUEPRINT will offer *only* the PCB Blueprint, an item required for normal progression through the mod. NONE will offer nothing (but the PCB Blueprint is also available via Amadron by default). Note that changing this won't affect any already-spawned Pressure Mechanics.")
-                .translation("pneumaticcraft.config.common.villagers.mechanic_trades")
-                .worldRestart()
-                .defineEnum("mechanic_trades", VillagerTradesRegistration.WhichTrades.ALL);
         builder.pop();
 
         builder.push("drones");

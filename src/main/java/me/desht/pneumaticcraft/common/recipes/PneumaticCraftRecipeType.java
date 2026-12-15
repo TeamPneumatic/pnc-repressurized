@@ -179,6 +179,7 @@ public class PneumaticCraftRecipeType<T extends PneumaticCraftRecipe> implements
         public CompletableFuture<Void> reload(SharedState currentReload, Executor taskExecutor, PreparationBarrier preparationBarrier, Executor reloadExecutor) {
             return CompletableFuture.runAsync(() -> {
                 clearCachedRecipes();
+                AmadronOfferManager.getInstance().clearVillagerTrades();
                 if (ServerLifecycleHooks.getCurrentServer() != null) {
                     NetworkHandler.sendToAll(PacketClearRecipeCache.INSTANCE);
                 }

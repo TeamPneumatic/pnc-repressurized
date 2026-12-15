@@ -34,6 +34,7 @@ import me.desht.pneumaticcraft.common.recipes.amadron.AmadronPlayerOffer;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -157,7 +158,7 @@ public class AmadronEventListener {
         if (server.getTickCount() % 600 == 0) {
             AmadronOfferManager.getInstance().tryRestockPlayerOffers();
         }
-        Level overWorld = server.getLevel(Level.OVERWORLD);
+        ServerLevel overWorld = server.getLevel(Level.OVERWORLD);
         if (overWorld != null) {
             AmadronOfferManager.getInstance().checkForFullRebuild(overWorld);
         }
