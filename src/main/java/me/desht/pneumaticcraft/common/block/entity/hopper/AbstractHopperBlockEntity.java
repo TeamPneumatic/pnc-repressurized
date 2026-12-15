@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.common.block.entity.hopper;
 
+import com.mojang.serialization.Codec;
 import me.desht.pneumaticcraft.common.block.OmnidirectionalHopperBlock;
 import me.desht.pneumaticcraft.common.block.entity.AbstractTickingBlockEntity;
 import me.desht.pneumaticcraft.common.block.entity.IComparatorSupport;
@@ -26,8 +27,6 @@ import me.desht.pneumaticcraft.common.network.GuiSynced;
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
@@ -36,6 +35,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
@@ -146,20 +147,19 @@ public abstract class AbstractHopperBlockEntity<T extends BlockEntity & IRedston
     protected abstract int getComparatorValueInternal();
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putInt("leaveMaterialCount", leaveMaterialCount);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("leaveMaterialCount", leaveMaterialCount);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        if (tag.contains("leaveMaterial")) {
-            leaveMaterialCount = (byte)(tag.getBooleanOr("leaveMaterial", false) ? 1 : 0);
-        } else {
-            leaveMaterialCount = tag.getIntOr("leaveMaterialCount", 0);
-        }
+        // "leaveMaterial" is the old (boolean) format
+        leaveMaterialCount = input.read("leaveMaterial", Codec.BOOL)
+                .map(leave -> leave ? 1 : 0)
+                .orElseGet(() -> input.getIntOr("leaveMaterialCount", 0));
     }
 
     @Override

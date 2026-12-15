@@ -35,7 +35,6 @@ import me.desht.pneumaticcraft.mixin.accessors.BaseSpawnerAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -67,6 +66,7 @@ import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.extensions.IOwnedSpawner;
@@ -306,23 +306,23 @@ public class SpawnerExtractorBlockEntity extends AbstractAirHandlingBlockEntity
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.putFloat("progress", progress);
-        tag.putByte("mode", (byte) mode.ordinal());
-        tag.putFloat("targetSpeed", targetSpeed);
-        tag.putInt("spawnFailures", spawnFailures);
+        output.putFloat("progress", progress);
+        output.putByte("mode", (byte) mode.ordinal());
+        output.putFloat("targetSpeed", targetSpeed);
+        output.putInt("spawnFailures", spawnFailures);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        progress = tag.getFloatOr("progress", 0f);
-        mode = Mode.values()[tag.getByteOr("mode", (byte) 0)];
-        targetSpeed = tag.getFloatOr("targetSpeed", 0f);
-        spawnFailures = tag.getIntOr("spawnFailures", 0);
+        progress = input.getFloatOr("progress", 0f);
+        mode = Mode.values()[input.getByteOr("mode", (byte) 0)];
+        targetSpeed = input.getFloatOr("targetSpeed", 0f);
+        spawnFailures = input.getIntOr("spawnFailures", 0);
     }
 
     @Override

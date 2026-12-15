@@ -23,11 +23,12 @@ import me.desht.pneumaticcraft.common.block.entity.processing.AssemblyController
 import me.desht.pneumaticcraft.common.item.AssemblyProgramItem;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
 import net.minecraft.ChatFormatting;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.Collection;
@@ -87,9 +88,9 @@ public abstract class AssemblyProgram {
 
     public abstract boolean validateBlockEntity(AssemblyControllerBlockEntity.AssemblySystem system);
 
-    public abstract void writeToNBT(CompoundTag tag);
+    public abstract void save(ValueOutput output);
 
-    public abstract void readFromNBT(CompoundTag tag);
+    public abstract void load(ValueInput input);
 
     public abstract Collection<AssemblyRecipe> getRecipeList(Level world);
 

@@ -32,7 +32,6 @@ import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -48,6 +47,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
@@ -274,21 +275,21 @@ public class HeatFrameEntity extends AbstractSemiblockEntity {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
 
-        logic.deserializeNBT(tag.getCompoundOrEmpty("heatExchanger"));
-        cookingProgress = tag.getIntOr("cookingProgress", 0);
-        coolingProgress = tag.getIntOr("coolingProgress", 0);
+        logic.deserializeNBT(input.read("heatExchanger", CompoundTag.CODEC).orElseGet(CompoundTag::new));
+        cookingProgress = input.getIntOr("cookingProgress", 0);
+        coolingProgress = input.getIntOr("coolingProgress", 0);
     }
 
     @Override
-    public CompoundTag serializeNBT(CompoundTag tag, HolderLookup.Provider provider) {
-        tag.put("heatExchanger", logic.serializeNBT());
-        tag.putInt("cookingProgress", cookingProgress);
-        tag.putInt("coolingProgress", coolingProgress);
+    protected void saveSemiblockData(ValueOutput output) {
+        super.saveSemiblockData(output);
 
-        return super.serializeNBT(tag, provider);
+        output.store("heatExchanger", CompoundTag.CODEC, logic.serializeNBT());
+        output.putInt("cookingProgress", cookingProgress);
+        output.putInt("coolingProgress", coolingProgress);
     }
 
     @Override

@@ -36,14 +36,10 @@ import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PNCFluidTank;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -57,6 +53,8 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -325,27 +323,25 @@ public class KeroseneLampBlockEntity extends AbstractTickingBlockEntity implemen
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        BLOCKPOS_LIST_CODEC.encodeStart(provider.createSerializationContext(NbtOps.INSTANCE), List.copyOf(managingLights)).result()
-                .ifPresent(t -> tag.put("lights", t));
-        tag.putByte("targetRange", (byte) targetRange);
-        tag.putByte("range", (byte) range);
-        tag.put("Items", ValueIOBridge.serialize(inventory, provider));
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.store("lights", BLOCKPOS_LIST_CODEC, List.copyOf(managingLights));
+        output.putByte("targetRange", (byte) targetRange);
+        output.putByte("range", (byte) range);
+        inventory.serialize(output.child("Items"));
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
         managingLights.clear();
-        BLOCKPOS_LIST_CODEC.parse(provider.createSerializationContext(NbtOps.INSTANCE), tag.get("lights")).result()
-                .ifPresent(managingLights::addAll);
+        input.read("lights", BLOCKPOS_LIST_CODEC).ifPresent(managingLights::addAll);
         fuelQuality = calculateFuelQuality(tank.getFluid().getFluid());
-        targetRange = tag.getByteOr("targetRange", (byte) 0);
-        range = tag.getByteOr("range", (byte) 0);
+        targetRange = input.getByteOr("targetRange", (byte) 0);
+        range = input.getByteOr("range", (byte) 0);
         rangeSq = range * range;
-        ValueIOBridge.deserialize(inventory, provider, tag.getCompoundOrEmpty("Items"));
+        inventory.deserialize(input.childOrEmpty("Items"));
     }
 
     @Override

@@ -44,12 +44,9 @@ import me.desht.pneumaticcraft.common.thirdparty.computer_common.LuaMethodRegist
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.util.GlobalBlockEntityCacheManager;
 import me.desht.pneumaticcraft.common.util.IOHelper;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -59,6 +56,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -267,27 +266,25 @@ public class UniversalSensorBlockEntity extends AbstractAirHandlingBlockEntity i
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.put("Items", ValueIOBridge.serialize(itemHandler, provider));
-        tag.putString("sensorSetting", sensorSetting);
-        tag.putFloat("dishSpeed", dishSpeed);
-        tag.putString("sensorText", sensorGuiText);
-        if (playerId != null) tag.putString("playerId", playerId.toString());
+        itemHandler.serialize(output.child("Items"));
+        output.putString("sensorSetting", sensorSetting);
+        output.putFloat("dishSpeed", dishSpeed);
+        output.putString("sensorText", sensorGuiText);
+        if (playerId != null) output.putString("playerId", playerId.toString());
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        ValueIOBridge.deserialize(itemHandler, provider, tag.getCompoundOrEmpty("Items"));
-        setSensorSetting(tag.getStringOr("sensorSetting", ""));
-        dishSpeed = tag.getFloatOr("dishSpeed", 0f);
-        sensorGuiText = tag.getStringOr("sensorText", "");
-        if (tag.contains("playerId")) {
-            playerId = UUID.fromString(tag.getStringOr("playerId", ""));
-        }
+        itemHandler.deserialize(input.childOrEmpty("Items"));
+        setSensorSetting(input.getStringOr("sensorSetting", ""));
+        dishSpeed = input.getFloatOr("dishSpeed", 0f);
+        sensorGuiText = input.getStringOr("sensorText", "");
+        input.getString("playerId").ifPresent(id -> playerId = UUID.fromString(id));
         setupGPSPositions();
     }
 

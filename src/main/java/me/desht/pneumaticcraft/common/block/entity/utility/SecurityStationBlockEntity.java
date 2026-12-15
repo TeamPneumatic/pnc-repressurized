@@ -51,12 +51,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.permissions.Permissions;
-import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.MinecraftServer;
@@ -79,6 +75,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -329,56 +327,52 @@ public class SecurityStationBlockEntity extends AbstractTickingBlockEntity imple
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        rebootTimer = tag.getIntOr("startupTimer", 0);
-        inventory.deserializeNBT(provider, tag.getCompoundOrEmpty("Items"));
+        rebootTimer = input.getIntOr("startupTimer", 0);
+        inventory.deserialize(input.childOrEmpty("Items"));
         checkForNetworkValidity();
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.putInt("startupTimer", rebootTimer);
-        tag.put("Items", inventory.serializeNBT(provider));
+        output.putInt("startupTimer", rebootTimer);
+        inventory.serialize(output.child("Items"));
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
 
-        tag.put("SharedUsers", toNBTList(sharedUsers));
-        tag.put("HackedUsers", toNBTList(hackedUsers));
+        writeProfiles(output.childrenList("SharedUsers"), sharedUsers);
+        writeProfiles(output.childrenList("HackedUsers"), hackedUsers);
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
 
         sharedUsers.clear();
-        sharedUsers.addAll(fromNBTList(tag.getListOrEmpty("SharedUsers")));
+        sharedUsers.addAll(readProfiles(input.childrenListOrEmpty("SharedUsers")));
         hackedUsers.clear();
-        hackedUsers.addAll(fromNBTList(tag.getListOrEmpty("HackedUsers")));
+        hackedUsers.addAll(readProfiles(input.childrenListOrEmpty("HackedUsers")));
     }
 
-    private ListTag toNBTList(Collection<GameProfile> profiles) {
-        ListTag res = new ListTag();
+    private static void writeProfiles(ValueOutput.ValueOutputList list, Collection<GameProfile> profiles) {
         for (GameProfile profile : profiles) {
-            res.add(Util.make(new CompoundTag(), t -> {
-                t.putString("name", profile.name());
-                t.putString("uuid", profile.id().toString());
-            }));
+            ValueOutput entry = list.addChild();
+            entry.putString("name", profile.name());
+            entry.putString("uuid", profile.id().toString());
         }
-        return res;
     }
 
-    private Collection<GameProfile> fromNBTList(ListTag list) {
+    private static Collection<GameProfile> readProfiles(ValueInput.ValueInputList list) {
         ImmutableList.Builder<GameProfile> builder = ImmutableList.builder();
-        for (int i = 0; i < list.size(); ++i) {
-            CompoundTag tagCompound = list.getCompoundOrEmpty(i);
-            builder.add(new GameProfile(UUID.fromString(tagCompound.getStringOr("uuid", "")), tagCompound.getStringOr("name", "")));
+        for (ValueInput entry : list) {
+            builder.add(new GameProfile(UUID.fromString(entry.getStringOr("uuid", "")), entry.getStringOr("name", "")));
         }
         return builder.build();
     }

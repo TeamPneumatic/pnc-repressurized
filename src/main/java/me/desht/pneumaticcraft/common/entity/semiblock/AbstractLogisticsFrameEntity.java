@@ -35,13 +35,10 @@ import me.desht.pneumaticcraft.common.semiblock.SemiblockTracker;
 import me.desht.pneumaticcraft.common.util.FluidFilter;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -65,6 +62,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -337,55 +335,50 @@ public abstract class AbstractLogisticsFrameEntity extends AbstractSemiblockEnti
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
 
-        ValueIOBridge.deserialize(itemFilterHandler, registryAccess(), tag.getCompoundOrEmpty(NBT_ITEM_FILTERS));
-        fluidFilter = FluidFilter.CODEC.parse(registryAccess().createSerializationContext(NbtOps.INSTANCE), tag.getCompoundOrEmpty(NBT_FLUID_FILTERS)).result()
-                .orElse(new FluidFilter(FLUID_FILTER_SLOTS));
-        setSemiblockInvisible(tag.getBooleanOr(NBT_INVISIBLE, false));
-        setMatchComponents(tag.getBooleanOr(NBT_MATCH_COMPONENTS, false));
-        setMatchDurability(tag.getBooleanOr(NBT_MATCH_DURABILITY, false));
-        setMatchModId(tag.getBooleanOr(NBT_MATCH_MODID, false));
-        setItemWhiteList(tag.getBooleanOr(NBT_ITEM_WHITELIST, false));
-        setFluidWhiteList(tag.getBooleanOr(NBT_FLUID_WHITELIST, false));
-        setSide(tag.contains(NBT_SIDE) ? Direction.from3DDataValue(tag.getIntOr(NBT_SIDE, 0)) : Direction.UP);
+        itemFilterHandler.deserialize(input.childOrEmpty(NBT_ITEM_FILTERS));
+        fluidFilter = input.read(NBT_FLUID_FILTERS, FluidFilter.CODEC).orElseGet(() -> new FluidFilter(FLUID_FILTER_SLOTS));
+        setSemiblockInvisible(input.getBooleanOr(NBT_INVISIBLE, false));
+        setMatchComponents(input.getBooleanOr(NBT_MATCH_COMPONENTS, false));
+        setMatchDurability(input.getBooleanOr(NBT_MATCH_DURABILITY, false));
+        setMatchModId(input.getBooleanOr(NBT_MATCH_MODID, false));
+        setItemWhiteList(input.getBooleanOr(NBT_ITEM_WHITELIST, false));
+        setFluidWhiteList(input.getBooleanOr(NBT_FLUID_WHITELIST, false));
+        setSide(input.getInt(NBT_SIDE).map(Direction::from3DDataValue).orElse(Direction.UP));
 
         if (this instanceof ISpecificRequester spr) {
-            spr.setMinItemOrderSize(Math.max(1, tag.getIntOr(ISpecificRequester.NBT_MIN_ITEMS, 0)));
-            spr.setMinFluidOrderSize(Math.max(1, tag.getIntOr(ISpecificRequester.NBT_MIN_FLUID, 0)));
+            spr.setMinItemOrderSize(Math.max(1, input.getIntOr(ISpecificRequester.NBT_MIN_ITEMS, 0)));
+            spr.setMinFluidOrderSize(Math.max(1, input.getIntOr(ISpecificRequester.NBT_MIN_FLUID, 0)));
         }
         if (this instanceof ISpecificProvider spp) {
-            spp.setKeepItemsStocked(tag.getIntOr(ISpecificProvider.NBT_STOCK_ITEMS, 0));
-            spp.setKeepFluidsStocked(tag.getIntOr(ISpecificProvider.NBT_STOCK_FLUID, 0));
+            spp.setKeepItemsStocked(input.getIntOr(ISpecificProvider.NBT_STOCK_ITEMS, 0));
+            spp.setKeepFluidsStocked(input.getIntOr(ISpecificProvider.NBT_STOCK_FLUID, 0));
         }
     }
 
     @Override
-    public CompoundTag serializeNBT(CompoundTag tag, HolderLookup.Provider provider) {
-        CompoundTag tag1 = super.serializeNBT(tag, provider);
+    protected void saveSemiblockData(ValueOutput output) {
+        super.saveSemiblockData(output);
 
-        tag1.put(NBT_ITEM_FILTERS, ValueIOBridge.serialize(itemFilterHandler, provider));
-        FluidFilter.CODEC.encodeStart(registryAccess().createSerializationContext(NbtOps.INSTANCE), fluidFilter)
-                .ifSuccess(t -> tag1.put(NBT_FLUID_FILTERS, t));
-        tag1.put(NBT_FLUID_FILTERS, FluidFilter.CODEC.encodeStart(provider.createSerializationContext(NbtOps.INSTANCE), fluidFilter).result().orElse(new CompoundTag()));
-        if (isSemiblockInvisible()) tag1.putBoolean(NBT_INVISIBLE, true);
-        if (isMatchComponents()) tag1.putBoolean(NBT_MATCH_COMPONENTS, true);
-        if (isMatchDurability()) tag1.putBoolean(NBT_MATCH_DURABILITY, true);
-        if (isMatchModId()) tag1.putBoolean(NBT_MATCH_MODID, true);
-        if (isItemWhiteList()) tag1.putBoolean(NBT_ITEM_WHITELIST, true);
-        if (isFluidWhiteList()) tag1.putBoolean(NBT_FLUID_WHITELIST, true);
-        if (getSide() != null) tag1.putInt(NBT_SIDE, getSide().get3DDataValue());
+        itemFilterHandler.serialize(output.child(NBT_ITEM_FILTERS));
+        output.store(NBT_FLUID_FILTERS, FluidFilter.CODEC, fluidFilter);
+        if (isSemiblockInvisible()) output.putBoolean(NBT_INVISIBLE, true);
+        if (isMatchComponents()) output.putBoolean(NBT_MATCH_COMPONENTS, true);
+        if (isMatchDurability()) output.putBoolean(NBT_MATCH_DURABILITY, true);
+        if (isMatchModId()) output.putBoolean(NBT_MATCH_MODID, true);
+        if (isItemWhiteList()) output.putBoolean(NBT_ITEM_WHITELIST, true);
+        if (isFluidWhiteList()) output.putBoolean(NBT_FLUID_WHITELIST, true);
+        if (getSide() != null) output.putInt(NBT_SIDE, getSide().get3DDataValue());
         if (this instanceof ISpecificRequester spr) {
-            tag1.putInt(ISpecificRequester.NBT_MIN_ITEMS, spr.getMinItemOrderSize());
-            tag1.putInt(ISpecificRequester.NBT_MIN_FLUID, spr.getMinFluidOrderSize());
+            output.putInt(ISpecificRequester.NBT_MIN_ITEMS, spr.getMinItemOrderSize());
+            output.putInt(ISpecificRequester.NBT_MIN_FLUID, spr.getMinFluidOrderSize());
         }
         if (this instanceof ISpecificProvider spp) {
-            tag1.putInt(ISpecificProvider.NBT_STOCK_ITEMS, spp.getKeepItemsStocked());
-            tag1.putInt(ISpecificProvider.NBT_STOCK_FLUID, spp.getKeepFluidStocked());
+            output.putInt(ISpecificProvider.NBT_STOCK_ITEMS, spp.getKeepItemsStocked());
+            output.putInt(ISpecificProvider.NBT_STOCK_FLUID, spp.getKeepFluidStocked());
         }
-
-        return tag1;
     }
 
     @Override

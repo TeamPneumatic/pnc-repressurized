@@ -17,7 +17,14 @@
 
 package me.desht.pneumaticcraft.common.block.entity;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
+import com.mojang.datafixers.util.Pair;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.Decoder;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 import me.desht.pneumaticcraft.api.PNCCapabilities;
 import me.desht.pneumaticcraft.api.PneumaticRegistry;
@@ -41,13 +48,11 @@ import me.desht.pneumaticcraft.common.upgrades.*;
 import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -58,6 +63,7 @@ import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Nameable;
@@ -92,9 +98,31 @@ import java.util.BitSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 public abstract class AbstractPneumaticCraftBlockEntity extends BlockEntity
         implements Nameable, IGUIButtonSensitive, IDescSynced, IUpgradeHolder, ILuaMethodProvider {
+    /**
+     * Custom names were saved as a JSON string up to 1.21.1; they're now saved like vanilla block entity names.
+     */
+    private static final Codec<Component> CUSTOM_NAME_CODEC = Codec.of(ComponentSerialization.CODEC, new Decoder<>() {
+        @Override
+        public <T> DataResult<Pair<Component, T>> decode(DynamicOps<T> ops, T input) {
+            Optional<String> str = ops.getStringValue(input).result();
+            if (str.isPresent() && (str.get().startsWith("{") || str.get().startsWith("[") || str.get().startsWith("\""))) {
+                try {
+                    DynamicOps<JsonElement> jsonOps = ops instanceof RegistryOps<T> registryOps ? registryOps.withParent(JsonOps.INSTANCE) : JsonOps.INSTANCE;
+                    Optional<Component> legacy = ComponentSerialization.CODEC.parse(jsonOps, JsonParser.parseString(str.get())).result();
+                    if (legacy.isPresent()) {
+                        return DataResult.success(Pair.of(legacy.get(), input));
+                    }
+                } catch (JsonParseException ignored) {
+                }
+            }
+            return ComponentSerialization.CODEC.decode(ops, input);
+        }
+    });
+
     private final UpgradeCache upgradeCache = new UpgradeCache(this);
     private final UpgradeHandler upgradeHandler;
     private List<SyncedField<?>> descriptionFields;
@@ -161,8 +189,7 @@ public abstract class AbstractPneumaticCraftBlockEntity extends BlockEntity
     // client side, chunk sending
     @Override
     public void handleUpdateTag(ValueInput input) {
-        // TODO 26.1 ValueInput/ValueOutput: temporary, see ValueIOBridge
-        PacketDescription.fromNBT(ValueIOBridge.readAll(input), getLevel().registryAccess())
+        PacketDescription.fromNBT(getBlockPos(), input.read(Names.MOD_ID, CompoundTag.CODEC).orElseGet(CompoundTag::new), getLevel().registryAccess())
                 .processPacket(this, getLevel().registryAccess());
     }
 
@@ -171,14 +198,10 @@ public abstract class AbstractPneumaticCraftBlockEntity extends BlockEntity
         super.onDataPacket(net, input);
 
         // handle any extra data serialized by PacketDescription
-        // TODO 26.1 ValueInput/ValueOutput: temporary, see ValueIOBridge
-        CompoundTag pktTag = ValueIOBridge.readAll(input);
-        if (pktTag.contains(Names.MOD_ID)) {
-            CompoundTag tag = pktTag.getCompoundOrEmpty(Names.MOD_ID).getCompoundOrEmpty(PacketDescription.NBT_EXTRA);
-            if (!tag.isEmpty()) {
-                readFromPacket(tag, input.lookup());
-            }
-        }
+        input.child(Names.MOD_ID)
+                .flatMap(pncData -> pncData.child(PacketDescription.NBT_EXTRA))
+                .filter(extra -> !extra.keySet().isEmpty())
+                .ifPresent(this::readFromPacket);
     }
 
     @Override
@@ -307,100 +330,73 @@ public abstract class AbstractPneumaticCraftBlockEntity extends BlockEntity
 
     /**
      * Encoded into the description packet. Also included in saved data written by
-     * {@link BlockEntity#saveAdditional(CompoundTag, HolderLookup.Provider)}
+     * {@link #saveAdditional(ValueOutput)}
      * <p>
      * Prefer to use @DescSynced where possible - use this either for complex fields not handled by @DescSynced,
      * or for non-ticking tile entities.
      *
-     * @param tag      NBT tag
-     * @param provider lookup provider
+     * @param output the output to write to
      */
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
+    public void writeToPacket(ValueOutput output) {
         if (this instanceof ISideConfigurable sc) {
-            tag.put(NBTKeys.NBT_SIDE_CONFIG, SideConfigurator.writeToNBT(sc, provider));
+            SideConfigurator.save(output, NBTKeys.NBT_SIDE_CONFIG, sc);
         }
     }
 
     /**
-     * Encoded into the description packet. Also included in saved data read by
-     * {@link AbstractPneumaticCraftBlockEntity#loadAdditional(CompoundTag, HolderLookup.Provider)}.
-     * <p>
-     * Prefer to use {@code @DescSynced} where possible - use this either for complex fields not handled by {@code @DescSynced},
-     * or for non-ticking tile entities.
+     * Read extra information from the description packet. Also called when the block entity is loaded, from
+     * {@link #loadAdditional(ValueInput)}.
      *
-     * @param tag      NBT tag
-     * @param provider
+     * @param input the input to read from
      */
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
+    public void readFromPacket(ValueInput input) {
         if (this instanceof ISideConfigurable sc) {
-            SideConfigurator.readFromNBT(tag.getCompoundOrEmpty(NBTKeys.NBT_SIDE_CONFIG), sc, provider);
+            SideConfigurator.load(input, NBTKeys.NBT_SIDE_CONFIG, sc);
         }
     }
 
-    // TODO 26.1 ValueInput/ValueOutput: temporary bridge to the CompoundTag-based saveAdditional() below,
-    //  see ValueIOBridge. The saved data format is unchanged.
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
 
-        CompoundTag tag = new CompoundTag();
-        saveAdditional(tag, level != null ? level.registryAccess() : RegistryAccess.EMPTY);
-        output.store(tag);
+        output.storeNullable("CustomName", ComponentSerialization.CODEC, customName);
+        if (getUpgradeHandler().size() > 0) {
+            getUpgradeHandler().serialize(output.child(NBTKeys.NBT_UPGRADE_INVENTORY));
+        }
+        if (this instanceof IHeatExchangingTE he) {
+            IHeatExchangerLogic logic = he.getHeatExchanger();
+            if (logic != null) output.store(NBTKeys.NBT_HEAT_EXCHANGER, CompoundTag.CODEC, logic.serializeNBT());
+        }
+        if (this instanceof IRedstoneControl<?> rc) {
+            output.store(NBTKeys.NBT_REDSTONE_MODE, RedstoneController.Saved.CODEC, rc.getRedstoneController().save());
+        }
+        if (this instanceof ISerializableTanks st) {
+            st.serializeTanks(output.child(NBTKeys.NBT_SAVED_TANKS));
+        }
+        writeToPacket(output);
     }
 
-    // TODO 26.1 ValueInput/ValueOutput: temporary bridge to the CompoundTag-based loadAdditional() below,
-    //  see ValueIOBridge
-    @SuppressWarnings("deprecation")
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
 
-        loadAdditional(ValueIOBridge.readAll(input), input.lookup());
-    }
-
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-
-        if (customName != null) {
-            // saved as a JSON string, as in 1.21.1
-            tag.putString("CustomName", ComponentSerialization.CODEC.encodeStart(provider.createSerializationContext(JsonOps.INSTANCE), customName).getOrThrow().toString());
-        }
-        if (getUpgradeHandler().size() > 0) {
-            tag.put(NBTKeys.NBT_UPGRADE_INVENTORY, getUpgradeHandler().serializeNBT(provider));
+        input.read("CustomName", CUSTOM_NAME_CODEC).ifPresent(name -> customName = name);
+        if (getUpgradeHandler() != null) {
+            input.child(NBTKeys.NBT_UPGRADE_INVENTORY).ifPresent(getUpgradeHandler()::deserialize);
         }
         if (this instanceof IHeatExchangingTE he) {
             IHeatExchangerLogic logic = he.getHeatExchanger();
-            if (logic != null) tag.put(NBTKeys.NBT_HEAT_EXCHANGER, logic.serializeNBT());
+            if (logic != null) logic.deserializeNBT(input.read(NBTKeys.NBT_HEAT_EXCHANGER, CompoundTag.CODEC).orElseGet(CompoundTag::new));
         }
         if (this instanceof IRedstoneControl<?> rc) {
-            tag.put(NBTKeys.NBT_REDSTONE_MODE, rc.getRedstoneController().save().toNBT(provider));
+            rc.getRedstoneController().restore(input.read(NBTKeys.NBT_REDSTONE_MODE, RedstoneController.Saved.CODEC).orElse(RedstoneController.Saved.DEFAULT));
         }
         if (this instanceof ISerializableTanks st) {
-            tag.put(NBTKeys.NBT_SAVED_TANKS, st.serializeTanks(provider));
+            st.deserializeTanks(input.childOrEmpty(NBTKeys.NBT_SAVED_TANKS));
         }
-        writeToPacket(tag, provider);
-    }
-
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-
-        if (tag.contains("CustomName")) {
-            customName = ComponentSerialization.CODEC.parse(provider.createSerializationContext(JsonOps.INSTANCE), JsonParser.parseString(tag.getStringOr("CustomName", ""))).result().orElse(null);
-        }
-        if (tag.contains(NBTKeys.NBT_UPGRADE_INVENTORY) && getUpgradeHandler() != null) {
-            getUpgradeHandler().deserializeNBT(provider, tag.getCompoundOrEmpty(NBTKeys.NBT_UPGRADE_INVENTORY));
-        }
-        if (this instanceof IHeatExchangingTE he) {
-            IHeatExchangerLogic logic = he.getHeatExchanger();
-            if (logic != null) logic.deserializeNBT(tag.getCompoundOrEmpty(NBTKeys.NBT_HEAT_EXCHANGER));
-        }
-        if (this instanceof IRedstoneControl<?> rc) {
-            rc.getRedstoneController().restore(RedstoneController.Saved.fromNBT(provider, tag.getCompoundOrEmpty(NBTKeys.NBT_REDSTONE_MODE)));
-        }
-        if (this instanceof ISerializableTanks st) {
-            st.deserializeTanks(provider, tag.getCompoundOrEmpty(NBTKeys.NBT_SAVED_TANKS));
-        }
-        readFromPacket(tag, provider);
+        readFromPacket(input);
     }
 
     @Override

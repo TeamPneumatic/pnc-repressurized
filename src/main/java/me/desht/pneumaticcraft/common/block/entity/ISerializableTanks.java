@@ -18,10 +18,10 @@
 package me.desht.pneumaticcraft.common.block.entity;
 
 import me.desht.pneumaticcraft.common.util.PNCFluidTank;
-import net.minecraft.util.Util;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 import javax.annotation.Nonnull;
@@ -42,17 +42,17 @@ public interface ISerializableTanks {
     @Nonnull
     Map<DataComponentType<SimpleFluidContent>, PNCFluidTank> getSerializableTanks();
 
-    default void deserializeTanks(HolderLookup.Provider provider, CompoundTag tag) {
+    default void deserializeTanks(ValueInput input) {
         getSerializableTanks().forEach((comp, tank) ->
-                tank.readFromNBT(provider, tag.getCompoundOrEmpty(comp.toString()))
+                tank.setFluid(input.read(comp.toString(), FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY))
         );
     }
 
-    default CompoundTag serializeTanks(HolderLookup.Provider provider) {
-        return Util.make(new CompoundTag(), tag -> getSerializableTanks().forEach((comp, tank) -> {
+    default void serializeTanks(ValueOutput output) {
+        getSerializableTanks().forEach((comp, tank) -> {
             if (!tank.getFluid().isEmpty()) {
-                tag.put(comp.toString(), tank.writeToNBT(provider));
+                output.store(comp.toString(), FluidStack.OPTIONAL_CODEC, tank.getFluid());
             }
-        }));
+        });
     }
 }

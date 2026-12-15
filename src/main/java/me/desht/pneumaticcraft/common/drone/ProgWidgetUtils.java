@@ -9,6 +9,8 @@ import me.desht.pneumaticcraft.lib.Log;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.HashMap;
 import java.util.List;
@@ -25,6 +27,14 @@ public class ProgWidgetUtils {
                 .resultOrPartial(message -> Log.warning("deserialization error: {}", message))
                 .orElse(List.of())
         );
+    }
+
+    public static List<IProgWidget> readWidgets(ValueInput input, String key) {
+        return filterAvailable(input.read(key, LIST_CODEC).orElse(List.of()));
+    }
+
+    public static void writeWidgets(ValueOutput output, String key, List<IProgWidget> widgets) {
+        output.store(key, LIST_CODEC, widgets);
     }
 
     public static List<IProgWidget> getWidgetsFromJson(HolderLookup.Provider provider, JsonElement json) {

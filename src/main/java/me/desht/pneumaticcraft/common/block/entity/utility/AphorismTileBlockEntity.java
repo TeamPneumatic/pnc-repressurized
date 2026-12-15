@@ -26,12 +26,9 @@ import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -41,6 +38,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.Arrays;
@@ -109,26 +108,23 @@ public class AphorismTileBlockEntity extends AbstractPneumaticCraftBlockEntity {
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
 
-        SavedData.CODEC.encodeStart(NbtOps.INSTANCE, SavedData.forTile(this))
-                .ifSuccess(subTag -> tag.put("AphorismData", subTag));
+        output.store("AphorismData", SavedData.CODEC, SavedData.forTile(this));
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
 
-        if (tag.contains("AphorismData")) {
-            SavedData.CODEC.parse(NbtOps.INSTANCE, tag.get("AphorismData")).ifSuccess(savedData -> {
-                loadSavedData(savedData);
-                if (level != null) {
-                    forceBlockEntityRerender();
-                }
-                maxLineWidth = -1;
-            });
-        }
+        input.read("AphorismData", SavedData.CODEC).ifPresent(savedData -> {
+            loadSavedData(savedData);
+            if (level != null) {
+                forceBlockEntityRerender();
+            }
+            maxLineWidth = -1;
+        });
     }
 
     public String[] getTextLines() {

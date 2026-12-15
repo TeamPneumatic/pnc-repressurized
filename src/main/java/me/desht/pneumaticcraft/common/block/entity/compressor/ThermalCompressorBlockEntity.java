@@ -32,7 +32,6 @@ import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -41,6 +40,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import javax.annotation.Nullable;
 import java.util.stream.IntStream;
@@ -183,24 +184,24 @@ public class ThermalCompressorBlockEntity extends AbstractAirHandlingBlockEntity
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         for (int i = 0; i < 4; i++) {
-            tag.put("side" + i, heatExchangers[i].serializeNBT());
+            output.store("side" + i, CompoundTag.CODEC, heatExchangers[i].serializeNBT());
         }
-        tag.put("connector1", connector1.serializeNBT());
-        tag.put("connector2", connector2.serializeNBT());
+        output.store("connector1", CompoundTag.CODEC, connector1.serializeNBT());
+        output.store("connector2", CompoundTag.CODEC, connector2.serializeNBT());
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
         for (int i = 0; i < 4; i++) {
-            heatExchangers[i].deserializeNBT(tag.getCompoundOrEmpty("side" + i));
+            heatExchangers[i].deserializeNBT(input.read("side" + i, CompoundTag.CODEC).orElseGet(CompoundTag::new));
         }
-        connector1.deserializeNBT(tag.getCompoundOrEmpty("connector1"));
-        connector2.deserializeNBT(tag.getCompoundOrEmpty("connector2"));
+        connector1.deserializeNBT(input.read("connector1", CompoundTag.CODEC).orElseGet(CompoundTag::new));
+        connector2.deserializeNBT(input.read("connector2", CompoundTag.CODEC).orElseGet(CompoundTag::new));
     }
 
     @Override

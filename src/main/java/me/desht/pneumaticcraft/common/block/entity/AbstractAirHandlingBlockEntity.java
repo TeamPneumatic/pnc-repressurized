@@ -30,11 +30,12 @@ import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.util.DirectionUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
@@ -133,16 +134,16 @@ public abstract class AbstractAirHandlingBlockEntity extends AbstractTickingBloc
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.put(NBTKeys.NBT_AIR_HANDLER, airHandler.serializeNBT());
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.store(NBTKeys.NBT_AIR_HANDLER, ExtraCodecs.NBT, airHandler.serializeNBT());
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        airHandler.deserializeNBT(tag.getCompoundOrEmpty(NBTKeys.NBT_AIR_HANDLER));
+        airHandler.deserializeNBT(input.read(NBTKeys.NBT_AIR_HANDLER, CompoundTag.CODEC).orElseGet(CompoundTag::new));
     }
 
     public void initializeHullAirHandlers() {
@@ -176,15 +177,15 @@ public abstract class AbstractAirHandlingBlockEntity extends AbstractTickingBloc
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
-        tag.put(NBTKeys.NBT_AIR_HANDLER, airHandler.serializeNBT());
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
+        output.store(NBTKeys.NBT_AIR_HANDLER, ExtraCodecs.NBT, airHandler.serializeNBT());
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
-        airHandler.deserializeNBT(tag.getCompoundOrEmpty(NBTKeys.NBT_AIR_HANDLER));
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
+        airHandler.deserializeNBT(input.read(NBTKeys.NBT_AIR_HANDLER, CompoundTag.CODEC).orElseGet(CompoundTag::new));
     }
 
     @Override

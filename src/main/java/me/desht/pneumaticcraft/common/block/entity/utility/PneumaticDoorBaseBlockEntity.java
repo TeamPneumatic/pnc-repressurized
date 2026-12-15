@@ -33,8 +33,6 @@ import me.desht.pneumaticcraft.lib.BlockEntityConstants;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -45,6 +43,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -241,36 +241,36 @@ public class PneumaticDoorBaseBlockEntity extends AbstractAirHandlingBlockEntity
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        progress = tag.getFloatOr("extension", 0f);
-        opening = tag.getBooleanOr("opening", false);
-        rightGoing = tag.getBooleanOr("rightGoing", false);
-        passSignal = tag.getBooleanOr("passSignal", false);
+        progress = input.getFloatOr("extension", 0f);
+        opening = input.getBooleanOr("opening", false);
+        rightGoing = input.getBooleanOr("rightGoing", false);
+        passSignal = input.getBooleanOr("passSignal", false);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putFloat("extension", progress);
-        tag.putBoolean("opening", opening);
-        tag.putBoolean("rightGoing", rightGoing);
-        tag.putBoolean("passSignal", passSignal);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putFloat("extension", progress);
+        output.putBoolean("opening", opening);
+        output.putBoolean("rightGoing", rightGoing);
+        output.putBoolean("passSignal", passSignal);
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
 
-        CamouflageableBlockEntity.writeCamo(tag, camoState);
+        CamouflageableBlockEntity.writeCamo(output, camoState);
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
 
-        camoState = CamouflageableBlockEntity.readCamo(tag);
+        camoState = CamouflageableBlockEntity.readCamo(input);
     }
 
     @Override

@@ -33,15 +33,17 @@ import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
@@ -134,18 +136,18 @@ public class VacuumPumpBlockEntity extends AbstractAirHandlingBlockEntity implem
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.put("vacuum", vacuumHandler.serializeNBT());
-        tag.putBoolean("turning", turning);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.store("vacuum", ExtraCodecs.NBT, vacuumHandler.serializeNBT());
+        output.putBoolean("turning", turning);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        vacuumHandler.deserializeNBT(tag.getCompoundOrEmpty("vacuum"));
-        turning = tag.getBooleanOr("turning", false);
+        vacuumHandler.deserializeNBT(input.read("vacuum", CompoundTag.CODEC).orElseGet(CompoundTag::new));
+        turning = input.getBooleanOr("turning", false);
     }
 
     @Override

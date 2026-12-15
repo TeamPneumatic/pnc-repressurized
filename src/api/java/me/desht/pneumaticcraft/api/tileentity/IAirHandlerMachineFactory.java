@@ -51,8 +51,9 @@ public interface IAirHandlerMachineFactory {
      * <ul>
      *     <li>Storing this object as a field in your block entity</li>
      *     <li>Providing capability-based access to it via {@link me.desht.pneumaticcraft.api.PNCCapabilities#AIR_HANDLER_MACHINE}</li>
-     *     <li>Loading and saving the air handler in {@link net.minecraft.world.level.block.entity.BlockEntity#load(CompoundTag)}
-     *     and {@link net.minecraft.world.level.block.entity.BlockEntity#saveAdditional(CompoundTag)} </li>
+     *     <li>Loading and saving the air handler in {@code BlockEntity#loadAdditional(ValueInput)}
+     *     and {@code BlockEntity#saveAdditional(ValueOutput)} (see {@link IAirHandlerMachine#serializeNBT()} and
+     *     {@link IAirHandlerMachine#deserializeNBT(CompoundTag)})</li>
      *     <li>Ticking the air handler in your block entity's tick implementation (your block entity <strong>must</strong> be ticked)</li>
      *</ul>
      *

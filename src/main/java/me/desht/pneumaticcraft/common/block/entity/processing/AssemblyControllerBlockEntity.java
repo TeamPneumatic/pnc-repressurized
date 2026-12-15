@@ -28,12 +28,9 @@ import me.desht.pneumaticcraft.common.network.GuiSynced;
 import me.desht.pneumaticcraft.common.recipes.assembly.AssemblyProgram;
 import me.desht.pneumaticcraft.common.recipes.assembly.AssemblyProgram.EnumMachine;
 import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -42,6 +39,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
@@ -206,25 +205,25 @@ public class AssemblyControllerBlockEntity extends AbstractAirHandlingBlockEntit
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        goingToHomePosition = tag.getBooleanOr("goingToHomePosition", false);
-        displayedText = tag.getStringOr("displayedText", "");
-        ValueIOBridge.deserialize(itemHandler, provider, tag.getCompoundOrEmpty("Items"));
+        goingToHomePosition = input.getBooleanOr("goingToHomePosition", false);
+        displayedText = input.getStringOr("displayedText", "");
+        itemHandler.deserialize(input.childOrEmpty("Items"));
         if (!itemHandler.getStackInSlot(PROGRAM_SLOT).isEmpty()) {
             curProgram = AssemblyProgramItem.getProgram(itemHandler.getStackInSlot(PROGRAM_SLOT));
-            if (curProgram != null) curProgram.readFromNBT(tag);
+            if (curProgram != null) curProgram.load(input);
         }
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putBoolean("goingToHomePosition", goingToHomePosition);
-        tag.putString("displayedText", displayedText);
-        if (curProgram != null) curProgram.writeToNBT(tag);
-        tag.put("Items", ValueIOBridge.serialize(itemHandler, provider));
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putBoolean("goingToHomePosition", goingToHomePosition);
+        output.putString("displayedText", displayedText);
+        if (curProgram != null) curProgram.save(output);
+        itemHandler.serialize(output.child("Items"));
     }
 
     @Override

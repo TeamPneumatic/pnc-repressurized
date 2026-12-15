@@ -17,9 +17,8 @@
 
 package me.desht.pneumaticcraft.common.inventory.handler;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 
@@ -41,8 +40,8 @@ public class ComparatorItemStackHandler extends BaseItemStackHandler {
     }
 
     @Override
-    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
-        super.deserializeNBT(provider, nbt);
+    public void deserialize(ValueInput input) {
+        super.deserialize(input);
         signalLevel = -1;
     }
 

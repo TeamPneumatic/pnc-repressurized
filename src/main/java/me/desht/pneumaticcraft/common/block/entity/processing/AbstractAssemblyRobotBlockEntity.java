@@ -25,12 +25,12 @@ import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import me.desht.pneumaticcraft.lib.BlockEntityConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -214,30 +214,30 @@ public abstract class AbstractAssemblyRobotBlockEntity extends AbstractTickingBl
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
         for (int i = 0; i < 5; i++) {
-            angles[i] = tag.getFloatOr("angle" + i, 0f);
-            targetAngles[i] = tag.getFloatOr("targetAngle" + i, 0f);
+            angles[i] = input.getFloatOr("angle" + i, 0f);
+            targetAngles[i] = input.getFloatOr("targetAngle" + i, 0f);
         }
-        slowMode = tag.getBooleanOr("slowMode", false);
-        speed = tag.getFloatOr("speed", 0f);
-        targetDirection = TargetDirections.readNBT(tag);
+        slowMode = input.getBooleanOr("slowMode", false);
+        speed = input.getFloatOr("speed", 0f);
+        targetDirection = TargetDirections.load(input);
 
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
         for (int i = 0; i < 5; i++) {
-            tag.putFloat("angle" + i, angles[i]);
-            tag.putFloat("targetAngle" + i, targetAngles[i]);
+            output.putFloat("angle" + i, angles[i]);
+            output.putFloat("targetAngle" + i, targetAngles[i]);
         }
-        tag.putBoolean("slowMode", slowMode);
-        tag.putFloat("speed", speed);
-        if (targetDirection != null) targetDirection.writeNBT(tag);
+        output.putBoolean("slowMode", slowMode);
+        output.putFloat("speed", speed);
+        if (targetDirection != null) targetDirection.save(output);
     }
 
     protected abstract boolean canMoveToDiagonalNeighbours();
@@ -316,17 +316,18 @@ public abstract class AbstractAssemblyRobotBlockEntity extends AbstractTickingBl
             return secondary == null ? initial.relative(primary) : initial.relative(primary).relative(secondary);
         }
 
-        static TargetDirections readNBT(CompoundTag tag) {
-            if (!tag.contains("targetDir1")) return null;
-            return new TargetDirections(
-                    Direction.from3DDataValue(tag.getIntOr("targetDir1", 0)),
-                    tag.contains("targetDir2") ? Direction.from3DDataValue(tag.getIntOr("targetDir2", 0)) : null
-            );
+        static TargetDirections load(ValueInput input) {
+            return input.getInt("targetDir1")
+                    .map(primary -> new TargetDirections(
+                            Direction.from3DDataValue(primary),
+                            input.getInt("targetDir2").map(Direction::from3DDataValue).orElse(null)
+                    ))
+                    .orElse(null);
         }
 
-        void writeNBT(CompoundTag tag) {
-            tag.putInt("targetDir1", primary.get3DDataValue());
-            if (secondary != null) tag.putInt("targetDir2", secondary.get3DDataValue());
+        void save(ValueOutput output) {
+            output.putInt("targetDir1", primary.get3DDataValue());
+            if (secondary != null) output.putInt("targetDir2", secondary.get3DDataValue());
         }
     }
 }
