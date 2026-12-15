@@ -22,9 +22,10 @@ import me.desht.pneumaticcraft.common.block.entity.processing.AssemblyController
 import me.desht.pneumaticcraft.common.item.AssemblyProgramItem;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.registry.ModRecipeTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.Collection;
 
@@ -70,11 +71,11 @@ public class ProgramLaser extends AssemblyProgram {
     }
 
     @Override
-    public void writeToNBT(CompoundTag tag) {
+    public void save(ValueOutput output) {
     }
 
     @Override
-    public void readFromNBT(CompoundTag tag) {
+    public void load(ValueInput input) {
     }
 
     @Override

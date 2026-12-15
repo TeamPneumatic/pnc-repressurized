@@ -24,9 +24,10 @@ import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import me.desht.pneumaticcraft.lib.BlockEntityConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class HeatSinkBlockEntity extends CompressedIronBlockEntity {
     private final IHeatExchangerLogic airExchanger = PneumaticRegistry.getInstance().getHeatRegistry().makeHeatExchangerLogic();
@@ -52,15 +53,15 @@ public class HeatSinkBlockEntity extends CompressedIronBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.put("airExchanger", airExchanger.serializeNBT());
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.store("airExchanger", CompoundTag.CODEC, airExchanger.serializeNBT());
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
-        airExchanger.deserializeNBT(tag.getCompoundOrEmpty("airExchanger"));
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        airExchanger.deserializeNBT(input.read("airExchanger", CompoundTag.CODEC).orElseGet(CompoundTag::new));
     }
 
     @Override

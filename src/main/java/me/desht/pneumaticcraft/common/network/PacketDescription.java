@@ -20,17 +20,19 @@ package me.desht.pneumaticcraft.common.network;
 import io.netty.buffer.Unpooled;
 import me.desht.pneumaticcraft.api.lib.Names;
 import me.desht.pneumaticcraft.client.util.ClientUtils;
-import net.minecraft.util.Util;
+import net.minecraft.nbt.Tag;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -62,7 +64,9 @@ public record PacketDescription(BlockPos pos, boolean fullSync, List<IndexedFiel
             }
         }
 
-        CompoundTag extraData = Util.make(new CompoundTag(), tag -> te.writeToPacket(tag, provider));
+        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
+        te.writeToPacket(output);
+        CompoundTag extraData = output.buildResult();
 
         return new PacketDescription(te.getPosition(), fullSync, fields, extraData);
     }
@@ -122,7 +126,7 @@ public record PacketDescription(BlockPos pos, boolean fullSync, List<IndexedFiel
                     }
                 }
             }
-            descSynced.readFromPacket(extraData, provider);
+            descSynced.readFromPacket(TagValueInput.create(ProblemReporter.DISCARDING, provider, extraData));
             descSynced.onDescUpdate();
         }
     }
@@ -155,10 +159,8 @@ public record PacketDescription(BlockPos pos, boolean fullSync, List<IndexedFiel
         return compound;
     }
 
-    public static PacketDescription fromNBT(CompoundTag compound, RegistryAccess registryAccess) {
-        BlockPos pos = new BlockPos(compound.getIntOr("x", 0), compound.getIntOr("y", 0), compound.getIntOr("z", 0));
+    public static PacketDescription fromNBT(BlockPos pos, CompoundTag subTag, RegistryAccess registryAccess) {
         boolean fullSync = true;
-        CompoundTag subTag = compound.getCompoundOrEmpty(Names.MOD_ID);
         int fieldCount = subTag.getIntOr("Length", 0);
         List<IndexedField> fields = new ArrayList<>();
         if (fieldCount > 0) {

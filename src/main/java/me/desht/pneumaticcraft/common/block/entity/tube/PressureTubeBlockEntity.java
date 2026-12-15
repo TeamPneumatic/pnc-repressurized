@@ -37,10 +37,8 @@ import me.desht.pneumaticcraft.lib.Log;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -50,6 +48,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -86,31 +86,31 @@ public class PressureTubeBlockEntity extends AbstractAirHandlingBlockEntity impl
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        sidesClosed = tag.getIntOr("sidesClosed", 0);
+        sidesClosed = input.getIntOr("sidesClosed", 0);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
         if (sidesClosed != 0) {
-            tag.putInt("sidesClosed", sidesClosed);
+            output.putInt("sidesClosed", sidesClosed);
         }
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
 
-        writeModulesToNBT(tag);
-        CamouflageableBlockEntity.writeCamo(tag, camoState);
+        writeModules(output);
+        CamouflageableBlockEntity.writeCamo(output, camoState);
     }
 
-    public void writeModulesToNBT(CompoundTag tag) {
-        ListTag moduleList = new ListTag();
+    private void writeModules(ValueOutput output) {
+        ValueOutput.TypedOutputList<CompoundTag> moduleList = output.list("modules", CompoundTag.CODEC);
         for (Direction d : DirectionUtil.VALUES) {
             AbstractTubeModule tm = getModule(d);
             if (tm != null) {
@@ -120,19 +120,17 @@ public class PressureTubeBlockEntity extends AbstractAirHandlingBlockEntity impl
                 moduleList.add(moduleTag);
             }
         }
-        if (!moduleList.isEmpty()) {
-            tag.put("modules", moduleList);
+        if (moduleList.isEmpty()) {
+            output.discard("modules");
         }
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
 
         EnumSet<Direction> dirs = EnumSet.allOf(Direction.class);
-        ListTag moduleList = tag.getListOrEmpty("modules");
-        for (int i = 0; i < moduleList.size(); i++) {
-            CompoundTag moduleTag = moduleList.getCompoundOrEmpty(i);
+        for (CompoundTag moduleTag : input.listOrEmpty("modules", CompoundTag.CODEC)) {
             Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(moduleTag.getStringOr("type", "")));
             Direction dir = Direction.from3DDataValue(moduleTag.getIntOr("dir", 0));
             if (item instanceof TubeModuleItem) {
@@ -161,7 +159,7 @@ public class PressureTubeBlockEntity extends AbstractAirHandlingBlockEntity impl
         if (hasLevel() && nonNullLevel().isClientSide()) {
             forceBlockEntityRerender();
         }
-        camoState = CamouflageableBlockEntity.readCamo(tag);
+        camoState = CamouflageableBlockEntity.readCamo(input);
     }
 
     @Override

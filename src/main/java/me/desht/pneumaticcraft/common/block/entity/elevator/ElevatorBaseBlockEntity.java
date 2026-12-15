@@ -47,9 +47,6 @@ import me.desht.pneumaticcraft.lib.Log;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -64,6 +61,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -605,56 +604,48 @@ public class ElevatorBaseBlockEntity extends AbstractAirHandlingBlockEntity impl
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
-        if (tag.contains("extensionD")) {
-            extension = tag.getDoubleOr("extensionD", 0.0);
-            targetExtension = tag.getDoubleOr("targetExtensionD", 0.0);
-        } else {
-            extension = tag.getFloatOr("extension", 0f);
-            targetExtension = tag.getFloatOr("targetExtension", 0f);
-        }
-        maxFloorHeight = tag.getIntOr("maxFloorHeight", 0);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        // "extension"/"targetExtension" are the old (float) format
+        extension = input.getDoubleOr("extensionD", input.getFloatOr("extension", 0f));
+        targetExtension = input.getDoubleOr("targetExtensionD", input.getFloatOr("targetExtension", 0f));
+        maxFloorHeight = input.getIntOr("maxFloorHeight", 0);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putDouble("extensionD", extension);
-        tag.putDouble("targetExtensionD", targetExtension);
-        tag.putInt("maxFloorHeight", maxFloorHeight);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putDouble("extensionD", extension);
+        output.putDouble("targetExtensionD", targetExtension);
+        output.putInt("maxFloorHeight", maxFloorHeight);
     }
 
     @Override
-    public void readFromPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.readFromPacket(tag, provider);
+    public void readFromPacket(ValueInput input) {
+        super.readFromPacket(input);
 
-        camoState = CamouflageableBlockEntity.readCamo(tag);
-        floorHeights = tag.getIntArray("floorHeights").orElse(new int[0]);
+        camoState = CamouflageableBlockEntity.readCamo(input);
+        floorHeights = input.getIntArray("floorHeights").orElse(new int[0]);
 
         floorNames.clear();
-        ListTag floorNameList = tag.getListOrEmpty("floorNames");
-        for (int i = 0; i < floorNameList.size(); i++) {
-            CompoundTag floorName = floorNameList.getCompoundOrEmpty(i);
+        for (ValueInput floorName : input.childrenListOrEmpty("floorNames")) {
             floorNames.put(floorName.getIntOr("floorHeight", 0), floorName.getStringOr("floorName", ""));
         }
     }
 
     @Override
-    public void writeToPacket(CompoundTag tag, HolderLookup.Provider provider) {
-        super.writeToPacket(tag, provider);
+    public void writeToPacket(ValueOutput output) {
+        super.writeToPacket(output);
 
-        CamouflageableBlockEntity.writeCamo(tag, camoState);
-        tag.putIntArray("floorHeights", floorHeights);
+        CamouflageableBlockEntity.writeCamo(output, camoState);
+        output.putIntArray("floorHeights", floorHeights);
 
-        ListTag floorNameList = new ListTag();
+        ValueOutput.ValueOutputList floorNameList = output.childrenList("floorNames");
         floorNames.forEach((height, name) -> {
-            CompoundTag floorNameTag = new CompoundTag();
-            floorNameTag.putInt("floorHeight", height);
-            floorNameTag.putString("floorName", name);
-            floorNameList.add(floorNameTag);
+            ValueOutput floorName = floorNameList.addChild();
+            floorName.putInt("floorHeight", height);
+            floorName.putString("floorName", name);
         });
-        tag.put("floorNames", floorNameList);
     }
 
     @Override

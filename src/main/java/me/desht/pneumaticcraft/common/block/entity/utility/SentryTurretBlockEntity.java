@@ -36,14 +36,11 @@ import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.util.EntityDistanceComparator;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import me.desht.pneumaticcraft.common.util.StringFilterEntitySelector;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -58,6 +55,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -232,24 +231,24 @@ public class SentryTurretBlockEntity extends AbstractTickingBlockEntity implemen
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.put("Items", ValueIOBridge.serialize(inventory, provider));
-        tag.putString(NBT_ENTITY_FILTER, entityFilter);
-        tag.putFloat("idleYaw", idleYaw);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        inventory.serialize(output.child("Items"));
+        output.putString(NBT_ENTITY_FILTER, entityFilter);
+        output.putFloat("idleYaw", idleYaw);
         if (ownerId != null) {
-            tag.store("ownerId", UUIDUtil.CODEC, ownerId);
+            output.store("ownerId", UUIDUtil.CODEC, ownerId);
         }
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        ValueIOBridge.deserialize(inventory, provider, tag.getCompoundOrEmpty("Items"));
-        idleYaw = tag.getFloatOr("idleYaw", 0f);
-        setText(0, tag.getStringOr(NBT_ENTITY_FILTER, ""));
-        tag.read("ownerId", UUIDUtil.CODEC).ifPresent(id -> ownerId = id);
+        inventory.deserialize(input.childOrEmpty("Items"));
+        idleYaw = input.getFloatOr("idleYaw", 0f);
+        setText(0, input.getStringOr(NBT_ENTITY_FILTER, ""));
+        input.read("ownerId", UUIDUtil.CODEC).ifPresent(id -> ownerId = id);
     }
 
     @Override

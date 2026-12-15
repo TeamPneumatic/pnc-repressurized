@@ -29,12 +29,12 @@ import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.lib.BlockEntityConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.Nullable;
@@ -465,13 +465,13 @@ public class AssemblyIOUnitBlockEntity extends AbstractAssemblyRobotBlockEntity 
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        clawProgress = tag.getFloatOr("clawProgress", 0f);
-        shouldClawClose = tag.getBooleanOr("clawClosing", false);
-        state = tag.getByteOr("state", (byte) 0);
-        itemHandler.deserializeNBT(provider, tag.getCompoundOrEmpty("Items"));
+        clawProgress = input.getFloatOr("clawProgress", 0f);
+        shouldClawClose = input.getBooleanOr("clawClosing", false);
+        state = input.getByteOr("state", (byte) 0);
+        itemHandler.deserialize(input.childOrEmpty("Items"));
     }
 
     @Override
@@ -480,12 +480,12 @@ public class AssemblyIOUnitBlockEntity extends AbstractAssemblyRobotBlockEntity 
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putFloat("clawProgress", clawProgress);
-        tag.putBoolean("clawClosing", shouldClawClose);
-        tag.putByte("state", state);
-        tag.put("Items", itemHandler.serializeNBT(provider));
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putFloat("clawProgress", clawProgress);
+        output.putBoolean("clawClosing", shouldClawClose);
+        output.putByte("state", state);
+        itemHandler.serialize(output.child("Items"));
     }
 
     @Override

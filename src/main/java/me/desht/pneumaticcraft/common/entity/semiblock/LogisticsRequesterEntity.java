@@ -25,8 +25,6 @@ import me.desht.pneumaticcraft.common.thirdparty.ae2.AE2RequesterIntegration;
 import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.lib.Textures;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -36,6 +34,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public class LogisticsRequesterEntity extends AbstractLogisticsFrameEntity implements ISpecificRequester, IProvidingInventoryListener {
@@ -102,22 +102,21 @@ public class LogisticsRequesterEntity extends AbstractLogisticsFrameEntity imple
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
 
         if (AE2Integration.isAvailable()) {
-            setAE2enabled(tag.getBooleanOr(NBT_AE2_INTEGRATION, false));
+            setAE2enabled(input.getBooleanOr(NBT_AE2_INTEGRATION, false));
         }
     }
 
     @Override
-    public CompoundTag serializeNBT(CompoundTag tag, HolderLookup.Provider provider) {
-        tag = super.serializeNBT(tag, provider);
+    protected void saveSemiblockData(ValueOutput output) {
+        super.saveSemiblockData(output);
 
         if (AE2Integration.isAvailable()) {
-            tag.putBoolean(NBT_AE2_INTEGRATION, isAE2enabled());
+            output.putBoolean(NBT_AE2_INTEGRATION, isAE2enabled());
         }
-        return tag;
     }
 
     @Override

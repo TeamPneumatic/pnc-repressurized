@@ -43,12 +43,12 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -59,6 +59,9 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -324,18 +327,18 @@ public class SmartChestBlockEntity extends AbstractTickingBlockEntity
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.put(NBT_ITEMS, inventory.serializeNBT(provider));
-        tag.putInt("pushPull", pushPullModes);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        inventory.serialize(output.child(NBT_ITEMS));
+        output.putInt("pushPull", pushPullModes);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        inventory.deserializeNBT(provider, tag.getCompoundOrEmpty(NBT_ITEMS));
-        pushPullModes = tag.getIntOr("pushPull", 0);
+        inventory.deserialize(input.childOrEmpty(NBT_ITEMS));
+        pushPullModes = input.getIntOr("pushPull", 0);
     }
 
     @Override
@@ -442,7 +445,7 @@ public class SmartChestBlockEntity extends AbstractTickingBlockEntity
 
     public static ResourceHandler<ItemResource> deserializeSmartChest(CompoundTag tag, HolderLookup.Provider provider) {
         SmartChestItemHandler res = new SmartChestItemHandler(null, CHEST_SIZE);
-        res.deserializeNBT(provider, tag);
+        res.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, provider, tag));
         return res;
     }
 
@@ -490,33 +493,28 @@ public class SmartChestBlockEntity extends AbstractTickingBlockEntity
         }
 
         @Override
-        public CompoundTag serializeNBT(HolderLookup.Provider provider) {
-            CompoundTag tag = super.serializeNBT(provider);
+        public void serialize(ValueOutput output) {
+            super.serialize(output);
 
-            tag.putInt("LastSlot", lastSlot);
-            ListTag l = new ListTag();
+            output.putInt("LastSlot", lastSlot);
+            ValueOutput.TypedOutputList<ItemStackWithSlot> filterList = output.list("Filter", ItemStackWithSlot.CODEC);
             for (int i = 0; i < CHEST_SIZE; i++) {
                 if (!filter[i].isEmpty()) {
-                    CompoundTag subTag = new CompoundTag();
-                    subTag.putInt("Slot", i);
-                    subTag.store(ItemStack.MAP_CODEC, provider.createSerializationContext(NbtOps.INSTANCE), filter[i]);
-                    l.add(subTag);
+                    filterList.add(new ItemStackWithSlot(i, filter[i]));
                 }
             }
-            tag.put("Filter", l);
-            return tag;
         }
 
         @Override
-        public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
-            super.deserializeNBT(provider, nbt);
+        public void deserialize(ValueInput input) {
+            super.deserialize(input);
 
-            lastSlot = nbt.getIntOr("LastSlot", 0);
-            ListTag l = nbt.getListOrEmpty("Filter");
-            for (int i = 0; i < l.size(); i++) {
-                CompoundTag tag = l.getCompoundOrEmpty(i);
-                filter[tag.getIntOr("Slot", 0)] = tag.read(ItemStack.MAP_CODEC, provider.createSerializationContext(NbtOps.INSTANCE)).orElse(ItemStack.EMPTY);
-            }
+            lastSlot = input.getIntOr("LastSlot", 0);
+            input.listOrEmpty("Filter", ItemStackWithSlot.CODEC).forEach(slot -> {
+                if (slot.isValidInContainer(filter.length)) {
+                    filter[slot.slot()] = slot.stack();
+                }
+            });
         }
 
         public void loadSavedData(SavedData savedData) {

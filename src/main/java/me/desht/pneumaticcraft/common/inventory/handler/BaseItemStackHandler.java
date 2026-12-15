@@ -17,10 +17,7 @@
 
 package me.desht.pneumaticcraft.common.inventory.handler;
 
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -141,15 +138,5 @@ public class BaseItemStackHandler extends ItemStacksResourceHandler {
                 stacks.set(slot.slot(), slot.stack());
             }
         });
-    }
-
-    // TODO 26.1 ValueInput/ValueOutput: temporary, see ValueIOBridge
-    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
-        return ValueIOBridge.serialize(this, provider);
-    }
-
-    // TODO 26.1 ValueInput/ValueOutput: temporary, see ValueIOBridge
-    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) {
-        ValueIOBridge.deserialize(this, provider, tag);
     }
 }

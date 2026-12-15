@@ -37,6 +37,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -145,21 +147,21 @@ public class TransferGadgetEntity extends AbstractSemiblockEntity implements IDi
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
 
-        counter = compound.getIntOr("counter", 0);
-        setSide(Direction.from3DDataValue(compound.getByteOr("facing", (byte) 0)));
-        setIOMode(compound.getBooleanOr("input", false) ? IOMode.INPUT : IOMode.OUTPUT);
+        counter = input.getIntOr("counter", 0);
+        setSide(Direction.from3DDataValue(input.getByteOr("facing", (byte) 0)));
+        setIOMode(input.getBooleanOr("input", false) ? IOMode.INPUT : IOMode.OUTPUT);
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
 
-        compound.putInt("counter", counter);
-        compound.putByte("facing", (byte) getSide().get3DDataValue());
-        compound.putBoolean("input", getIOMode() == IOMode.INPUT);
+        output.putInt("counter", counter);
+        output.putByte("facing", (byte) getSide().get3DDataValue());
+        output.putBoolean("input", getIOMode() == IOMode.INPUT);
     }
 
     @Override

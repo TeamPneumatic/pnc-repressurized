@@ -26,13 +26,13 @@ import me.desht.pneumaticcraft.common.registry.ModDataComponents;
 import me.desht.pneumaticcraft.common.semiblock.SemiblockItem;
 import me.desht.pneumaticcraft.common.util.FluidFilter;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -45,6 +45,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
@@ -106,7 +107,7 @@ public abstract class AbstractLogisticsFrameItem extends SemiblockItem {
                         .append(":").withStyle(ChatFormatting.YELLOW));
 
                 BaseItemStackHandler handler = new BaseItemStackHandler(1);
-                ValueIOBridge.deserialize(handler, provider, tag.getCompoundOrEmpty(AbstractLogisticsFrameEntity.NBT_ITEM_FILTERS));
+                handler.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, provider, tag.getCompoundOrEmpty(AbstractLogisticsFrameEntity.NBT_ITEM_FILTERS)));
                 List<ItemStack> stacks = new ArrayList<>();
                 for (int i = 0; i < handler.size(); i++) {
                     if (!handler.getStackInSlot(i).isEmpty()) stacks.add(handler.getStackInSlot(i));

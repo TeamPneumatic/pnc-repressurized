@@ -32,13 +32,10 @@ import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PNCFluidTank;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -51,6 +48,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
@@ -311,21 +310,21 @@ public class GasLiftBlockEntity extends AbstractAirHandlingBlockEntity implement
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        tag.put("Items", ValueIOBridge.serialize(inventory, provider));
-        tag.putString("mode", pumpMode.toString());
-        tag.putInt("currentDepth", currentDepth);
+        inventory.serialize(output.child("Items"));
+        output.putString("mode", pumpMode.toString());
+        output.putInt("currentDepth", currentDepth);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        ValueIOBridge.deserialize(inventory, provider, tag.getCompoundOrEmpty("Items"));
-        if (tag.contains("mode")) pumpMode = PumpMode.valueOf(tag.getStringOr("mode", ""));
-        currentDepth = tag.getIntOr("currentDepth", 0);
+        inventory.deserialize(input.childOrEmpty("Items"));
+        input.getString("mode").ifPresent(mode -> pumpMode = PumpMode.valueOf(mode));
+        currentDepth = input.getIntOr("currentDepth", 0);
     }
 
     public PNCFluidTank getTank() {

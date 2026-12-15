@@ -20,41 +20,18 @@ package me.desht.pneumaticcraft.common.util;
 import java.util.function.BiFunction;
 import java.util.Objects;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
-import net.minecraft.world.level.storage.TagValueInput;
-import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
 
 /**
- * TODO 26.1 ValueInput/ValueOutput: temporary bridge between vanilla's ValueInput/ValueOutput and the existing
- *  CompoundTag-based serialization code. The saved data format is unchanged. To be removed when the
- *  serialization code is moved to ValueInput/ValueOutput.
+ * TODO 26.1 ValueInput/ValueOutput: temporary bridge between codec-based saved data and the existing
+ *  CompoundTag-based saved data code. The saved data format is unchanged. To be removed when the saved data classes
+ *  get their own codecs.
  */
 public class ValueIOBridge {
-    /**
-     * {@return the whole contents of the given input, as a compound tag}
-     */
-    @SuppressWarnings("deprecation")
-    public static CompoundTag readAll(ValueInput input) {
-        return input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
-    }
-
-    public static CompoundTag serialize(ValueIOSerializable obj, HolderLookup.Provider provider) {
-        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
-        obj.serialize(output);
-        return output.buildResult();
-    }
-
-    public static void deserialize(ValueIOSerializable obj, HolderLookup.Provider provider, CompoundTag tag) {
-        obj.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, provider, tag));
-    }
-
     /**
      * Saved data is now (de)serialized with a codec. This codec goes through the saved data's existing CompoundTag
      * methods, so the contents of the saved data file are unchanged. Only for saved data stored in a level's data

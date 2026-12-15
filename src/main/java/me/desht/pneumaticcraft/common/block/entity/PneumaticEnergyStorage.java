@@ -17,7 +17,8 @@
 
 package me.desht.pneumaticcraft.common.block.entity;
 
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 
 public class PneumaticEnergyStorage extends SimpleEnergyHandler {
@@ -25,12 +26,12 @@ public class PneumaticEnergyStorage extends SimpleEnergyHandler {
         super(capacity);
     }
 
-    public void writeToNBT(CompoundTag tag) {
-        tag.putInt("Energy", energy);
+    public void save(ValueOutput output) {
+        output.putInt("Energy", energy);
     }
 
-    public void readFromNBT(CompoundTag tag) {
-        energy = Math.max(0, tag.getIntOr("Energy", 0));
+    public void load(ValueInput input) {
+        energy = Math.max(0, input.getIntOr("Energy", 0));
     }
 
     public void setCapacity(int capacity) {

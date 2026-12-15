@@ -18,17 +18,17 @@
 package me.desht.pneumaticcraft.common.network;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.List;
 
 public interface IDescSynced {
     List<SyncedField<?>> getDescriptionFields();
 
-    void writeToPacket(CompoundTag tag, HolderLookup.Provider provider);
+    void writeToPacket(ValueOutput output);
 
-    void readFromPacket(CompoundTag tag, HolderLookup.Provider provider);
+    void readFromPacket(ValueInput input);
 
     BlockPos getPosition();
 

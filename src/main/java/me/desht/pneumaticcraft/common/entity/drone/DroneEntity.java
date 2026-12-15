@@ -18,7 +18,9 @@
 package me.desht.pneumaticcraft.common.entity.drone;
 
 import com.mojang.authlib.GameProfile;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.desht.pneumaticcraft.api.PNCCapabilities;
 import me.desht.pneumaticcraft.api.block.IPneumaticWrenchable;
 import me.desht.pneumaticcraft.api.drone.*;
@@ -66,7 +68,6 @@ import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PNCFluidTank;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
 import me.desht.pneumaticcraft.common.util.chunkloading.DynamicChunkLoader;
 import me.desht.pneumaticcraft.common.util.chunkloading.PlayerLogoutTracker;
 import me.desht.pneumaticcraft.common.util.fakeplayer.DroneFakePlayer;
@@ -84,7 +85,6 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -100,6 +100,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -152,6 +153,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
@@ -160,8 +162,14 @@ public class DroneEntity extends AbstractDroneEntity implements
         IManoMeasurable, IPneumaticWrenchable, IEntityWithComplexSpawn,
         IHackableEntity<DroneEntity>, IDroneBase, FlyingAnimal, IUpgradeHolder {
 
-    private static final Codec<Map<BlockPos,BlockState>> DISPLACED_LIQUIDS_CODEC
-            = Codec.unboundedMap(BlockPos.CODEC, BlockState.CODEC);
+    // a list of entries rather than a map: block positions can't be used as map keys in NBT
+    private static final Codec<Map<BlockPos,BlockState>> DISPLACED_LIQUIDS_CODEC = RecordCodecBuilder.<Pair<BlockPos,BlockState>>create(builder -> builder.group(
+            BlockPos.CODEC.fieldOf("pos").forGetter(Pair::getFirst),
+            BlockState.CODEC.fieldOf("state").forGetter(Pair::getSecond)
+    ).apply(builder, Pair::of)).listOf().xmap(
+            list -> list.stream().collect(Collectors.toMap(Pair::getFirst, Pair::getSecond, (a, b) -> b)),
+            map -> map.entrySet().stream().map(e -> Pair.of(e.getKey(), e.getValue())).toList()
+    );
 
     private static final float LASER_EXTEND_SPEED = 0.05F;
 
@@ -1137,67 +1145,60 @@ public class DroneEntity extends AbstractDroneEntity implements
     public void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
 
-        // TODO 26.1 ValueInput/ValueOutput: temporary bridge, see ValueIOBridge
-        CompoundTag tag = new CompoundTag();
-        tag.put(IProgrammable.NBT_WIDGETS, ProgWidgetUtils.putWidgetsToNBT(registryAccess(), progWidgets));
-        tag.put("airHandler", getAirHandler().serializeNBT());
-        tag.putFloat("propSpeed", propSpeed);
-        if (disabledByHacking) tag.putBoolean("disabledByHacking", true);
-        if (gotoOwnerAI != null) tag.putBoolean("hackedByOwner", true);
-        if (standby) tag.putBoolean("standby", true);
-        if (allowStandbyPickup) tag.putBoolean("allowStandbyPickup", true);
-        if (carriedEntityAIdisabled) tag.putBoolean("carriedEntityAIdisabled", true);
-        tag.putInt("color", getDroneColor());
-        tag.put("variables", aiManager.writeToNBT(new CompoundTag()));
-        if (deployPos != null) tag.store("deployPos", BlockPos.CODEC, deployPos);
+        ProgWidgetUtils.writeWidgets(output, IProgrammable.NBT_WIDGETS, progWidgets);
+        output.store("airHandler", ExtraCodecs.NBT, getAirHandler().serializeNBT());
+        output.putFloat("propSpeed", propSpeed);
+        if (disabledByHacking) output.putBoolean("disabledByHacking", true);
+        if (gotoOwnerAI != null) output.putBoolean("hackedByOwner", true);
+        if (standby) output.putBoolean("standby", true);
+        if (allowStandbyPickup) output.putBoolean("allowStandbyPickup", true);
+        if (carriedEntityAIdisabled) output.putBoolean("carriedEntityAIdisabled", true);
+        output.putInt("color", getDroneColor());
+        output.store("variables", CompoundTag.CODEC, aiManager.writeToNBT(new CompoundTag()));
+        output.storeNullable("deployPos", BlockPos.CODEC, deployPos);
 
         BaseItemStackHandler tmpHandler = PneumaticCraftUtils.copyItemHandler(droneItemHandler, new BaseItemStackHandler(droneItemHandler.size()));
-        tag.put("Inventory", ValueIOBridge.serialize(tmpHandler, registryAccess()));
-        tag.put("upgrades", ValueIOBridge.serialize(upgradeInventory, registryAccess()));
+        tmpHandler.serialize(output.child("Inventory"));
+        upgradeInventory.serialize(output.child("upgrades"));
 
         fluidTank.serialize(output);
 
-        tag.putString("owner", ownerName.getString());
+        output.putString("owner", ownerName.getString());
         if (ownerUUID != null) {
-            tag.putLong("ownerUUID_M", ownerUUID.getMostSignificantBits());
-            tag.putLong("ownerUUID_L", ownerUUID.getLeastSignificantBits());
+            output.putLong("ownerUUID_M", ownerUUID.getMostSignificantBits());
+            output.putLong("ownerUUID_L", ownerUUID.getLeastSignificantBits());
         }
 
         if (!stackEnchants.isEmpty()) {
-            ItemEnchantments.CODEC.encodeStart(NbtOps.INSTANCE, stackEnchants)
-                    .ifSuccess(t -> tag.put("stackEnchants", t));
+            output.store("stackEnchants", ItemEnchantments.CODEC, stackEnchants);
         }
 
         if (!displacedLiquids.isEmpty()) {
-            DISPLACED_LIQUIDS_CODEC.encodeStart(NbtOps.INSTANCE, displacedLiquids).ifSuccess(t -> tag.put("displacedLiquids", t));
+            output.store("displacedLiquids", DISPLACED_LIQUIDS_CODEC, displacedLiquids);
         }
-        output.store(tag);
     }
 
     @Override
     public void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
 
-        // TODO 26.1 ValueInput/ValueOutput: temporary bridge, see ValueIOBridge
-        CompoundTag tag = ValueIOBridge.readAll(input);
-
-        progWidgets = ProgWidgetUtils.getWidgetsFromNBT(registryAccess(), tag.getListOrEmpty(IProgrammable.NBT_WIDGETS));
+        progWidgets = ProgWidgetUtils.readWidgets(input, IProgrammable.NBT_WIDGETS);
         ProgWidgetUtils.updatePuzzleConnections(progWidgets);
-        propSpeed = tag.getFloatOr("propSpeed", 0f);
-        disabledByHacking = tag.getBooleanOr("disabledByHacking", false);
-        setGoingToOwner(tag.getBooleanOr("hackedByOwner", false));
-        setDroneColor(tag.getIntOr("color", 0));
-        aiManager.readFromNBT(tag.getCompoundOrEmpty("variables"));
-        standby = tag.getBooleanOr("standby", false);
-        allowStandbyPickup = tag.getBooleanOr("allowStandbyPickup", false);
-        ValueIOBridge.deserialize(upgradeInventory, registryAccess(), tag.getCompoundOrEmpty("upgrades"));
+        propSpeed = input.getFloatOr("propSpeed", 0f);
+        disabledByHacking = input.getBooleanOr("disabledByHacking", false);
+        setGoingToOwner(input.getBooleanOr("hackedByOwner", false));
+        setDroneColor(input.getIntOr("color", 0));
+        aiManager.readFromNBT(input.read("variables", CompoundTag.CODEC).orElseGet(CompoundTag::new));
+        standby = input.getBooleanOr("standby", false);
+        allowStandbyPickup = input.getBooleanOr("allowStandbyPickup", false);
+        upgradeInventory.deserialize(input.childOrEmpty("upgrades"));
         upgradeCache.invalidateCache();
-        getAirHandler().deserializeNBT(tag.getCompoundOrEmpty("airHandler"));
-        carriedEntityAIdisabled = tag.getBooleanOr("carriedEntityAIdisabled", false);
-        deployPos = tag.read("deployPos", BlockPos.CODEC).orElse(null);
+        getAirHandler().deserializeNBT(input.read("airHandler", CompoundTag.CODEC).orElseGet(CompoundTag::new));
+        carriedEntityAIdisabled = input.getBooleanOr("carriedEntityAIdisabled", false);
+        deployPos = input.read("deployPos", BlockPos.CODEC).orElse(null);
 
         BaseItemStackHandler tmpInv = new BaseItemStackHandler(1);
-        ValueIOBridge.deserialize(tmpInv, registryAccess(), tag.getCompoundOrEmpty("Inventory"));
+        tmpInv.deserialize(input.childOrEmpty("Inventory"));
         droneItemHandler.setUseableSlots(1 + getUpgrades(ModUpgrades.INVENTORY.get()));
         PneumaticCraftUtils.copyItemHandler(tmpInv, droneItemHandler);
 
@@ -1206,15 +1207,13 @@ public class DroneEntity extends AbstractDroneEntity implements
 
         energy.setCapacity(100000 + 100000 * getUpgrades(ModUpgrades.VOLUME.get()));
 
-        if (tag.contains("owner")) ownerName = Component.literal(tag.getStringOr("owner", ""));
-        if (tag.contains("ownerUUID_M")) ownerUUID = new UUID(tag.getLongOr("ownerUUID_M", 0L), tag.getLongOr("ownerUUID_L", 0L));
+        input.getString("owner").ifPresent(owner -> ownerName = Component.literal(owner));
+        input.getLong("ownerUUID_M").ifPresent(most -> ownerUUID = new UUID(most, input.getLongOr("ownerUUID_L", 0L)));
 
-        stackEnchants = ItemEnchantments.CODEC.parse(NbtOps.INSTANCE, tag.getCompoundOrEmpty("stackEnchants"))
-                .result().orElse(ItemEnchantments.EMPTY);
+        stackEnchants = input.read("stackEnchants", ItemEnchantments.CODEC).orElse(ItemEnchantments.EMPTY);
 
         displacedLiquids.clear();
-        DISPLACED_LIQUIDS_CODEC.parse(NbtOps.INSTANCE, tag.getCompoundOrEmpty("displacedLiquids"))
-                .ifSuccess(displacedLiquids::putAll);
+        input.read("displacedLiquids", DISPLACED_LIQUIDS_CODEC).ifPresent(displacedLiquids::putAll);
     }
 
     // computercraft ("getOwnerName" method)
