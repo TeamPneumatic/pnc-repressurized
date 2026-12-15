@@ -575,7 +575,7 @@ public class WidgetAnimatedStat extends AbstractWidget implements IGuiAnimatedSt
             for (int i = curScroll; i < textComponents.size() && i < curScroll + getVisibleLines(); i++) {
                 int renderY = renderEffectiveY + (i - curScroll) * lineSpacing + titleOffsetY + reservedLines * lineHeight;
                 RenderUtils.renderString3d(reorderingProcessors.get(i), renderX, renderY,
-                        0xFFFFFF, poseStack, buffer, false, true);
+                        0xFFFFFFFF, poseStack, buffer, false, true);
             }
 
             poseStack.pushPose();
