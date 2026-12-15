@@ -134,7 +134,7 @@ public class MicromissilesItem extends Item {
             if (mode == FireMode.SMART) {
                 String filter = stack.get(ModDataComponents.MICROMISSILE_SETTINGS).entityFilter();
                 if (!filter.isEmpty()) {
-                    curInfo.accept(xlate("pneumaticcraft.gui.sentryTurret.targetFilter")
+                    curInfo.accept(xlate("pneumaticcraft.gui.entityFilter")
                             .append(": ")
                             .append(ChatFormatting.AQUA + filter));
                 }
