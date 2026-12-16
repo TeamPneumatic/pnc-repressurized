@@ -140,7 +140,7 @@ public class FluidMixerBlockEntity extends AbstractAirHandlingBlockEntity implem
         if (searchRecipes) {
             RecipeCaches.FLUID_MIXER.getCachedRecipe(this::findApplicableRecipe, this::genIngredientHash).ifPresentOrElse(holder -> {
                 currentRecipe = holder.value();
-                currentRecipeIdSynced = holder.id().toString();
+                currentRecipeIdSynced = holder.id().identifier().toString();
                 requiredPressure = currentRecipe.getRequiredPressure();
                 maxProgress = currentRecipe.getProcessingTime() * 100;
             }, () -> {

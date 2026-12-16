@@ -159,7 +159,7 @@ public class ThermoPlantBlockEntity extends AbstractAirHandlingBlockEntity imple
         if (searchForRecipe) {
             RecipeCaches.THERMO_PLANT.getCachedRecipe(this::findApplicableRecipe, this::genIngredientHash).ifPresentOrElse(holder -> {
                 currentRecipe = holder.value();
-                currentRecipeIdSynced = holder.id().toString();
+                currentRecipeIdSynced = holder.id().identifier().toString();
             }, () -> {
                 currentRecipe = null;
                 currentRecipeIdSynced = "";

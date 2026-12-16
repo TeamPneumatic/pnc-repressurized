@@ -583,9 +583,8 @@ public abstract class AbstractPneumaticCraftContainerScreen<C extends AbstractPn
     }
 
     <R extends PneumaticCraftRecipe> Optional<RecipeHolder<R>> getCurrentRecipe(PneumaticCraftRecipeType<R> type) {
-        String id = te.getCurrentRecipeIdSynced();
-        return id.isEmpty() ? Optional.empty() :
-                type.getRecipe(ClientUtils.getClientLevel(), Identifier.parse(id));
+        Identifier id = Identifier.tryParse(te.getCurrentRecipeIdSynced());
+        return id == null ? Optional.empty() : type.getRecipe(ClientUtils.getClientLevel(), id);
     }
 
     protected RegistryAccess registryAccess() {
