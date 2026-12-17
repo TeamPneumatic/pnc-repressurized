@@ -563,6 +563,7 @@ public class JackHammerItem extends PressurizableItem
         public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
             Player player = event.getEntity();
             ItemStack stack = player.getItemInHand(event.getHand());
+            BlockState state = player.level().getBlockState(event.getPos());
             if (stack.getItem() instanceof JackHammerItem jackHammer && jackHammer.getAir(stack) > 0f) {
                 if (event.getLevel().isClientSide()) {
                     // play the sound to this player

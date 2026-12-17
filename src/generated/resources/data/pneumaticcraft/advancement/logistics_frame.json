@@ -22,7 +22,7 @@
     }
   },
   "display": {
-    "background": "pneumaticcraft:textures/gui/advancement_bg.png",
+    "background": "pneumaticcraft:gui/advancement_bg",
     "description": {
       "translate": "pneumaticcraft.advancement.logistics_frame.desc"
     },

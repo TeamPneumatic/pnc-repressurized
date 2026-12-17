@@ -54,7 +54,7 @@ import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 import static net.minecraft.advancements.AdvancementRewards.Builder.experience;
 
 public class ModAdvancementProvider extends AdvancementProvider {
-    private static final Identifier BACKGROUND_TEXTURE = RL("textures/gui/advancement_bg.png");
+    private static final Identifier BACKGROUND_TEXTURE = RL("gui/advancement_bg");
 
     public ModAdvancementProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider, List.of(new PNCAdvancements()));
