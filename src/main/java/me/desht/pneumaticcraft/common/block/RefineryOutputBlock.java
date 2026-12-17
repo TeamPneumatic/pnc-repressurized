@@ -92,24 +92,29 @@ public class RefineryOutputBlock extends AbstractPneumaticCraftBlock
         return true;
     }
 
-    @Override
-    public InteractionResult useItemOn(ItemStack heldStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult brtr) {
-        return world.getBlockEntity(pos, ModBlockEntityTypes.REFINERY_OUTPUT.get()).map(te -> {
-            // normally, activating any refinery output block would open the controller BE's gui, but if we
-            // activate with a fluid tank in hand (which can actually transfer fluid out),
-            // then we must activate the actual refinery output that was clicked
-            ResourceHandler<FluidResource> refineryHandler = world.getCapability(Capabilities.Fluid.BLOCK, pos, brtr.getDirection());
-            boolean canTransferFluid = refineryHandler != null && IOHelper.getFluidHandlerForItem(heldStack.copyWithCount(1))
-                    .map(heldHandler -> couldTransferFluidOut(heldHandler, refineryHandler))
-                    .orElse(false);
-            if (canTransferFluid) {
-                return super.useItemOn(heldStack, state, world, pos, player, hand, brtr);
-            } else if (player instanceof ServerPlayer sp) {
-                te.getRefineryController().ifPresent(controller -> sp.openMenu(controller, controller.getBlockPos()));
-            }
-            return InteractionResult.SUCCESS;
-        }).orElse(InteractionResult.TRY_WITH_EMPTY_HAND);
-    }
+//    @Override
+//    public InteractionResult useItemOn(ItemStack heldStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult brtr) {
+//        return super.useItemOn(heldStack, state, world, pos, player, hand, brtr);
+//        return world.getBlockEntity(pos, ModBlockEntityTypes.REFINERY_OUTPUT.get()).map(te -> {
+//            // normally, activating any refinery output block would open the controller BE's gui, but if we
+//            // activate with a fluid tank in hand (which can actually transfer fluid out),
+//            // then we must activate the actual refinery output that was clicked
+//            ResourceHandler<FluidResource> refineryHandler = world.getCapability(Capabilities.Fluid.BLOCK, pos, brtr.getDirection());
+//
+//            if (FluidUtils.tryFluidExtraction(te, brtr.getDirection(), player, hand)) {
+//                return InteractionResult.CONSUME;
+//            }
+//            boolean canTransferFluid = refineryHandler != null && IOHelper.getFluidHandlerForItem(heldStack.copyWithCount(1))
+//                    .map(heldHandler -> couldTransferFluidOut(heldHandler, refineryHandler))
+//                    .orElse(false);
+//            if (canTransferFluid) {
+//                return super.useItemOn(heldStack, state, world, pos, player, hand, brtr);
+//            } else if (player instanceof ServerPlayer sp) {
+//                te.getRefineryController().ifPresent(controller -> sp.openMenu(controller, controller.getBlockPos()));
+//            }
+//            return InteractionResult.SUCCESS;
+//        }).orElse(InteractionResult.TRY_WITH_EMPTY_HAND);
+//    }
 
     private boolean couldTransferFluidOut(ResourceHandler<FluidResource> h1, ResourceHandler<FluidResource> h2) {
         FluidStack f = FluidUtils.transfer(h2, h1, 1000, true);

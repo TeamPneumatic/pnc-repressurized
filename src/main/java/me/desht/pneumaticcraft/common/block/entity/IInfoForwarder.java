@@ -18,13 +18,22 @@
 package me.desht.pneumaticcraft.common.block.entity;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
-
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
- * A Block Entity implementing this interface will forward an info display mod (e.g. Waila/TOP) to another Block Entity
- * @author Maarten
+ * Implement on block entities which need to forward info display and/or interactions to another block entity.
+ * Used for auxiliary block entities in a multiblock structure.
  */
 public interface IInfoForwarder {
+    /**
+     * @return the block entity that should be used for information purposes (Waila/TOP etc.) instead of this one.
+     */
     @Nullable BlockEntity getInfoBlockEntity();
+
+    /**
+     * @return the block entity that should be used for interaction (right-click) purposes instead of this one.
+     */
+    @Nullable default BlockEntity getInteractedBlockEntity() {
+        return getInfoBlockEntity();
+    }
 }

@@ -28,10 +28,9 @@ public class PneumaticComponentProvider implements IBlockComponentProvider {
         CompoundTag tag = blockAccessor.getServerData();
         BlockEntity te = blockAccessor.getBlockEntity();
         if (te instanceof IInfoForwarder) {
-            var res = BlockPos.CODEC.parse(NbtOps.INSTANCE, tag.getCompoundOrEmpty("info_pos")).result();
-            if (res.isPresent()) {
-                te = blockAccessor.getLevel().getBlockEntity(res.get());
-            }
+            te = tag.read("info_pos", BlockPos.CODEC)
+                    .map(pos -> blockAccessor.getLevel().getBlockEntity(pos))
+                    .orElse(te);
         }
         if (te != null) {
             tag.getList("pressure").ifPresent(l -> {

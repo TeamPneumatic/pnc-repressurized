@@ -53,8 +53,8 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -121,6 +121,11 @@ public class PressureChamberInterfaceBlockEntity extends PressureChamberWallBloc
     @Override
     public AbstractContainerMenu createMenu(int i, Inventory playerInventory, Player playerEntity) {
         return new PressureChamberInterfaceMenu(i, playerInventory, getBlockPos());
+    }
+
+    @Override
+    public @Nullable BlockEntity getInteractedBlockEntity() {
+        return this;
     }
 
     @Override

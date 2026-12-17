@@ -39,7 +39,7 @@ public class PneumaticDataProvider implements IServerDataProvider<BlockAccessor>
         if (blockAccessor.getBlockEntity() instanceof IInfoForwarder forwarder) {
             beInfo = forwarder.getInfoBlockEntity();
             if (beInfo != null) {
-                compoundTag.put("info_pos", BlockPos.CODEC.encodeStart(NbtOps.INSTANCE, beInfo.getBlockPos()).getOrThrow());
+                compoundTag.store("info_pos", BlockPos.CODEC, beInfo.getBlockPos());
             }
         } else {
             beInfo = blockAccessor.getBlockEntity();

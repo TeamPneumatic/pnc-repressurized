@@ -194,7 +194,7 @@ public class PressureChamberWallBlockEntity extends AbstractTickingBlockEntity i
     }
 
     @Override
-    public BlockEntity getInfoBlockEntity(){
+    public BlockEntity getInfoBlockEntity() {
         return getPrimaryValve();
     }
 

@@ -37,6 +37,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -50,7 +51,7 @@ import java.util.Optional;
 
 public class RefineryOutputBlockEntity extends AbstractTickingBlockEntity implements
         IRedstoneControl<RefineryOutputBlockEntity>, IComparatorSupport, ISerializableTanks,
-        MenuProvider, IHeatExchangingTE {
+        MenuProvider, IHeatExchangingTE, IInfoForwarder {
 
     private RefineryControllerBlockEntity controllerTE = null;
 
@@ -151,4 +152,8 @@ public class RefineryOutputBlockEntity extends AbstractTickingBlockEntity implem
         return heatExchanger;
     }
 
+    @Override
+    public @Nullable BlockEntity getInfoBlockEntity() {
+        return controllerTE;
+    }
 }

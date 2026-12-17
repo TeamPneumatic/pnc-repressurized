@@ -95,12 +95,16 @@ public class UniversalSensorBlock extends AbstractPneumaticCraftBlock implements
     }
 
     @Override
-    protected void doOpenGui(ServerPlayer player, BlockEntity te) {
-        player.openMenu((MenuProvider) te, buf -> {
-            buf.writeBlockPos(te.getBlockPos());
-            Collection<String> vars = GlobalVariableManager.getInstance().getAllActiveVariableNames(player);
-            buf.writeVarInt(vars.size());
-            vars.forEach(buf::writeUtf);
-        });
+    protected boolean tryOpenGui(ServerPlayer player, BlockEntity te) {
+        if (te instanceof MenuProvider mp) {
+            player.openMenu(mp, buf -> {
+                buf.writeBlockPos(te.getBlockPos());
+                Collection<String> vars = GlobalVariableManager.getInstance().getAllActiveVariableNames(player);
+                buf.writeVarInt(vars.size());
+                vars.forEach(buf::writeUtf);
+            });
+            return true;
+        }
+        return false;
     }
 }

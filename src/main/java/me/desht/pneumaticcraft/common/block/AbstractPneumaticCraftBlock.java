@@ -140,8 +140,7 @@ public abstract class AbstractPneumaticCraftBlock extends Block
                         level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0f, 1.0f);
                         return InteractionResult.CONSUME;
                     }
-                    // te must be a MenuProvider at this point: see instanceof check above
-                    doOpenGui(serverPlayer, te);
+                    return tryOpenGui(serverPlayer, te) ? InteractionResult.CONSUME : InteractionResult.PASS;
                 }
             }
 
@@ -151,13 +150,20 @@ public abstract class AbstractPneumaticCraftBlock extends Block
 
     /**
      * Default open gui method just sends the BE's blockpos.  Override if more server->client data needs to be
-     * serialised, and handle deserialisation in the corresponding container constructor.
+     * serialised, and handle deserialisation in the corresponding menu constructor. This is also aware of block entities
+     * which forward to another block entity, for multiblock-type structures.
      *
      * @param player the server player
-     * @param te the block entity, which is known to be an INamedContainerProvider
+     * @param te the block entity
+     * @return true if the block entity is a MenuProvider and the menu is opened, false otherwise
      */
-    protected void doOpenGui(ServerPlayer player, BlockEntity te) {
-        player.openMenu((MenuProvider) te, te.getBlockPos());
+    protected boolean tryOpenGui(ServerPlayer player, BlockEntity te) {
+        BlockEntity te1 = te instanceof IInfoForwarder iif ? iif.getInteractedBlockEntity() : te;
+        if (te1 instanceof MenuProvider mp) {
+            player.openMenu(mp, te1.getBlockPos());
+            return true;
+        }
+        return false;
     }
 
     @Nullable

@@ -22,7 +22,6 @@ import me.desht.pneumaticcraft.api.block.PressureChamberWallState;
 import me.desht.pneumaticcraft.common.block.entity.processing.PressureChamberValveBlockEntity;
 import me.desht.pneumaticcraft.common.block.entity.processing.PressureChamberWallBlockEntity;
 import me.desht.pneumaticcraft.common.registry.ModCriterionTriggers;
-import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -60,15 +59,10 @@ public abstract class AbstractPressureWallBlock extends AbstractPneumaticCraftBl
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult brtr) {
         if (player instanceof ServerPlayer sp) {
-            // forward activation to the pressure chamber valve, which will open the GUI
-            return PneumaticCraftUtils.getBlockEntityAt(world, pos, PressureChamberWallBlockEntity.class).map(te -> {
-                PressureChamberValveBlockEntity valve = te.getPrimaryValve();
-                if (valve != null) {
-                    sp.openMenu(valve, valve.getBlockPos());
-                    return InteractionResult.CONSUME;
-                }
-                return InteractionResult.FAIL;
-            }).orElse(InteractionResult.FAIL);
+            if (world.getBlockEntity(pos) instanceof PressureChamberWallBlockEntity w) {
+                return tryOpenGui(sp, w) ? InteractionResult.CONSUME : InteractionResult.PASS;
+            }
+            return InteractionResult.FAIL;
         } else {
             return isFormed(state) ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
