@@ -1,33 +1,23 @@
 package me.desht.pneumaticcraft.common.block;
 
-import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.api.crafting.recipe.RefineryRecipe;
 import me.desht.pneumaticcraft.common.block.entity.processing.RefineryControllerBlockEntity;
 import me.desht.pneumaticcraft.common.block.entity.processing.RefineryOutputBlockEntity;
-import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
-import me.desht.pneumaticcraft.common.util.IOHelper;
+import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import me.desht.pneumaticcraft.common.util.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -90,35 +80,6 @@ public class RefineryOutputBlock extends AbstractPneumaticCraftBlock
     @Override
     public boolean isRotatable() {
         return true;
-    }
-
-//    @Override
-//    public InteractionResult useItemOn(ItemStack heldStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult brtr) {
-//        return super.useItemOn(heldStack, state, world, pos, player, hand, brtr);
-//        return world.getBlockEntity(pos, ModBlockEntityTypes.REFINERY_OUTPUT.get()).map(te -> {
-//            // normally, activating any refinery output block would open the controller BE's gui, but if we
-//            // activate with a fluid tank in hand (which can actually transfer fluid out),
-//            // then we must activate the actual refinery output that was clicked
-//            ResourceHandler<FluidResource> refineryHandler = world.getCapability(Capabilities.Fluid.BLOCK, pos, brtr.getDirection());
-//
-//            if (FluidUtils.tryFluidExtraction(te, brtr.getDirection(), player, hand)) {
-//                return InteractionResult.CONSUME;
-//            }
-//            boolean canTransferFluid = refineryHandler != null && IOHelper.getFluidHandlerForItem(heldStack.copyWithCount(1))
-//                    .map(heldHandler -> couldTransferFluidOut(heldHandler, refineryHandler))
-//                    .orElse(false);
-//            if (canTransferFluid) {
-//                return super.useItemOn(heldStack, state, world, pos, player, hand, brtr);
-//            } else if (player instanceof ServerPlayer sp) {
-//                te.getRefineryController().ifPresent(controller -> sp.openMenu(controller, controller.getBlockPos()));
-//            }
-//            return InteractionResult.SUCCESS;
-//        }).orElse(InteractionResult.TRY_WITH_EMPTY_HAND);
-//    }
-
-    private boolean couldTransferFluidOut(ResourceHandler<FluidResource> h1, ResourceHandler<FluidResource> h2) {
-        FluidStack f = FluidUtils.transfer(h2, h1, 1000, true);
-        return !f.isEmpty();
     }
 
     @Override
