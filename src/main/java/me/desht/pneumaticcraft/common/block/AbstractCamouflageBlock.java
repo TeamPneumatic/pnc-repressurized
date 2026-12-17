@@ -79,7 +79,7 @@ public abstract class AbstractCamouflageBlock extends AbstractPneumaticCraftBloc
     @Override
     public VoxelShape getInteractionShape(BlockState state, BlockGetter worldIn, BlockPos pos) {
         CamouflageableBlockEntity camo = getCamoState(worldIn, pos);
-        return camo == null ? getUncamouflagedRaytraceShape(state, worldIn, pos) : camo.getCamouflage().getVisualShape(worldIn, pos, CollisionContext.empty());
+        return camo == null ? getUncamouflagedInteractionShape(state, worldIn, pos) : camo.getCamouflage().getVisualShape(worldIn, pos, CollisionContext.empty());
     }
 
     // TODO 26.1: occlusion shape and light dampening are now per blockstate (no level/pos), so they can't follow the
@@ -116,7 +116,7 @@ public abstract class AbstractCamouflageBlock extends AbstractPneumaticCraftBloc
         return getUncamouflagedShape(state, reader, pos, ctx);
     }
 
-    protected VoxelShape getUncamouflagedRaytraceShape(BlockState state, BlockGetter reader, BlockPos pos) {
-        return Shapes.empty();
+    protected VoxelShape getUncamouflagedInteractionShape(BlockState state, BlockGetter reader, BlockPos pos) {
+        return Shapes.block();
     }
 }

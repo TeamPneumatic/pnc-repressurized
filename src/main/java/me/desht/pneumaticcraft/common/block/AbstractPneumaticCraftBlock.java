@@ -66,6 +66,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -96,6 +97,12 @@ public abstract class AbstractPneumaticCraftBlock extends Block
         if (defaultBlockState().hasProperty(WATERLOGGED)) {
             registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
         }
+    }
+
+    @Override
+    protected VoxelShape getInteractionShape(BlockState state, BlockGetter level, BlockPos pos) {
+        // since many PNC blocks have complex shapes, this is needed to avoid annoyance when placing blocks against blocks
+        return Shapes.block();
     }
 
     @Override
