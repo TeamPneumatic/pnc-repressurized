@@ -1,16 +1,13 @@
 package me.desht.pneumaticcraft.common.hacking;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.desht.pneumaticcraft.api.pneumatic_armor.hacking.IHackableBlock;
 import me.desht.pneumaticcraft.api.pneumatic_armor.hacking.IHackableEntity;
 import me.desht.pneumaticcraft.common.pneumatic_armor.CommonArmorRegistry;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
-import me.desht.pneumaticcraft.lib.Log;
-import net.minecraft.IdentifierException;
+import me.desht.pneumaticcraft.common.util.CodecUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -20,16 +17,35 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
 
 public class HackTickTracker extends SavedData {
+    private static final Codec<IHackableBlock> HACKABLE_BLOCK_CODEC = Identifier.CODEC.comapFlatMap(
+            id -> CommonArmorRegistry.getInstance().getHackableBlockForId(id)
+                    .map(DataResult::success)
+                    .orElseGet(() -> DataResult.error(() -> "unknown hackable block ID '" + id + "'")),
+            IHackableBlock::getHackableId
+    );
+
+    private record BlockHack(BlockPos pos, IHackableBlock hackable) {
+        static final Codec<BlockHack> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+                BlockPos.CODEC.fieldOf("pos").forGetter(BlockHack::pos),
+                HACKABLE_BLOCK_CODEC.fieldOf("id").forGetter(BlockHack::hackable)
+        ).apply(builder, BlockHack::new));
+    }
+
+    private static final Codec<HackTickTracker> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+            CodecUtil.lenientFieldOf(CodecUtil.lenientListOf(BlockHack.CODEC), "block_hacks", List.of()).forGetter(HackTickTracker::blockHacks)
+    ).apply(builder, HackTickTracker::new));
+
     // Note: only block hacks are serialized to world saved data
     // Entity hacks are saved on the entity via CapabilityHacking
     private static final SavedDataType<HackTickTracker> TYPE = new SavedDataType<>(RL("block_hacks"),
-            level -> new HackTickTracker(), ValueIOBridge.savedDataCodec(HackTickTracker::load, (data, provider) -> data.save(new CompoundTag(), provider)));
+            HackTickTracker::new, CODEC);
 
     private static final HackTickTracker clientInstance = new HackTickTracker();
 
@@ -39,8 +55,8 @@ public class HackTickTracker extends SavedData {
     private HackTickTracker() {
     }
 
-    private static HackTickTracker load(CompoundTag tag, HolderLookup.Provider provider) {
-        return new HackTickTracker().readNBT(tag, provider);
+    private HackTickTracker(List<BlockHack> blockHacks) {
+        blockHacks.forEach(hack -> hackedBlocks.put(hack.pos(), hack.hackable()));
     }
 
     public static HackTickTracker getInstance(Level level) {
@@ -49,37 +65,8 @@ public class HackTickTracker extends SavedData {
                 clientInstance;
     }
 
-    private HackTickTracker readNBT(CompoundTag tag, HolderLookup.Provider ignored) {
-        ListTag list = tag.getListOrEmpty("block_hacks");
-
-        for (int i = 0; i < list.size(); i++) {
-            CompoundTag sub = list.getCompoundOrEmpty(i);
-            sub.read("pos", BlockPos.CODEC).ifPresent(pos -> {
-                try {
-                    Identifier id = Identifier.parse(sub.getStringOr("id", ""));
-                    CommonArmorRegistry.getInstance().getHackableBlockForId(id).ifPresentOrElse(
-                            hackable -> hackedBlocks.put(pos, hackable),
-                            () -> Log.error("unknown hackable block ID '{}'", id)
-                    );
-                } catch (IdentifierException e) {
-                    Log.error("invalid hackable block ID '{}'", sub.getString("id"));
-                }
-            });
-        }
-
-        return this;
-    }
-
-    private CompoundTag save(CompoundTag pCompoundTag, HolderLookup.Provider provider) {
-        ListTag blockTag = new ListTag();
-        hackedBlocks.forEach((pos, hackable) -> {
-            CompoundTag sub = new CompoundTag();
-            sub.store("pos", BlockPos.CODEC, pos);
-            sub.putString("id", hackable.getHackableId().toString());
-            blockTag.add(sub);
-        });
-        pCompoundTag.put("block_hacks", blockTag);
-        return pCompoundTag;
+    private List<BlockHack> blockHacks() {
+        return hackedBlocks.entrySet().stream().map(e -> new BlockHack(e.getKey(), e.getValue())).toList();
     }
 
     void tick(Level world) {

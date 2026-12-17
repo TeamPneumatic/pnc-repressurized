@@ -18,17 +18,15 @@
 package me.desht.pneumaticcraft.common.variables;
 
 import com.google.common.collect.HashBasedTable;
+import com.google.common.collect.ImmutableTable;
 import com.google.common.collect.Table;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.desht.pneumaticcraft.api.lib.Names;
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.resources.RegistryOps;
-import net.minecraft.util.Util;
+import me.desht.pneumaticcraft.common.util.CodecUtil;
+import me.desht.pneumaticcraft.lib.Log;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -57,8 +55,18 @@ public class GlobalVariableManager extends SavedData {
     private static final int MAX_PLAYER_POS_SIZE = 100;
     private static final int MAX_PLAYER_STACK_SIZE = 100;
 
+    private static final Codec<Map<String, BlockPos>> POS_VARS_CODEC = varListCodec(BlockPos.CODEC.fieldOf("pos"));
+    private static final Codec<Map<String, ItemStack>> ITEM_VARS_CODEC = varListCodec(CodecUtil.lenientFieldOf(ItemStack.OPTIONAL_CODEC, "item", ItemStack.EMPTY));
+
+    private static final Codec<GlobalVariableManager> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+            CodecUtil.lenientFieldOf(POS_VARS_CODEC, "globalVars", Map.of()).forGetter(gvm -> gvm.globalVars),
+            CodecUtil.lenientFieldOf(ITEM_VARS_CODEC, "globalItemVars", Map.of()).forGetter(gvm -> gvm.globalItemVars),
+            CodecUtil.lenientFieldOf(playerVarsCodec(POS_VARS_CODEC), "playerVars", ImmutableTable.of()).forGetter(gvm -> gvm.playerVars),
+            CodecUtil.lenientFieldOf(playerVarsCodec(ITEM_VARS_CODEC), "playerItemVars", ImmutableTable.of()).forGetter(gvm -> gvm.playerItemVars)
+    ).apply(builder, GlobalVariableManager::new));
+
     private static final SavedDataType<GlobalVariableManager> TYPE = new SavedDataType<>(RL("global_variables"),
-            level -> new GlobalVariableManager(), ValueIOBridge.savedDataCodec(GlobalVariableManager::load, (data, provider) -> data.save(new CompoundTag(), provider)));
+            GlobalVariableManager::new, CODEC);
     private static final GlobalVariableManager CLIENT_INSTANCE = new GlobalVariableManager();
 
     private static ServerLevel overworld;
@@ -79,6 +87,14 @@ public class GlobalVariableManager extends SavedData {
     private GlobalVariableManager() {
     }
 
+    private GlobalVariableManager(Map<String, BlockPos> globalVars, Map<String, ItemStack> globalItemVars,
+                                  Table<UUID, String, BlockPos> playerVars, Table<UUID, String, ItemStack> playerItemVars) {
+        this.globalVars.putAll(globalVars);
+        this.globalItemVars.putAll(globalItemVars);
+        this.playerVars.putAll(playerVars);
+        this.playerItemVars.putAll(playerItemVars);
+    }
+
     private static ServerLevel getOverworld() {
         if (overworld == null) {
             overworld = ServerLifecycleHooks.getCurrentServer().getLevel(Level.OVERWORLD);
@@ -87,12 +103,6 @@ public class GlobalVariableManager extends SavedData {
             }
         }
         return overworld;
-    }
-
-    public static GlobalVariableManager load(CompoundTag tag, HolderLookup.Provider provider) {
-        GlobalVariableManager gvm = new GlobalVariableManager();
-        gvm.readFromNBT(provider, tag);
-        return gvm;
     }
 
     boolean hasPos(String varName) {
@@ -177,89 +187,49 @@ public class GlobalVariableManager extends SavedData {
         return stack == null ? ItemStack.EMPTY : stack;
     }
 
-    private void readFromNBT(HolderLookup.Provider provider, CompoundTag tag) {
-        globalVars.clear();
-        globalItemVars.clear();
-        playerVars.clear();
-        playerItemVars.clear();
-
-        globalVars.putAll(readPosList(tag.getListOrEmpty("globalVars")));
-
-        globalItemVars.putAll(readItemList(provider, tag.getListOrEmpty("globalItemVars")));
-
-        CompoundTag playerPos = tag.getCompoundOrEmpty("playerVars");
-        for (String id : playerPos.keySet()) {
-            readPosList(playerPos.getListOrEmpty(id)).forEach((k, v) -> playerVars.put(UUID.fromString(id), k, v));
-        }
-
-        CompoundTag playerItems = tag.getCompoundOrEmpty("playerItemVars");
-        for (String id : playerItems.keySet()) {
-            readItemList(provider, playerItems.getListOrEmpty(id)).forEach((k, v) -> playerItemVars.put(UUID.fromString(id), k, v));
-        }
+    /**
+     * A list of {@code {varName, <value>}} compounds, as a map of variable name to value
+     */
+    private static <V> Codec<Map<String, V>> varListCodec(MapCodec<V> valueField) {
+        Codec<Map.Entry<String, V>> entryCodec = RecordCodecBuilder.create(builder -> builder.group(
+                CodecUtil.lenientFieldOf(Codec.STRING, "varName", "").forGetter(Map.Entry::getKey),
+                valueField.forGetter(Map.Entry::getValue)
+        ).apply(builder, Map::entry));
+        return CodecUtil.lenientListOf(entryCodec).xmap(
+                list -> {
+                    Map<String, V> map = new HashMap<>();
+                    list.forEach(entry -> map.put(entry.getKey(), entry.getValue()));
+                    return map;
+                },
+                map -> List.copyOf(map.entrySet())
+        );
     }
 
-    private CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
-        tag.put("globalVars", writePosList(globalVars));
-
-        tag.put("globalItemVars", writeItemList(provider, globalItemVars));
-
-        CompoundTag playerPos = new CompoundTag();
-        for (UUID uuid : playerVars.rowKeySet()) {
-            playerPos.put(uuid.toString(), writePosList(playerVars.row(uuid)));
-        }
-        tag.put("playerVars", playerPos);
-
-        CompoundTag playerItems = new CompoundTag();
-        for (UUID uuid : playerItemVars.rowKeySet()) {
-            playerItems.put(uuid.toString(), writeItemList(provider, playerItemVars.row(uuid)));
-        }
-        tag.put("playerItemVars", playerItems);
-
-        return tag;
+    /**
+     * A compound of player UUID (as a string) to that player's variables
+     */
+    private static <V> Codec<Table<UUID, String, V>> playerVarsCodec(Codec<Map<String, V>> varsCodec) {
+        return Codec.unboundedMap(Codec.STRING, varsCodec).xmap(
+                map -> {
+                    Table<UUID, String, V> table = HashBasedTable.create();
+                    map.forEach((id, vars) -> {
+                        try {
+                            UUID uuid = UUID.fromString(id);
+                            vars.forEach((varName, value) -> table.put(uuid, varName, value));
+                        } catch (IllegalArgumentException e) {
+                            Log.warning("ignoring variables for invalid player UUID '{}'", id);
+                        }
+                    });
+                    return table;
+                },
+                table -> {
+                    Map<String, Map<String, V>> map = new HashMap<>();
+                    table.rowMap().forEach((uuid, vars) -> map.put(uuid.toString(), vars));
+                    return map;
+                }
+        );
     }
 
-    private Map<String,BlockPos> readPosList(ListTag list) {
-        Map<String,BlockPos> map = new HashMap<>();
-        for (int i = 0; i < list.size(); i++) {
-            CompoundTag t = list.getCompoundOrEmpty(i);
-            t.read("pos", BlockPos.CODEC).ifPresent(pos -> map.put(t.getStringOr("varName", ""), pos));
-        }
-        return map;
-    }
-
-    private ListTag writePosList(Map<String,BlockPos> map) {
-        ListTag list = new ListTag();
-        map.forEach((key, pos) -> {
-            list.add(Util.make(new CompoundTag(), t -> {
-                t.putString("varName", key);
-                t.store("pos", BlockPos.CODEC, pos);
-            }));
-        });
-        return list;
-    }
-
-    private Map<String,ItemStack> readItemList(HolderLookup.Provider provider, ListTag list) {
-        Map<String,ItemStack> map = new HashMap<>();
-        RegistryOps<Tag> ops = provider.createSerializationContext(NbtOps.INSTANCE);
-        for (int i = 0; i < list.size(); i++) {
-            CompoundTag t = list.getCompoundOrEmpty(i);
-            map.put(t.getStringOr("varName", ""), t.read("item", ItemStack.OPTIONAL_CODEC, ops).orElse(ItemStack.EMPTY));
-        }
-        return map;
-    }
-
-    private ListTag writeItemList(HolderLookup.Provider provider, Map<String, ItemStack> map) {
-        ListTag list = new ListTag();
-        RegistryOps<Tag> ops = provider.createSerializationContext(NbtOps.INSTANCE);
-        for (Map.Entry<String, ItemStack> entry : map.entrySet()) {
-            CompoundTag t = new CompoundTag();
-            t.putString("varName", entry.getKey());
-            t.store("item", ItemStack.OPTIONAL_CODEC, ops, entry.getValue());
-            list.add(t);
-        }
-        return list;
-    }
-    
     public Collection<String> getAllActiveVariableNames(Player player) {
         Set<String> varNames = new HashSet<>();
         varNames.addAll(globalVars.keySet().stream().filter(s -> !s.isEmpty()).map(s -> "%" + s).toList());

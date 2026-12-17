@@ -17,33 +17,43 @@
 
 package me.desht.pneumaticcraft.common.heat;
 
-import me.desht.pneumaticcraft.common.util.ValueIOBridge;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import me.desht.pneumaticcraft.common.util.CodecUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
 
 public class HeatExtractionTracker extends SavedData {
+    private record Entry(BlockPos pos, double heat) {
+        static final Codec<Entry> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+                BlockPos.CODEC.fieldOf("pos").forGetter(Entry::pos),
+                CodecUtil.lenientFieldOf(Codec.DOUBLE, "heat", 0.0).forGetter(Entry::heat)
+        ).apply(builder, Entry::new));
+    }
+
+    private static final Codec<HeatExtractionTracker> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+            CodecUtil.lenientFieldOf(CodecUtil.lenientListOf(Entry.CODEC), "extracted", List.of()).forGetter(HeatExtractionTracker::entries)
+    ).apply(builder, HeatExtractionTracker::new));
+
     private static final SavedDataType<HeatExtractionTracker> TYPE = new SavedDataType<>(RL("heat_extraction"),
-            level -> new HeatExtractionTracker(), ValueIOBridge.savedDataCodec(HeatExtractionTracker::load, (data, provider) -> data.save(new CompoundTag(), provider)));
+            HeatExtractionTracker::new, CODEC);
 
     private final Map<BlockPos, Double> extracted = new HashMap<>();
 
     private HeatExtractionTracker() {
     }
 
-    private static HeatExtractionTracker load(CompoundTag tag, HolderLookup.Provider provider) {
-        return new HeatExtractionTracker().readNBT(tag);
+    private HeatExtractionTracker(List<Entry> entries) {
+        entries.forEach(entry -> extracted.put(entry.pos(), entry.heat()));
     }
 
     public static HeatExtractionTracker getInstance(Level world) {
@@ -64,27 +74,7 @@ public class HeatExtractionTracker extends SavedData {
         setDirty();
     }
 
-    private HeatExtractionTracker readNBT(CompoundTag nbt) {
-        extracted.clear();
-
-        ListTag list = nbt.getListOrEmpty("extracted");
-        for (int i = 0; i < list.size(); i++) {
-            CompoundTag sub = list.getCompoundOrEmpty(i);
-            sub.read("pos", BlockPos.CODEC).ifPresent(pos -> extracted.put(pos, sub.getDoubleOr("heat", 0.0)));
-        }
-
-        return this;
-    }
-
-    private CompoundTag save(CompoundTag compound, HolderLookup.Provider provider) {
-        ListTag list = new ListTag();
-        extracted.forEach((pos, heat) -> {
-            CompoundTag sub = new CompoundTag();
-            sub.store("pos", BlockPos.CODEC, pos);
-            sub.putDouble("heat", heat);
-            list.add(sub);
-        });
-        compound.put("extracted", list);
-        return compound;
+    private List<Entry> entries() {
+        return extracted.entrySet().stream().map(e -> new Entry(e.getKey(), e.getValue())).toList();
     }
 }
