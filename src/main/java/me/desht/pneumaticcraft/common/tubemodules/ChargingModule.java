@@ -28,7 +28,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.Optional;
 
@@ -58,24 +60,32 @@ public class ChargingModule extends AbstractTubeModule {
                 for (int slot = 0; slot < itemHandler.size(); slot++) {
                     ItemStack chargedItem = IOHelper.getStack(itemHandler, slot);
                     if (chargedItem.getCount() != 1) continue;
-                    PNCCapabilities.getAirHandler(chargedItem).ifPresent(airHandlerItem -> {
+                    // modify a copy and put it back: for most handlers getStack() is a copy anyway
+                    ItemStack newItem = chargedItem.copy();
+                    int index = slot;
+                    PNCCapabilities.getAirHandler(newItem).ifPresent(airHandlerItem -> {
                         float itemPressure = airHandlerItem.getPressure();
                         float modulePressure = airHandler.getPressure();
                         float delta = Math.abs(modulePressure - itemPressure) / 2.0F;
                         int airInItem = airHandlerItem.getAir();
+                        int airToItem = 0;
                         if (itemPressure > modulePressure + 0.01F && itemPressure > 0F) {
                             // move air from item to charger (tube)
-                            int airToMove = Math.min(Math.min(transferLimit, airInItem), (int) (delta * airHandler.getVolume()));
-                            airHandlerItem.addAir(-airToMove);
-                            airHandler.addAir(airToMove);
+                            airToItem = -Math.min(Math.min(transferLimit, airInItem), (int) (delta * airHandler.getVolume()));
                         } else if (itemPressure < modulePressure - 0.01F && itemPressure < airHandlerItem.maxPressure()) {
                             // move air from charger (tube) to item
                             float itemVolume = airHandlerItem.getVolume();
                             int maxAirInItem = (int) (airHandlerItem.maxPressure() * itemVolume);
-                            int airToMove = Math.min(Math.min(transferLimit, airHandler.getAir()), (int) (delta * itemVolume));
-                            airToMove = Math.min(maxAirInItem - airInItem, airToMove);
-                            airHandlerItem.addAir(airToMove);
-                            airHandler.addAir(-airToMove);
+                            airToItem = Math.min(Math.min(transferLimit, airHandler.getAir()), (int) (delta * itemVolume));
+                            airToItem = Math.min(maxAirInItem - airInItem, airToItem);
+                        }
+                        if (airToItem == 0) return;
+                        airHandlerItem.addAir(airToItem);
+                        try (Transaction tx = Transaction.openRoot()) {
+                            if (ItemAccess.forHandlerIndex(itemHandler, index).exchange(ItemResource.of(newItem), 1, tx) == 1) {
+                                tx.commit();
+                                airHandler.addAir(-airToItem);
+                            }
                         }
                     });
                 }
