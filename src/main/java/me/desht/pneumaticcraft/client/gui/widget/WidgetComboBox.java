@@ -105,8 +105,7 @@ public class WidgetComboBox extends WidgetTextField implements IDrawAfterRender 
     @Override
     public boolean isMouseOver(double mouseX, double mouseY) {
         if (enabled && active && expanded) {
-            return mouseX >= getX() && mouseX <= getRight() && mouseY >= getY() && mouseY <= getY() + getApplicableElements().size() * fontRenderer.lineHeight;
-
+            return mouseX >= getX() && mouseX <= getRight() && mouseY >= getY() && mouseY <= getBottom() + 3 + getApplicableElements().size() * fontRenderer.lineHeight;
         }
         return super.isMouseOver(mouseX, mouseY);
     }
@@ -121,14 +120,13 @@ public class WidgetComboBox extends WidgetTextField implements IDrawAfterRender 
     @Override
     public void renderAfterEverythingElse(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         if (enabled && active && expanded) {
-            int x = getX(), y = getY();
             List<String> applicableElements = getApplicableElements();
-            graphics.fill(x - 1, y + height + 1, x + width + 1, y + height + 3 + applicableElements.size() * fontRenderer.lineHeight, 0xFFA0A0A0);
-            graphics.fill(x, y + height + 1, x + width, y + height + 2 + applicableElements.size() * fontRenderer.lineHeight, 0xFF000000);
-            int hovered = (mouseY - y - height) / fontRenderer.lineHeight;
+            graphics.fill(getX() - 1, getBottom() + 1, getRight() + 1, getBottom() + 3 + applicableElements.size() * fontRenderer.lineHeight, 0xFFA0A0A0);
+            graphics.fill(getX(), getBottom() + 1, getRight(), getBottom() + 2 + applicableElements.size() * fontRenderer.lineHeight, 0xFF000000);
+            int hovered = (mouseY - getY() - height) / fontRenderer.lineHeight;
             for (int i = 0; i < applicableElements.size(); i++) {
                 String element = applicableElements.get(i);
-                graphics.text(fontRenderer, fontRenderer.plainSubstrByWidth(element, getWidth()), x + 4, y + height + 2 + i * fontRenderer.lineHeight, i == hovered ? 0xFFFFE080 : 0xFFE0E0E0);
+                graphics.text(fontRenderer, fontRenderer.plainSubstrByWidth(element, getWidth()), getX() + 4, getBottom() + 2 + i * fontRenderer.lineHeight, i == hovered ? 0xFFFFE080 : 0xFFE0E0E0);
             }
         }
     }
