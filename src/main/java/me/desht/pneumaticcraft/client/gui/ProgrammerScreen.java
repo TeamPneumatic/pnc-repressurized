@@ -772,7 +772,9 @@ public class ProgrammerScreen extends AbstractPneumaticCraftContainerScreen<Prog
             nameField.setEditable(true);
         } else {
             nameField.setEditable(false);
-            nameField.setValue("");
+            if (!nameField.getValue().isEmpty()) {
+                nameField.setValue("");
+            }
         }
     }
 
