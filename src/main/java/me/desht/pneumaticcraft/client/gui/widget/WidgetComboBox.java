@@ -63,7 +63,7 @@ public class WidgetComboBox extends WidgetTextField implements IDrawAfterRender 
         this.baseHeight = height;
         this.pressable = pressable;
 
-        setTextColorUneditable(0xE0E0E0);
+        setTextColorUneditable(0xFFE0E0E0);
     }
 
     public WidgetComboBox setElements(Collection<String> elements) {
@@ -100,6 +100,15 @@ public class WidgetComboBox extends WidgetTextField implements IDrawAfterRender 
         super.insertText(textToWrite);
 
         applicable = null; // force recalc
+    }
+
+    @Override
+    public boolean isMouseOver(double mouseX, double mouseY) {
+        if (enabled && active && expanded) {
+            return mouseX >= getX() && mouseX <= getRight() && mouseY >= getY() && mouseY <= getY() + getApplicableElements().size() * fontRenderer.lineHeight;
+
+        }
+        return super.isMouseOver(mouseX, mouseY);
     }
 
     @Override
