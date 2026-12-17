@@ -17,17 +17,20 @@ import java.util.List;
 public class TubeModuleComponentProvider implements IBlockComponentProvider {
     @Override
     public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
-        PressureTubeBlockEntity tube = (PressureTubeBlockEntity) blockAccessor.getBlockEntity();
-        CompoundTag tubeTag = blockAccessor.getServerData();
-        tubeTag.getByte("side").ifPresent(side -> {
-            AbstractTubeModule module = tube.getModule(Direction.from3DDataValue(side));
-            tubeTag.getCompound("module").ifPresent(nbt -> {
-                module.readFromNBT(nbt);
-                List<Component> l = new ArrayList<>();
-                module.addInfo(l);
-                l.forEach(iTooltip::add);
+        if (blockAccessor.getBlockEntity() instanceof PressureTubeBlockEntity tube) {
+            CompoundTag tubeTag = blockAccessor.getServerData();
+            tubeTag.getByte("side").ifPresent(side -> {
+                AbstractTubeModule module = tube.getModule(Direction.from3DDataValue(side));
+                if (module != null) {
+                    tubeTag.getCompound("module").ifPresent(nbt -> {
+                        module.readFromNBT(nbt);
+                        List<Component> l = new ArrayList<>();
+                        module.addInfo(l);
+                        l.forEach(iTooltip::add);
+                    });
+                }
             });
-        });
+        }
     }
 
     @Override
