@@ -36,6 +36,7 @@ import me.desht.pneumaticcraft.common.registry.ModRecipeTypes;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.lib.Log;
 import me.desht.pneumaticcraft.mixin.accessors.ChunkMapAccess;
+import me.desht.pneumaticcraft.mixin.accessors.VillagerTradeAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -50,9 +51,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.TradeSet;
+import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
@@ -365,7 +368,9 @@ public enum AmadronOfferManager {
                     LootContext lootContext = makeDummyLootContext(serverLevel, loadedPos, tradeSet);
                     int idx = 1;
                     for (var tradeHolder : tradeSet.getTrades()) {
-                        MerchantOffer offer = tradeHolder.value().getOffer(lootContext);
+                        VillagerTrade trade = tradeHolder.value();
+                        if (shouldSkipTrade(trade)) continue;
+                        MerchantOffer offer = trade.getOffer(lootContext);
                         if (offer != null && !offer.getBaseCostA().isEmpty() && !offer.getResult().isEmpty()) {
                             String key = profession.getRegisteredName() + "_" + tradeLevel;
                             Identifier offerId = Identifier.parse(key + "_" + idx++);
@@ -377,6 +382,11 @@ public enum AmadronOfferManager {
                 }));
 
         validProfessions.addAll(validSet);
+    }
+
+    private boolean shouldSkipTrade(VillagerTrade trade) {
+        return ((VillagerTradeAccess) trade).getGivenItemModifiers().stream()
+                .anyMatch(m -> m instanceof ExplorationMapFunction);
     }
 
     @Nullable

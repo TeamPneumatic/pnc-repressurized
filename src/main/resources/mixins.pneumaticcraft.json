@@ -19,6 +19,7 @@
     "accessors.ShapedRecipeAccess",
     "accessors.ShulkerAccess",
     "accessors.StructureTemplatePoolAccess",
+    "accessors.VillagerTradeAccess",
     "accessors.WitchAccess",
     "coremods.BaseSpawnerMixin",
     "coremods.LivingEntityMixin"
