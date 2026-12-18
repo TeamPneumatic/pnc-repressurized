@@ -31,10 +31,12 @@ public class ConfigHelper {
 
     public static void setProgrammerDifficulty(IProgWidget.WidgetDifficulty difficulty) {
         ConfigHolder.client.general.programmerDifficulty.set(difficulty);
+        ConfigHolder.saveClient();
     }
 
     public static void setGuiRemoteGridSnap(boolean snap) {
         ConfigHolder.client.general.guiRemoteGridSnap.set(snap);
+        ConfigHolder.saveClient();
     }
 
     public static void updateCoordTracker(boolean pathEnabled, boolean wirePath, boolean xRayEnabled, ClientConfig.PathUpdateSetting pathUpdateSetting) {
