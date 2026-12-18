@@ -50,7 +50,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -77,7 +78,7 @@ public class TOPInfoProvider {
             handleHeat(mode, probeInfo, te);
         }
         if (ConfigHelper.common().general.topShowsFluids.get()) {
-            IOHelper.getCap(te, Capabilities.FluidHandler.BLOCK, data.getSideHit())
+            IOHelper.getCap(te, Capabilities.Fluid.BLOCK, data.getSideHit())
                     .ifPresent(handler -> handleFluidTanks(mode, probeInfo, handler));
         }
         if (te instanceof IRedstoneControl) {
@@ -157,10 +158,10 @@ public class TOPInfoProvider {
         }
     }
 
-    static void handleFluidTanks(ProbeMode mode, IProbeInfo probeInfo, IFluidHandler handler) {
+    static void handleFluidTanks(ProbeMode mode, IProbeInfo probeInfo, ResourceHandler<FluidResource> handler) {
         if (mode == ProbeMode.EXTENDED) {
-            for (int i = 0; i < handler.getTanks(); i++) {
-                FluidStack fluidStack = handler.getFluidInTank(i);
+            for (int i = 0; i < handler.size(); i++) {
+                FluidStack fluidStack = handler.getResource(i).toStack(handler.getAmountAsInt(i));
                 Component fluidDesc = fluidStack.isEmpty() ?
                         xlate("pneumaticcraft.gui.misc.empty") :
                         Component.literal(fluidStack.getAmount() + "mB ").append(fluidStack.getHoverName());

@@ -113,7 +113,7 @@ sourceSets {
 //  is not ported yet) is excluded from compilation; ThirdPartyManager doesn't load it
 def disabledIntegrations = [
 		'botania', 'coldsweat', 'computercraft', 'crafttweaker', 'create', 'curios',
-		'gamestages', 'immersiveengineering', 'mekanism', 'patchouli', 'theoneprobe'
+		'gamestages', 'immersiveengineering', 'mekanism', 'patchouli'
 ]
 sourceSets.main.java {
 	disabledIntegrations.each { exclude "me/desht/pneumaticcraft/common/thirdparty/${it}/**" }
@@ -172,10 +172,10 @@ dependencies {
 
 	// TODO 26.1 integration: dependencies with no 26.1.2 build yet are commented out, and the matching
 	//  integration code is excluded from compilation (see disabledIntegrations below)
-//	localImplementation("mcjty.theoneprobe:theoneprobe:${top_version}")
-//			{
-//		exclude group: "net.minecraftforge", module: "forge"
-//	}
+	localImplementation("mcjty.theoneprobe:theoneprobe:${top_version}")
+			{
+		exclude group: "net.minecraftforge", module: "forge"
+	}
 
 	compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
 	compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")

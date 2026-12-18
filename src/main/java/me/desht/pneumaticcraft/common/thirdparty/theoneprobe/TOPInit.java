@@ -100,7 +100,7 @@ public class TOPInit implements Function<ITheOneProbe, Void> {
                     String p = PneumaticCraftUtils.roundNumberTo(h.getPressure(), 1);
                     probeInfo.text(xlate("pneumaticcraft.gui.tooltip.pressure", p).withStyle(COLOR));
                 });
-                IOHelper.getCap(entity, Capabilities.FluidHandler.ENTITY)
+                IOHelper.getCap(entity, Capabilities.Fluid.ENTITY)
                         .ifPresent(h -> TOPInfoProvider.handleFluidTanks(mode, probeInfo, h));
             }
         });

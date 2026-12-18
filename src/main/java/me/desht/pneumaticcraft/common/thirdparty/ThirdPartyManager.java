@@ -19,6 +19,7 @@ package me.desht.pneumaticcraft.common.thirdparty;
 
 import me.desht.pneumaticcraft.common.config.subconfig.ThirdPartyConfig;
 import me.desht.pneumaticcraft.common.thirdparty.cofhcore.CoFHCore;
+import me.desht.pneumaticcraft.common.thirdparty.theoneprobe.TheOneProbe;
 import me.desht.pneumaticcraft.lib.Log;
 import me.desht.pneumaticcraft.lib.ModIds;
 import net.neoforged.bus.api.IEventBus;
@@ -58,8 +59,7 @@ public enum ThirdPartyManager {
             // TODO 26.1 integration
 //          thirdPartyClasses.put(ModIds.COMPUTERCRAFT, ComputerCraft::new);
             thirdPartyClasses.put(ModIds.WAILA, () -> IMPLICIT_INIT);
-            // TODO 26.1 integration
-//          thirdPartyClasses.put(ModIds.TOP, TheOneProbe::new);
+            thirdPartyClasses.put(ModIds.TOP, TheOneProbe::new);
             // TODO 26.1 integration
 //          thirdPartyClasses.put(ModIds.CURIOS, Curios::new);
             // TODO 26.1 integration
