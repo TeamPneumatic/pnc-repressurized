@@ -20,8 +20,10 @@ package me.desht.pneumaticcraft.common.recipes.special;
 import me.desht.pneumaticcraft.api.data.PneumaticCraftTags;
 import me.desht.pneumaticcraft.common.item.DroneItem;
 import me.desht.pneumaticcraft.common.recipes.ModCraftingHelper;
+import me.desht.pneumaticcraft.common.registry.ModDataComponents;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.registry.ModRecipeSerializers;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -32,11 +34,15 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 public class DroneUpgradeCrafting extends PNCSpecialCraftingRecipe {
-    public static final List<Predicate<ItemStack>> ITEM_PREDICATES = List.of(
+    private static final List<Predicate<ItemStack>> ITEM_PREDICATES = List.of(
             DroneItem::isBasicDrone,
             stack -> stack.getItem() == ModItems.PRINTED_CIRCUIT_BOARD.get()
+    );
+    private static final List<DataComponentType<?>> COPY_COMPONENTS = List.of(
+            ModDataComponents.AIR.get()
     );
 
     public DroneUpgradeCrafting(CraftingBookCategory category) {
@@ -55,8 +61,11 @@ public class DroneUpgradeCrafting extends PNCSpecialCraftingRecipe {
             return ItemStack.EMPTY;
         }
 
-        return Util.make(new ItemStack(ModItems.DRONE.get()),
-                drone -> drone.applyComponents(items.getFirst().getComponents()));
+        return Util.make(new ItemStack(ModItems.DRONE.get()), drone -> {
+            var patch = items.getFirst().getComponentsPatch()
+                    .forget(c -> !COPY_COMPONENTS.contains(c));
+            drone.applyComponents(patch);
+        });
     }
 
     @Override
