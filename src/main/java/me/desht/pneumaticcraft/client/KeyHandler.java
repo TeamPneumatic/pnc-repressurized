@@ -19,6 +19,7 @@ package me.desht.pneumaticcraft.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.api.client.PNCKeyCategories;
+import me.desht.pneumaticcraft.client.pneumatic_armor.ClientArmorRegistry;
 import me.desht.pneumaticcraft.client.render.pneumatic_armor.HUDHandler;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -83,6 +84,7 @@ public enum KeyHandler {
         event.registerCategory(PNCKeyCategories.UPGRADE_TOGGLES);
         event.registerCategory(PNCKeyCategories.BLOCK_TRACKER);
         knownKeyMappings.forEach(event::register);
+        ClientArmorRegistry.getInstance().readSavedKeyBinds();
     }
 
     @SubscribeEvent
