@@ -36,6 +36,7 @@ import me.desht.pneumaticcraft.common.config.subconfig.ArmorHUDLayout;
 import me.desht.pneumaticcraft.common.pneumatic_armor.ArmorUpgradeRegistry;
 import me.desht.pneumaticcraft.common.pneumatic_armor.CommonArmorHandler;
 import me.desht.pneumaticcraft.common.pneumatic_armor.CommonUpgradeHandlers;
+import me.desht.pneumaticcraft.lib.Log;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -44,11 +45,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.Validate;
 import org.lwjgl.glfw.GLFW;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
@@ -63,6 +69,8 @@ public enum ClientArmorRegistry implements IClientArmorRegistry {
     private List<List<IArmorUpgradeClientHandler<?>>> clientUpgradeHandlers = null;
     // map upgrade ID to client upgrade handler
     private final Map<Identifier, IArmorUpgradeClientHandler<?>> id2HandlerMap = new ConcurrentHashMap<>();
+    // key bindings from options.txt, read before Minecraft loads (and immediately re-saves) the file
+    private final Map<String, String> savedKeyBinds = new HashMap<>();
     // map upgrade ID to keymapping that toggles it on/off
     private final Map<Identifier, KeyMapping> id2KeyBindMap = new ConcurrentHashMap<>();
     // map keymapping name to upgrade handler that it triggers (e.g. hacking, kick, item launcher...)
@@ -168,6 +176,40 @@ public enum ClientArmorRegistry implements IClientArmorRegistry {
         // i.e. before FMLClientSetupEvent is fired and any handlers are actually registered
         KeyMapping[] keys = id2KeyBindMap.values().toArray(new KeyMapping[0]);
         Minecraft.getInstance().options.keyMappings = ArrayUtils.addAll(Minecraft.getInstance().options.keyMappings, keys);
+
+        // Minecraft has already loaded options.txt (and saved it again, without our keys), so apply the bindings
+        // read earlier by readSavedKeyBinds() and save them back
+        for (KeyMapping key : keys) {
+            String value = savedKeyBinds.get(key.getName());
+            if (value != null) {
+                String[] parts = value.split(":");
+                KeyModifier modifier = parts.length > 1 ? KeyModifier.valueFromString(parts[1]) : KeyModifier.NONE;
+                key.setKeyModifierAndCode(modifier, InputConstants.getKey(parts[0]));
+            }
+        }
+        savedKeyBinds.clear();
+        KeyMapping.resetMapping();
+        Minecraft.getInstance().options.save();
+    }
+
+    /**
+     * Read the key bindings from options.txt. Called from {@code RegisterKeyMappingsEvent}, which fires just before
+     * Minecraft loads options.txt and saves it straight back: our upgrade keymappings don't exist yet at that point
+     * (see {@link #registerKeybindsWithMinecraft()}), so their bindings would be lost.
+     */
+    public void readSavedKeyBinds() {
+        Path optionsFile = FMLPaths.GAMEDIR.get().resolve("options.txt");
+        if (!Files.exists(optionsFile)) return;
+        try {
+            for (String line : Files.readAllLines(optionsFile, StandardCharsets.UTF_8)) {
+                int idx = line.indexOf(':');
+                if (line.startsWith("key_") && idx > 0) {
+                    savedKeyBinds.put(line.substring(4, idx), line.substring(idx + 1));
+                }
+            }
+        } catch (IOException e) {
+            Log.error("can't read key bindings from {}: {}", optionsFile, e.getMessage());
+        }
     }
 
     public KeyMapping getKeybindingForUpgrade(Identifier upgradeID) {
