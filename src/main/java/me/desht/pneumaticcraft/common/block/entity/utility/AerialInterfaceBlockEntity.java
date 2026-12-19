@@ -36,6 +36,8 @@ import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.registry.ModSounds;
+import me.desht.pneumaticcraft.common.thirdparty.curios.Curios;
+import me.desht.pneumaticcraft.common.thirdparty.curios.CuriosUtils;
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.util.*;
 import me.desht.pneumaticcraft.common.util.IOHelper;
@@ -175,7 +177,8 @@ public class AerialInterfaceBlockEntity extends AbstractAirHandlingBlockEntity
 
         // disabled for now:
         // 1) reports of item duplication (which I can't reproduce)
-        // 2) curios item handlers don't prevent non curio items being inserted (looks like checking only done at the slot level)
+        // 2) curios item handlers don't prevent non-curio items being inserted (looks like checking only done at the slot level)
+        // 3) curios is still using legacy IItemHandler interfaces!
 
         // TODO 26.1 integration: Curios
 //        if (Curios.available && curiosIntegrationEnabled) {
@@ -430,10 +433,9 @@ public class AerialInterfaceBlockEntity extends AbstractAirHandlingBlockEntity
                 if (energyLeft == 0) break;
             }
 
-            // TODO 26.1 integration: Curios
-//            if (Curios.available && energyStorage.getEnergyStored() > 0) {
-//                CuriosUtils.chargeItems(player, energyStorage, RF_PER_TICK);
-//            }
+            if (Curios.available && energyStorage.getAmountAsInt() > 0) {
+                CuriosUtils.chargeItems(player, energyStorage, RF_PER_TICK);
+            }
         }
     }
 
@@ -572,6 +574,8 @@ public class AerialInterfaceBlockEntity extends AbstractAirHandlingBlockEntity
     }
 
     // TODO 26.1 integration: Curios
+    // Right now, Curios is still using legacy IItemHandler on 26.1.2, which is no good for us
+
 //    private class PlayerCuriosHandler extends PlayerInvHandler {
 //        @Override
 //        protected ResourceHandler<ItemResource> getInvWrapper(Player player) {

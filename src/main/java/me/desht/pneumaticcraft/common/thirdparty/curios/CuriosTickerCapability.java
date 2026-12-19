@@ -34,7 +34,7 @@ import top.theillusivec4.curios.api.type.capability.ICurio;
  */
 public class CuriosTickerCapability {
     public static void register(RegisterCapabilitiesEvent event) {
-        event.registerItem(CuriosCapability.ITEM, (stack, context) -> new MemoryCurio(stack), ModItems.MEMORY_STICK.get());
+        event.registerItem(CuriosCapability.ITEM, (stack, _) -> new MemoryCurio(stack), ModItems.MEMORY_STICK.get());
     }
 
     private record MemoryCurio(ItemStack stack) implements ICurio {

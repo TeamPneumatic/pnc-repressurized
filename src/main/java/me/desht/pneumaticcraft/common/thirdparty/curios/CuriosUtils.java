@@ -21,10 +21,10 @@ import me.desht.pneumaticcraft.common.block.entity.PneumaticEnergyStorage;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.apache.commons.lang3.tuple.Pair;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
@@ -44,15 +44,15 @@ public class CuriosUtils {
      * @param maxTransfer max amount to transfer per item
      */
     public static void chargeItems(Player player, PneumaticEnergyStorage energyStorage, int maxTransfer) {
-
         CuriosApi.getCuriosInventory(player).ifPresent(handler -> handler.getCurios().forEach((id, stackHandler) -> {
-            for (int i = 0; i < stackHandler.getSlots() && energyStorage.getEnergyStored() > 0; i++) {
+            for (int i = 0; i < stackHandler.getSlots() && energyStorage.getAmountAsInt() > 0; i++) {
                 ItemStack stack = stackHandler.getStacks().getStackInSlot(i);
-                IOHelper.getCap(stack, Capabilities.EnergyStorage.ITEM).ifPresent(receivingStorage -> {
-                    int energyLeft = energyStorage.getEnergyStored();
-                    energyStorage.extractEnergy(
-                            receivingStorage.receiveEnergy(Math.min(energyLeft, maxTransfer), false), false
-                    );
+                IOHelper.getEnergyStorageForItem(stack).ifPresent(receivingStorage -> {
+                    try (Transaction tx = Transaction.openRoot()) {
+                        int extracted = energyStorage.extract(Math.min(energyStorage.getAmountAsInt(), maxTransfer), tx);
+                        receivingStorage.insert(extracted, tx);
+                        tx.commit();
+                    }
                 });
             }
         }));
@@ -91,6 +91,7 @@ public class CuriosUtils {
         }).orElse(NONE);
     }
 
+    // TODO 26.1.2: hopefully Curios one day supports the NeoForge transfer API...
     public static IItemHandler makeCombinedInvWrapper(@Nonnull Player player) {
         return CuriosApi.getCuriosInventory(player)
                 .map(handler -> new CombinedInvWrapper(handler.getCurios().values().stream()
