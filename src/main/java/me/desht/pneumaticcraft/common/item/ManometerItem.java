@@ -27,6 +27,7 @@ import me.desht.pneumaticcraft.common.heat.TemperatureData;
 import me.desht.pneumaticcraft.common.heat.behaviour.HeatBehaviourTransition;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.DirectionUtil;
+import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -148,7 +149,7 @@ public class ManometerItem extends PressurizableItem {
                             if (progress != 0) {
                                 String key = "pneumaticcraft.waila.temperature" + (progress < 0 ? "Gain" : "Loss");
                                 int pct = progress < 0 ? (int) (progress * -100) : (int) (progress * 100);
-                                curInfo.add(Component.translatable(key, pct));
+                                curInfo.add(PneumaticCraftUtils.translateDirectionComponent(d).append(": ").append(Component.translatable(key, pct)));
                             }
                         });
             }

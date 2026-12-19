@@ -749,4 +749,8 @@ public class PneumaticCraftUtils {
         var res = CommonHooks.onInteractEntity(player, entity, InteractionHand.MAIN_HAND);
         return res != InteractionResult.FAIL;
     }
+
+    public static MutableComponent translateDirectionComponent(Direction d) {
+        return Component.translatable("pneumaticcraft.gui.tooltip.direction." + d.toString());
+    }
 }

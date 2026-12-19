@@ -19,9 +19,9 @@ package me.desht.pneumaticcraft.client.gui.programmer;
 
 import me.desht.pneumaticcraft.client.gui.ProgrammerScreen;
 import me.desht.pneumaticcraft.client.gui.widget.*;
-import me.desht.pneumaticcraft.client.util.ClientUtils;
 import me.desht.pneumaticcraft.common.drone.progwidgets.*;
 import me.desht.pneumaticcraft.common.util.DirectionUtil;
+import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import me.desht.pneumaticcraft.common.variables.GlobalVariableManager;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.Direction;
@@ -42,7 +42,7 @@ public abstract class ProgWidgetDroneConditionScreen<T extends ProgWidgetDroneCo
 
         if (progWidget instanceof ISidedWidget sided) {
             for (Direction dir : DirectionUtil.VALUES) {
-                Component sideName = ClientUtils.translateDirectionComponent(dir);
+                Component sideName = PneumaticCraftUtils.translateDirectionComponent(dir);
                 WidgetCheckBox checkBox = new WidgetCheckBox(guiLeft + 8, guiTop + 30 + dir.get3DDataValue() * 12, 0xFF404040, sideName,
                         b -> sided.setSideSelected(dir, b.checked));
                 checkBox.checked = sided.isSideSelected(dir);

@@ -21,10 +21,10 @@ import me.desht.pneumaticcraft.api.drone.IProgWidget;
 import me.desht.pneumaticcraft.client.gui.ProgrammerScreen;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetCheckBox;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetTextFieldNumber;
-import me.desht.pneumaticcraft.client.util.ClientUtils;
 import me.desht.pneumaticcraft.common.drone.progwidgets.ICountWidget;
 import me.desht.pneumaticcraft.common.drone.progwidgets.ISidedWidget;
 import me.desht.pneumaticcraft.common.util.DirectionUtil;
+import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 
@@ -44,7 +44,7 @@ public class ProgWidgetImportExportScreen<P extends ISidedWidget & ICountWidget 
 
         if (showSides()) {
             for (Direction dir : DirectionUtil.VALUES) {
-                Component sideName = ClientUtils.translateDirectionComponent(dir);
+                Component sideName = PneumaticCraftUtils.translateDirectionComponent(dir);
                 WidgetCheckBox checkBox = new WidgetCheckBox(guiLeft + 8, guiTop + 32 + dir.get3DDataValue() * 12, 0xFF404040,
                         sideName, b -> progWidget.setSideSelected(dir, b.checked));
                 checkBox.checked = progWidget.isSideSelected(dir);

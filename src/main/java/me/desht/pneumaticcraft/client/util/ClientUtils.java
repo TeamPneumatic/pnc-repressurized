@@ -246,10 +246,6 @@ public class ClientUtils {
         return I18n.get("pneumaticcraft.gui.tooltip.direction." + d.toString());
     }
 
-    public static Component translateDirectionComponent(Direction d) {
-        return Component.translatable("pneumaticcraft.gui.tooltip.direction." + d.toString());
-    }
-
     /**
      * Because keyBinding.getTranslationKey() doesn't work that well...
      *
