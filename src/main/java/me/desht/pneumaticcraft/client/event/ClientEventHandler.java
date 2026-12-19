@@ -51,6 +51,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.FogType;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -219,6 +220,16 @@ public class ClientEventHandler {
             } else {
                 crouchSelected = -1;
             }
+        }
+        if (event.getEntity().getMainHandItem().getItem() instanceof MinigunItem) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.options.keyAttack.isDown() && (mc.hitResult == null || mc.hitResult.getType() == HitResult.Type.MISS)) {
+                MinigunItem.manualZoom = Math.max(0.2f, MinigunItem.manualZoom - 0.02f);
+            } else {
+                MinigunItem.manualZoom = Math.min(1f, MinigunItem.manualZoom + 0.05f);
+            }
+        } else {
+            MinigunItem.manualZoom = 1f;
         }
     }
 

@@ -94,6 +94,8 @@ public class MinigunItem extends PressurizableItem implements
     public static final int MAGAZINE_SIZE = 4;
     public static final int NOT_LOCKED = -1;
 
+    public static float manualZoom = 1f;
+
     public MinigunItem() {
         super(ModItems.toolProps().component(ModDataComponents.MINIGUN_LOCKED_SLOT, NOT_LOCKED),
                 PneumaticValues.AIR_CANISTER_MAX_AIR, PneumaticValues.AIR_CANISTER_VOLUME);
@@ -281,10 +283,14 @@ public class MinigunItem extends PressurizableItem implements
 
     @Override
     public float getFOVModifier(ItemStack stack, Player player, EquipmentSlot slot) {
+        if (manualZoom < 1f) {
+            return manualZoom;
+        }
+
         Minigun minigun = getMinigun(stack, player);
         int trackers = minigun.getUpgrades(ModUpgrades.ENTITY_TRACKER.get());
-        if (!minigun.isMinigunActivated() || trackers == 0) return 1.0f;
-        return 1 - (trackers * minigun.getMinigunSpeed() / 2);
+        if (!minigun.isMinigunActivated() || trackers == 0) return 1f;
+        return 1f - (trackers * minigun.getMinigunSpeed() / 2f);
     }
 
     @Override
