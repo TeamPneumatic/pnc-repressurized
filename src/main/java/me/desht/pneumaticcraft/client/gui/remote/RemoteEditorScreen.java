@@ -160,13 +160,13 @@ public class RemoteEditorScreen extends AbstractRemoteScreen {
 
     @Override
     protected Identifier getGuiTexture() {
-        return Textures.GUI_REMOTE_EDITOR;
+        return null;
     }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
         super.extractBackground(graphics, x, y, partialTicks);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, getGuiTexture(), leftPos, topPos, 0, 0, imageWidth, imageHeight, 320, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, Textures.GUI_REMOTE_EDITOR, leftPos, topPos, 0, 0, imageWidth, imageHeight, 320, 256);
     }
 
     @Override
