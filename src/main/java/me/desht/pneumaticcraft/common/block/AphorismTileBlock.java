@@ -32,6 +32,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,7 +42,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -242,18 +242,21 @@ public class AphorismTileBlock extends AbstractPneumaticCraftBlock implements Co
         return false;
     }
 
+    private static final Function<Integer,Integer> DESATURATE_DYE_ID
+            = Util.memoize(dyeId -> ColorHandlers.desaturate(DyeColor.byId(dyeId).getTextureDiffuseColor()));
+
     @Override
     public int getTintColor(BlockState state, @Nullable BlockAndLightGetter world, @Nullable BlockPos pos, int tintIndex) {
-        if (world instanceof LevelReader reader && pos != null) {
-            return PneumaticCraftUtils.getBlockEntityAt(reader, pos, AphorismTileBlockEntity.class).map(teAt -> switch (tintIndex) {
-                case 0 -> // border
-                        DyeColor.byId(teAt.getBorderColor()).getTextureDiffuseColor();
-                case 1 -> // background
-                        ColorHandlers.desaturate(DyeColor.byId(teAt.getBackgroundColor()).getTextureDiffuseColor());
+        if (world != null && pos != null && world.getBlockEntity(pos) instanceof AphorismTileBlockEntity teAt) {
+            return switch (tintIndex) {  // 0 = border, 1 = background
+                case 0 -> DyeColor.byId(teAt.getBorderColor()).getTextureDiffuseColor();
+                case 1 -> DESATURATE_DYE_ID.apply(teAt.getBackgroundColor());
                 default -> 0xFFFFFFFF;
-            }).orElse(0xFFFFFFFF);
+            };
         }
+
         return 0xFFFFFFFF;
+
     }
 
     @Nullable

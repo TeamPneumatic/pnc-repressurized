@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.client.gui.widget.PNCForgeSlider;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetButtonExtended;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetCheckBox;
@@ -43,7 +44,6 @@ import net.minecraft.util.StringUtil;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Comparator;
 import java.util.List;
@@ -148,33 +148,39 @@ public class AphorismTileScreen extends Screen {
         for (Renderable renderable : this.renderables) {
             renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
-        if (ClientUtils.isKeyDown(GLFW.GLFW_KEY_F1)) {
+        if (ClientUtils.isKeyDown(InputConstants.KEY_F1)) {
             GuiUtils.showPopupHelpScreen(graphics, this, font,
                     GuiUtils.xlateAndSplit("pneumaticcraft.gui.aphorismTile.helpText"));
         }
     }
 
     @Override
+    protected void extractBlurredBackground(GuiGraphicsExtractor graphics) {
+        // no blurring for this screen - need to see the text we're editing!
+    }
+
+    @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
         boolean updateTE = false;
+        int oldCursorX = cursorX, oldCursorY = cursorY;
 
         String curLine = textLines[cursorY];
         float p = curLine.isEmpty() ? 0f : (float)cursorX / curLine.length();
 
         switch (keyCode) {
-            case GLFW.GLFW_KEY_ESCAPE -> NetworkHandler.sendToServer(PacketAphorismTileUpdate.forBlockEntity(blockEntity));
-            case GLFW.GLFW_KEY_UP -> {
+            case InputConstants.KEY_ESCAPE -> NetworkHandler.sendToServer(PacketAphorismTileUpdate.forBlockEntity(blockEntity));
+            case InputConstants.KEY_UP -> {
                 cursorY--;
                 if (cursorY < 0) cursorY = textLines.length - 1;
                 cursorX = (int) (textLines[cursorY].length() * p);
             }
-            case GLFW.GLFW_KEY_DOWN, GLFW.GLFW_KEY_KP_ENTER -> {
+            case InputConstants.KEY_DOWN, InputConstants.KEY_NUMPADENTER -> {
                 cursorY++;
                 if (cursorY >= textLines.length) cursorY = 0;
                 cursorX = (int) (textLines[cursorY].length() * p);
             }
-            case GLFW.GLFW_KEY_LEFT -> {
+            case InputConstants.KEY_LEFT -> {
                 if (cursorX > 0) {
                     cursorX--;
                     if (cursorX > 0 && curLine.charAt(cursorX - 1) == '§') {
@@ -185,7 +191,7 @@ public class AphorismTileScreen extends Screen {
                     cursorX = textLines[cursorY].length();
                 }
             }
-            case GLFW.GLFW_KEY_RIGHT -> {
+            case InputConstants.KEY_RIGHT -> {
                 if (cursorX < curLine.length()) {
                     cursorX++;
                     if (cursorX < curLine.length() && curLine.charAt(cursorX - 1) == '§') cursorX++;
@@ -194,17 +200,16 @@ public class AphorismTileScreen extends Screen {
                     cursorX = 0;
                 }
             }
-            case GLFW.GLFW_KEY_HOME -> cursorX = 0;
-            case GLFW.GLFW_KEY_END -> cursorX = curLine.length();
-            case GLFW.GLFW_KEY_ENTER -> {
+            case InputConstants.KEY_HOME -> cursorX = 0;
+            case InputConstants.KEY_END -> cursorX = curLine.length();
+            case InputConstants.KEY_RETURN -> {
                 cursorY++;
-                int oldCursorX = cursorX;
                 cursorX = 0;
                 textLines = insertLine(textLines[cursorY - 1].substring(oldCursorX), cursorY);
                 textLines[cursorY - 1] = textLines[cursorY - 1].substring(0, oldCursorX);
                 updateTE = true;
             }
-            case GLFW.GLFW_KEY_BACKSPACE -> {
+            case InputConstants.KEY_BACKSPACE -> {
                 if (!curLine.isEmpty() && cursorX > 0) {
                     // delete behind cursor, move cursor back
                     textLines[cursorY] = curLine.substring(0, cursorX - 1) + curLine.substring(Math.min(curLine.length(), cursorX));
@@ -223,7 +228,7 @@ public class AphorismTileScreen extends Screen {
                 }
                 updateTE = true;
             }
-            case GLFW.GLFW_KEY_DELETE -> {
+            case InputConstants.KEY_DELETE -> {
                 if (Minecraft.getInstance().hasShiftDown()) {
                     // clear all
                     textLines = new String[1];
@@ -253,7 +258,7 @@ public class AphorismTileScreen extends Screen {
                 if (cursorX > textLines[cursorY].length()) cursorX = (int) (textLines[cursorY].length() * p);
                 updateTE = true;
             }
-            case GLFW.GLFW_KEY_D -> {
+            case InputConstants.KEY_D -> {
                 if (Minecraft.getInstance().hasControlDown()) {
                     generateDrama();
                     cursorY = textLines.length - 1;
@@ -262,6 +267,13 @@ public class AphorismTileScreen extends Screen {
             }
         }
 
+        if (event.hasAltDown()) {
+            String s = getColorCodeForKey(event.key());
+            if (!s.isEmpty()) {
+                textLines[cursorY] = textLines[cursorY].substring(0, cursorX) + s + textLines[cursorY].substring(cursorX);
+                cursorX += 2;
+            }
+        }
         if (event.isPaste()) {
             pasteClipboard();
             updateTE = true;
@@ -269,7 +281,14 @@ public class AphorismTileScreen extends Screen {
 
         blockEntity.setCursorPos(cursorX, cursorY);
         if (updateTE) blockEntity.setTextLines(textLines);
-        return super.keyPressed(event);
+
+        return oldCursorX != cursorX || oldCursorY != cursorY || updateTE
+                || super.keyPressed(event);
+    }
+
+    private String getColorCodeForKey(int key) {
+        char ch = Character.toLowerCase((char) key);
+        return ch >= 'a' && ch <= 'f' || ch >= 'l' && ch <= 'o' || ch == 'r' || ch >= '0' && ch <= '9' ? "§" + ch : "";
     }
 
     private void pasteClipboard() {
