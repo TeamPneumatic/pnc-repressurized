@@ -471,7 +471,7 @@ public class ProgrammerScreen extends AbstractPneumaticCraftContainerScreen<Prog
                 }
                 if (!tooltip.isEmpty()) {
                     int tw = tooltip.stream().map(l -> font.width(l)).max(Comparator.naturalOrder()).orElse(0) + 16;
-                    graphics.setComponentTooltipForNextFrame(font, tooltip, Math.min(mouseX, minecraft.getWindow().getGuiScaledWidth() - tw) - leftPos, mouseY - topPos);
+                    graphics.setComponentTooltipForNextFrame(font, tooltip, Math.min(mouseX, minecraft.getWindow().getGuiScaledWidth() - tw), mouseY);
                 }
             }
         }
