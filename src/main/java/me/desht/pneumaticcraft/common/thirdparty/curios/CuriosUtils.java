@@ -21,15 +21,11 @@ import me.desht.pneumaticcraft.common.block.entity.PneumaticEnergyStorage;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.apache.commons.lang3.tuple.Pair;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
-import javax.annotation.Nonnull;
 import java.util.Map;
 import java.util.function.Predicate;
 
@@ -92,12 +88,12 @@ public class CuriosUtils {
     }
 
     // TODO 26.1.2: hopefully Curios one day supports the NeoForge transfer API...
-    public static IItemHandler makeCombinedInvWrapper(@Nonnull Player player) {
-        return CuriosApi.getCuriosInventory(player)
-                .map(handler -> new CombinedInvWrapper(handler.getCurios().values().stream()
-                        .map(ICurioStacksHandler::getStacks)
-                        .toArray(IItemHandlerModifiable[]::new))
-                ).orElse(new CombinedInvWrapper());
-
-    }
+//    public static IItemHandler makeCombinedInvWrapper(@Nonnull Player player) {
+//        return CuriosApi.getCuriosInventory(player)
+//                .map(handler -> new CombinedInvWrapper(handler.getCurios().values().stream()
+//                        .map(ICurioStacksHandler::getStacks)
+//                        .toArray(IItemHandlerModifiable[]::new))
+//                ).orElse(new CombinedInvWrapper());
+//
+//    }
 }
