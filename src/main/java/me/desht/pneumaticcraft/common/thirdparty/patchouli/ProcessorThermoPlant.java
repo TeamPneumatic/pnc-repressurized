@@ -51,9 +51,9 @@ public class ProcessorThermoPlant implements IComponentProcessor {
 
         switch (s) {
             case "header":
-                return IVariable.wrap(header.isEmpty() ? defaultHeader() : header);
+                return IVariable.wrap(header.isEmpty() ? defaultHeader() : header, level.registryAccess());
             case "item_input":
-                return PatchouliAccess.getStacks(recipe.getInputItem().orElse(Ingredient.EMPTY), level.registryAccess());
+                return recipe.getInputItem().map(ingr -> PatchouliAccess.getStacks(ingr, level.registryAccess())).orElse(IVariable.empty());
             case "fluid_input":
                 return recipe.getInputFluid().map(ingr -> PatchouliAccess.getFluidStacks(ingr, level.registryAccess())).orElse(IVariable.empty());
             case "item_output":
@@ -63,9 +63,9 @@ public class ProcessorThermoPlant implements IComponentProcessor {
             case "text":
                 String pr = PneumaticCraftUtils.roundNumberTo(recipe.getRequiredPressure(), 1);
                 String temp = recipe.getOperatingTemperature().asString(TemperatureRange.TemperatureScale.CELSIUS);
-                return IVariable.wrap(I18n.get("pneumaticcraft.patchouli.processor.thermoPlant.desc", pr, temp));
+                return IVariable.wrap(I18n.get("pneumaticcraft.patchouli.processor.thermoPlant.desc", pr, temp), level.registryAccess());
             case "scale":
-                return IVariable.wrap(getScale(recipe));
+                return IVariable.wrap(getScale(recipe), level.registryAccess());
         }
         return null;
     }

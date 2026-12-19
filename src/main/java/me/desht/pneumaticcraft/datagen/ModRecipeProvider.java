@@ -18,6 +18,7 @@ import me.desht.pneumaticcraft.common.recipes.special.GunAmmoPotionCrafting;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
 import me.desht.pneumaticcraft.common.registry.ModFluids;
 import me.desht.pneumaticcraft.common.registry.ModItems;
+import me.desht.pneumaticcraft.common.thirdparty.patchouli.PatchouliBookCrafting;
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import me.desht.pneumaticcraft.common.util.playerfilter.PlayerFilter;
@@ -1356,11 +1357,10 @@ public class ModRecipeProvider extends RecipeProvider {
         }
 
         // specials
-        // TODO 26.1 integration: Patchouli guide book recipe
-//        if (ModList.get().isLoaded(ModIds.PATCHOULI)) {
-//            shapeless(PatchouliBookCrafting.makeGuideBook(), ModItems.COMPRESSED_IRON_INGOT.get(), Items.BOOK)
-//                    .save(consumer.withConditions(new ModLoadedCondition(ModIds.PATCHOULI)));
-//        }
+        if (ModList.get().isLoaded(ModIds.PATCHOULI)) {
+            shapeless(PatchouliBookCrafting.makeGuideBookTemplate(), ModItems.COMPRESSED_IRON_INGOT.get(), Items.BOOK)
+                    .save(consumer.withConditions(new ModLoadedCondition(ModIds.PATCHOULI)));
+        }
         SpecialRecipeBuilder.special(() -> new DroneColorCrafting(CraftingBookCategory.MISC))
                 .save(consumer, recipeId("drone_color"));
         SpecialRecipeBuilder.special(() -> new DroneUpgradeCrafting(CraftingBookCategory.MISC))

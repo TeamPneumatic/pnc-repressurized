@@ -6,6 +6,7 @@ import me.desht.pneumaticcraft.common.capabilities.AirHandlerItemStack;
 import me.desht.pneumaticcraft.common.item.*;
 import me.desht.pneumaticcraft.common.item.minigun.AbstractGunAmmoItem;
 import me.desht.pneumaticcraft.common.semiblock.SemiblockItem;
+import me.desht.pneumaticcraft.common.thirdparty.patchouli.PatchouliBookCrafting;
 import me.desht.pneumaticcraft.lib.ModIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -42,10 +43,9 @@ public class ModCreativeModeTab {
                 .flatMap(ro -> stacksForItem(ro.get()))
                 .sorted(new ItemSorter())
                 .collect(Collectors.toCollection(ArrayList::new));
-        // TODO 26.1 integration: Patchouli
-//        if (ModList.get().isLoaded(ModIds.PATCHOULI)) {
-//            items.add(PatchouliBookCrafting.makeGuideBook());
-//        }
+        if (ModList.get().isLoaded(ModIds.PATCHOULI)) {
+            items.add(PatchouliBookCrafting.makeGuideBook());
+        }
         output.acceptAll(items);
     }
 
@@ -70,9 +70,23 @@ public class ModCreativeModeTab {
     }
 
     private static class ItemSorter implements Comparator<ItemStack> {
+        // creative tab items are grouped by these item subclasses, in this order
+        public static final List<Class<? extends Item>> CLASSES = List.of(
+                BlockItem.class,
+                PressurizableItem.class,
+                CompressedIronArmorItem.class,
+                PneumaticArmorItem.class,
+                SemiblockItem.class,
+                AbstractGunAmmoItem.class,
+                UpgradeItem.class,
+                TubeModuleItem.class,
+                PneumaticCraftBucketItem.class,
+                Item.class
+        );
+
         @Override
         public int compare(ItemStack s1, ItemStack s2) {
-            for (Class<?> cls : List.of(BlockItem.class, PressurizableItem.class, CompressedIronArmorItem.class, PneumaticArmorItem.class, SemiblockItem.class, AbstractGunAmmoItem.class, UpgradeItem.class, TubeModuleItem.class, PneumaticCraftBucketItem.class)) {
+            for (Class<?> cls : CLASSES) {
                 if (cls.isAssignableFrom(s1.getItem().getClass()) && !cls.isAssignableFrom(s2.getItem().getClass())) {
                     return -1;
                 } else if (cls.isAssignableFrom(s2.getItem().getClass()) && !cls.isAssignableFrom(s1.getItem().getClass())) {

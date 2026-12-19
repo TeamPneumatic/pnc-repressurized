@@ -20,10 +20,15 @@ package me.desht.pneumaticcraft.common.thirdparty.patchouli;
 import me.desht.pneumaticcraft.api.PneumaticRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import vazkii.patchouli.api.PatchouliAPI;
 
 public class PatchouliBookCrafting {
     private static final Identifier BOOK_ID = PneumaticRegistry.RL("book");
+
+    public static ItemStackTemplate makeGuideBookTemplate() {
+        return PatchouliAPI.get().getBookStackTemplate(BOOK_ID);
+    }
 
     public static ItemStack makeGuideBook() {
         return PatchouliAPI.get().getBookStack(BOOK_ID);

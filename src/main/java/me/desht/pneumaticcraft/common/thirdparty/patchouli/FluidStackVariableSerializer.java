@@ -21,8 +21,9 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import vazkii.patchouli.api.IVariableSerializer;
@@ -33,7 +34,7 @@ public class FluidStackVariableSerializer implements IVariableSerializer<FluidSt
         if (json.isJsonNull()) {
             return FluidStack.EMPTY;
         } else if (json.isJsonPrimitive()) {
-            return fluidStackFromString(json.getAsString());
+            return fluidStackFromString(json.getAsString(), provider);
         } else if (json.isJsonObject()) {
             return fluidStackFromJson(json.getAsJsonObject(), provider);
         } else {
@@ -46,7 +47,7 @@ public class FluidStackVariableSerializer implements IVariableSerializer<FluidSt
         return fluidStackToJson(fluidStack, provider);
     }
 
-    private static FluidStack fluidStackFromString(String s) {
+    private static FluidStack fluidStackFromString(String s, HolderLookup.Provider provider) {
         String id = s;
         int count = 1000;
         String[] split = s.split("#");
@@ -54,11 +55,10 @@ public class FluidStackVariableSerializer implements IVariableSerializer<FluidSt
             id = split[0];
             count = Integer.parseInt(split[1]);
         }
+
         Identifier fluidId = Identifier.parse(id);
-        if (!BuiltInRegistries.FLUID.containsKey(fluidId)) {
-            throw new RuntimeException("Unknown fluid: " + id);
-        }
-        Fluid f = BuiltInRegistries.FLUID.get(fluidId);
+        Fluid f = provider.lookupOrThrow(Registries.FLUID)
+                .getOrThrow(ResourceKey.create(Registries.FLUID, fluidId)).value();
         return new FluidStack(f, count);
     }
 

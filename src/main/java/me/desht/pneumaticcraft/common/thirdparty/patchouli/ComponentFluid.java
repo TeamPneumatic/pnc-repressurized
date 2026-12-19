@@ -18,7 +18,7 @@
 package me.desht.pneumaticcraft.common.thirdparty.patchouli;
 
 import me.desht.pneumaticcraft.client.gui.widget.WidgetTank;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.HolderLookup;
 import net.neoforged.neoforge.fluids.FluidStack;
 import vazkii.patchouli.api.IComponentRenderContext;
@@ -43,12 +43,12 @@ public class ComponentFluid implements ICustomComponent {
     }
 
     @Override
-    public void render(GuiGraphics graphics, IComponentRenderContext ctx, float pticks, int mouseX, int mouseY) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, IComponentRenderContext ctx, float pticks, int mouseX, int mouseY) {
         if (!fluidStacks.isEmpty()) {
             tankWidget.setFluid(fluidStacks.get(ctx.getTicksInBook() / 20 % fluidStacks.size()));
         }
         if (tankWidget.getTank().getCapacity() > 0 && !tankWidget.getTank().getFluid().isEmpty()) {
-            tankWidget.renderWidget(graphics, mouseX, mouseY, pticks);
+            tankWidget.extractRenderState(graphics, mouseX, mouseY, pticks);
             if (ctx.isAreaHovered(mouseX, mouseY, tankWidget.getX(), tankWidget.getY(), tankWidget.getWidth(), tankWidget.getHeight())) {
                 ctx.setHoverTooltipComponents(tankWidget.makeTooltip());
             }

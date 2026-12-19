@@ -20,6 +20,7 @@ package me.desht.pneumaticcraft.common.thirdparty;
 import me.desht.pneumaticcraft.common.config.subconfig.ThirdPartyConfig;
 import me.desht.pneumaticcraft.common.thirdparty.cofhcore.CoFHCore;
 import me.desht.pneumaticcraft.common.thirdparty.curios.Curios;
+import me.desht.pneumaticcraft.common.thirdparty.patchouli.Patchouli;
 import me.desht.pneumaticcraft.common.thirdparty.theoneprobe.TheOneProbe;
 import me.desht.pneumaticcraft.lib.Log;
 import me.desht.pneumaticcraft.lib.ModIds;
@@ -62,11 +63,10 @@ public enum ThirdPartyManager {
             thirdPartyClasses.put(ModIds.WAILA, () -> IMPLICIT_INIT);
             thirdPartyClasses.put(ModIds.TOP, TheOneProbe::new);
             // TODO 26.1 integration
-          thirdPartyClasses.put(ModIds.CURIOS, Curios::new);
+            thirdPartyClasses.put(ModIds.CURIOS, Curios::new);
             // TODO 26.1 integration
 //          thirdPartyClasses.put(ModIds.BOTANIA, Botania::new);
-            // TODO 26.1 integration
-//          thirdPartyClasses.put(ModIds.PATCHOULI, Patchouli::new);
+            thirdPartyClasses.put(ModIds.PATCHOULI, Patchouli::new);
             thirdPartyClasses.put(ModIds.JEI, () -> IMPLICIT_INIT);
             // TODO 26.1 integration
 //          thirdPartyClasses.put(ModIds.IMMERSIVE_ENGINEERING, ImmersiveEngineering::new);

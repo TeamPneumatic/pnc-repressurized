@@ -14,8 +14,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import vazkii.patchouli.api.*;
 
-import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
@@ -92,22 +92,29 @@ public class PatchouliAccess {
 
     static boolean openBookEntry(Identifier page) {
         PatchouliAPI.get().openBookEntry(Patchouli.PNC_BOOK, page, 1);
-        return Patchouli.PNC_BOOK.equals(PatchouliAPI.get().getOpenBookGui());
+        return Objects.equals(Patchouli.PNC_BOOK, PatchouliAPI.get().getOpenBookGui());
     }
 
     static IVariable getStacks(SizedIngredient ingr, HolderLookup.Provider lookup) {
-        return IVariable.wrapList(Arrays.stream(ingr.getItems()).map((ItemStack object) -> IVariable.from(object, lookup)).toList(), lookup);
+        return getStacks(ingr.ingredient(), ingr.count(), lookup);
     }
 
     static IVariable getStacks(Ingredient ingr, HolderLookup.Provider lookup) {
-        return IVariable.wrapList(Arrays.stream(ingr.getItems()).map((ItemStack object) -> IVariable.from(object, lookup)).toList(), lookup);
+        return getStacks(ingr, 1, lookup);
     }
 
     static IVariable getStacks(List<ItemStack> stacks, HolderLookup.Provider lookup) {
-        return IVariable.wrapList(stacks.stream().map((ItemStack object) -> IVariable.from(object, lookup)).toList(), lookup);
+        return IVariable.wrapList(stacks.stream().map(stack -> IVariable.from(stack, lookup)).toList(), lookup);
+    }
+
+    private static IVariable getStacks(Ingredient ingr, int count, HolderLookup.Provider lookup) {
+        return IVariable.wrapList(ingr.getValues().stream()
+                .map(h -> IVariable.from(new ItemStack(h, count), lookup))
+                .toList(), lookup);
     }
 
     public static IVariable getFluidStacks(SizedFluidIngredient ingr, HolderLookup.Provider lookup) {
-        return IVariable.wrapList(Arrays.stream(ingr.getFluids()).map((FluidStack object) -> IVariable.from(object, lookup)).toList(), lookup);
+        return IVariable.wrapList(ingr.ingredient().fluids().stream()
+                .map(fluid -> IVariable.from(new FluidStack(fluid, ingr.amount()), lookup)).toList(), lookup);
     }
 }
