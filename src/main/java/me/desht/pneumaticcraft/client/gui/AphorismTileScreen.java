@@ -310,15 +310,8 @@ public class AphorismTileScreen extends Screen {
     public boolean charTyped(CharacterEvent event) {
         char ch = (char) event.codepoint();
         if (StringUtil.isAllowedChatCharacter(ch)) {
-            if (Minecraft.getInstance().hasAltDown()) {
-                if (ch >= 'a' && ch <= 'f' || ch >= 'l' && ch <= 'o' || ch == 'r' || ch >= '0' && ch <= '9') {
-                    textLines[cursorY] = textLines[cursorY].substring(0, cursorX) + "§" + ch + textLines[cursorY].substring(cursorX);
-                    cursorX += 2;
-                }
-            } else {
-                textLines[cursorY] = textLines[cursorY].substring(0, cursorX) + ch + textLines[cursorY].substring(cursorX);
-                cursorX++;
-            }
+            textLines[cursorY] = textLines[cursorY].substring(0, cursorX) + ch + textLines[cursorY].substring(cursorX);
+            cursorX++;
             blockEntity.setTextLines(textLines);
         }
         return super.charTyped(event);
