@@ -125,7 +125,7 @@ public class ProgrammerWidgetAreaRenderer {
                         addMessages(tooltip, widgetWarnings.get(idx), "pneumaticcraft.gui.programmer.warnings", ChatFormatting.YELLOW);
                     addAdditionalInfoToTooltip(progWidget, tooltip);
                     if (!tooltip.isEmpty()) {
-                        graphics.setTooltipForNextFrame(font, GuiUtils.wrapTextComponentList(tooltip, areaWidth * 2 / 3, font), x - guiLeft, y - guiTop);
+                        graphics.setTooltipForNextFrame(font, GuiUtils.wrapTextComponentList(tooltip, areaWidth * 2 / 3, font), x, y);
                     }
                 }
             }
