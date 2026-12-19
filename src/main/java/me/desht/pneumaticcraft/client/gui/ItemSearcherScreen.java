@@ -125,7 +125,7 @@ public class ItemSearcherScreen extends AbstractContainerScreen<ItemSearcherMenu
         searchField.setMaxLength(15);
         searchField.setBordered(true);
         searchField.setVisible(true);
-        searchField.setTextColor(0xFFFFFF);
+        searchField.setTextColor(0xFFFFFFFF);
         searchField.setResponder(s -> textFieldResponder());
         addRenderableWidget(searchField);
         setFocused(searchField);
