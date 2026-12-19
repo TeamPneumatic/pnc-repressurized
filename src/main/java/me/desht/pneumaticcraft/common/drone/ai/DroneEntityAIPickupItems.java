@@ -70,7 +70,7 @@ public class DroneEntityAIPickupItems extends Goal {
             ItemStack stack = ((ItemEntity) ent).getItem();
             if (itemPickupWidget.isItemValidForFilters(stack)) {
                 if (IOHelper.insert(drone.getInv(), stack, true).isEmpty()) {
-                    return tryMoveToItem(ent);
+                    if (tryMoveToItem(ent)) return true;
                 } else {
                     drone.getDebugger().addEntry("pneumaticcraft.gui.progWidget.inventoryImport.debug.filledToMax");
                 }
