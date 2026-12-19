@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui.widget;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Either;
@@ -682,7 +683,7 @@ public class WidgetAnimatedStat extends AbstractWidget implements IGuiAnimatedSt
         if (isHovered()) {
             int keyCode = event.key();
             for (AbstractWidget widget : subWidgets) {
-                if (widget.keyPressed(event) || (widget instanceof EditBox && widget.isFocused()) && keyCode != GLFW.GLFW_KEY_ESCAPE) {
+                if (widget.keyPressed(event) || (widget instanceof EditBox && widget.isFocused()) && keyCode != InputConstants.KEY_ESCAPE) {
                     return true;
                 }
             }

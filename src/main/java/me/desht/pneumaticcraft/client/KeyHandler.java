@@ -61,17 +61,17 @@ public enum KeyHandler {
         registerKeyListener(HUDHandler.getInstance());
 
         keybindOpenOptions = addKnownMapping(new KeyMapping(KeyHandler.DESCRIPTION_ARMOR_OPTIONS, KeyConflictContext.IN_GAME,
-                KeyModifier.NONE, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_U, PNCKeyCategories.MAIN));
+                KeyModifier.NONE, InputConstants.Type.KEYSYM, InputConstants.KEY_U, PNCKeyCategories.MAIN));
         keybindHack = addKnownMapping(new KeyMapping(KeyHandler.DESCRIPTION_HELMET_HACK, KeyConflictContext.IN_GAME,
-                KeyModifier.NONE, InputConstants.Type.KEYSYM,  GLFW.GLFW_KEY_H, PNCKeyCategories.MAIN));
+                KeyModifier.NONE, InputConstants.Type.KEYSYM,  InputConstants.KEY_H, PNCKeyCategories.MAIN));
         keybindDebuggingDrone = addKnownMapping(new KeyMapping(KeyHandler.DESCRIPTION_HELMET_DEBUGGING_DRONE, KeyConflictContext.IN_GAME,
-                KeyModifier.NONE, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Y, PNCKeyCategories.MAIN));
+                KeyModifier.NONE, InputConstants.Type.KEYSYM, InputConstants.KEY_Y, PNCKeyCategories.MAIN));
         keybindKick = addKnownMapping(new KeyMapping(KeyHandler.DESCRIPTION_BOOTS_KICK, KeyConflictContext.IN_GAME,
-                KeyModifier.CONTROL, InputConstants.Type.KEYSYM,  GLFW.GLFW_KEY_X, PNCKeyCategories.MAIN));
+                KeyModifier.CONTROL, InputConstants.Type.KEYSYM,  InputConstants.KEY_X, PNCKeyCategories.MAIN));
         keybindLauncher = addKnownMapping(new KeyMapping(KeyHandler.DESCRIPTION_LAUNCHER, KeyConflictContext.IN_GAME,
-                KeyModifier.CONTROL, InputConstants.Type.KEYSYM,  GLFW.GLFW_KEY_C, PNCKeyCategories.MAIN));
+                KeyModifier.CONTROL, InputConstants.Type.KEYSYM,  InputConstants.KEY_C, PNCKeyCategories.MAIN));
         keybindJetBoots = addKnownMapping(new KeyMapping(KeyHandler.DESCRIPTION_JET_BOOTS, KeyConflictContext.IN_GAME,
-                KeyModifier.NONE, InputConstants.Type.KEYSYM,  GLFW.GLFW_KEY_SPACE, PNCKeyCategories.MAIN));
+                KeyModifier.NONE, InputConstants.Type.KEYSYM,  InputConstants.KEY_SPACE, PNCKeyCategories.MAIN));
     }
 
     private KeyMapping addKnownMapping(KeyMapping key) {

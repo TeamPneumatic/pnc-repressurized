@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui.tubemodule;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetButtonExtended;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetLabel;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetTextField;
@@ -114,7 +115,7 @@ public class AirGrateModuleScreen extends AbstractTubeModuleScreen<AirGrateModul
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
-        if (ClientUtils.isKeyDown(GLFW.GLFW_KEY_F1) && module.isUpgraded()) {
+        if (ClientUtils.isKeyDown(InputConstants.KEY_F1) && module.isUpgraded()) {
             GuiUtils.showPopupHelpScreen(graphics, this, font,
                     GuiUtils.xlateAndSplit("pneumaticcraft.gui.entityFilter.helpText"));
         }

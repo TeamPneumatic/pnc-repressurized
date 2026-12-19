@@ -18,6 +18,7 @@
 package me.desht.pneumaticcraft.client.gui;
 
 import com.mojang.authlib.GameProfile;
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.api.misc.Symbols;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetAnimatedStat;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetButtonExtended;
@@ -172,7 +173,7 @@ public class SecurityStationInventoryScreen extends AbstractPneumaticCraftContai
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == GLFW.GLFW_KEY_ENTER && sharedUserTextField.isFocused() && !sharedUserTextField.getValue().isEmpty()) {
+        if (keyCode == InputConstants.KEY_RETURN && sharedUserTextField.isFocused() && !sharedUserTextField.getValue().isEmpty()) {
             NetworkHandler.sendToServer(new PacketGuiButton("add:" + sharedUserTextField.getValue()));
             sharedUserTextField.setValue("");
             return true;

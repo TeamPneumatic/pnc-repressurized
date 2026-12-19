@@ -164,8 +164,8 @@ public enum ClientArmorRegistry implements IClientArmorRegistry {
         id2HandlerMap.values().forEach(clientHandler -> {
             clientHandler.getSubKeybinds().forEach(rl -> registerKeyBinding(rl,
                     new KeyMapping(IArmorUpgradeHandler.getStringKey(rl),
-                            KeyConflictContext.IN_GAME, KeyModifier.NONE, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN,
-                            clientHandler.getSubKeybindCategory())
+                            KeyConflictContext.IN_GAME, KeyModifier.NONE, InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(),
+                        clientHandler.getSubKeybindCategory())
             ));
         });
     }

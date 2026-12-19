@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui.tubemodule;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetButtonExtended;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetCheckBox;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetTextFieldNumber;
@@ -113,7 +114,7 @@ public class SimplePressureGaugeModuleScreen extends AbstractTubeModuleScreen<Ab
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == GLFW.GLFW_KEY_ENTER && thresholdField.isFocused()) {
+        if (keyCode == InputConstants.KEY_RETURN && thresholdField.isFocused()) {
             removed();
             return true;
         } else {

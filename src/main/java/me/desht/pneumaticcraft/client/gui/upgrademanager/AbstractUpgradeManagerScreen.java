@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui.upgrademanager;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import me.desht.pneumaticcraft.api.PNCCapabilities;
 import me.desht.pneumaticcraft.api.PneumaticRegistry;
@@ -144,7 +145,7 @@ public abstract class AbstractUpgradeManagerScreen extends AbstractPneumaticCraf
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             guiBackButton.onPress(event);
             return true;
         } else {

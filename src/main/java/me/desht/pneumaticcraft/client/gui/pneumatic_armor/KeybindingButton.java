@@ -87,7 +87,7 @@ public class KeybindingButton extends WidgetButtonExtended implements IKeybindin
     @Override
     public boolean receiveKey(InputConstants.Type type, int keyCode) {
         if (bindingMode) {
-            if (type == InputConstants.Type.KEYSYM && keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            if (type == InputConstants.Type.KEYSYM && keyCode == InputConstants.KEY_ESCAPE) {
                 keyBinding.setKeyModifierAndCode(KeyModifier.NONE, InputConstants.UNKNOWN);
                 keyBinding.setKey(InputConstants.UNKNOWN);
                 Minecraft.getInstance().options.save();

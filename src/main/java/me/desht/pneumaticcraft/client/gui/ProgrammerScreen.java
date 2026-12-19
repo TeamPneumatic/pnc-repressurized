@@ -18,6 +18,7 @@
 package me.desht.pneumaticcraft.client.gui;
 
 import com.google.gson.JsonElement;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
 import me.desht.pneumaticcraft.api.drone.IProgWidget;
@@ -68,7 +69,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix3x2fStack;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -580,27 +580,27 @@ public class ProgrammerScreen extends AbstractPneumaticCraftContainerScreen<Prog
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) return super.keyPressed(event);
+        if (keyCode == InputConstants.KEY_ESCAPE) return super.keyPressed(event);
 
         if (nameField.isFocused()) {
             return nameField.keyPressed(event);
-        } else if (filterField.isFocused() && keyCode != GLFW.GLFW_KEY_TAB) {
+        } else if (filterField.isFocused() && keyCode != InputConstants.KEY_TAB && showingAllWidgets) {
             return filterField.keyPressed(event);
         }
 
         return switch (keyCode) {
-            case GLFW.GLFW_KEY_I -> showWidgetDocs();
-            case GLFW.GLFW_KEY_R -> {
+            case InputConstants.KEY_I -> showWidgetDocs();
+            case InputConstants.KEY_R -> {
                 if (exportButton.isHoveredOrFocused()) {
                     NetworkHandler.sendToServer(new PacketGuiButton("program_when"));
                 }
                 yield true;
             }
-            case GLFW.GLFW_KEY_TAB -> {
+            case InputConstants.KEY_TAB -> {
                 toggleShowWidgets();
                 yield true;
             }
-            case GLFW.GLFW_KEY_DELETE -> {
+            case InputConstants.KEY_DELETE -> {
                 if (ClientUtils.hasShiftDown()) {
                     clear();
                 } else {
@@ -613,23 +613,23 @@ public class ProgrammerScreen extends AbstractPneumaticCraftContainerScreen<Prog
                 }
                 yield true;
             }
-            case GLFW.GLFW_KEY_Z -> {
+            case InputConstants.KEY_Z -> {
                 NetworkHandler.sendToServer(new PacketGuiButton("undo"));
                 yield true;
             }
-            case GLFW.GLFW_KEY_Y -> {
+            case InputConstants.KEY_Y -> {
                 NetworkHandler.sendToServer(new PacketGuiButton("redo"));
                 yield true;
             }
-            case GLFW.GLFW_KEY_HOME -> {
+            case InputConstants.KEY_HOME -> {
                 gotoStart();
                 yield true;
             }
-            case GLFW.GLFW_KEY_END -> {
+            case InputConstants.KEY_END -> {
                 gotoLatest();
                 yield true;
             }
-            case GLFW.GLFW_KEY_P -> {
+            case InputConstants.KEY_P -> {
                 pastebin();
                 yield true;
             }

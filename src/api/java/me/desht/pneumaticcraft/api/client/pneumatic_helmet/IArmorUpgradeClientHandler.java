@@ -181,7 +181,7 @@ public interface IArmorUpgradeClientHandler<T extends IArmorUpgradeHandler<?>> {
         return isToggleable() ?
                 Optional.of(new KeyMapping(IArmorUpgradeHandler.getStringKey(getID()),
                         KeyConflictContext.IN_GAME, KeyModifier.NONE,
-                        InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, getKeybindCategory())) :
+                        InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), getKeybindCategory())) :
                 Optional.empty();
     }
 

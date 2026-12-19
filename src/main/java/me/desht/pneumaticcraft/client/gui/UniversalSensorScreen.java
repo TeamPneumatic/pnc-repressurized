@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.api.misc.RangedInt;
 import me.desht.pneumaticcraft.api.universal_sensor.ISensorSetting;
 import me.desht.pneumaticcraft.api.upgrade.PNCUpgrade;
@@ -147,7 +148,7 @@ public class UniversalSensorScreen extends AbstractPneumaticCraftContainerScreen
         }
 
         if (sensor != null && !sensor.getHelpText().isEmpty()) {
-            if (ClientUtils.isKeyDown(GLFW.GLFW_KEY_F1)) {
+            if (ClientUtils.isKeyDown(InputConstants.KEY_F1)) {
                 GuiUtils.showPopupHelpScreen(graphics, this, font, GuiUtils.xlateAndSplit("pneumaticcraft.gui.entityFilter.helpText"));
             } else if (!sensor.getHelpPromptText().isEmpty()) {
                 Component str = Component.translatable(sensor.getHelpPromptText());
@@ -159,7 +160,7 @@ public class UniversalSensorScreen extends AbstractPneumaticCraftContainerScreen
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             ClientUtils.getClientPlayer().closeContainer();
         }
 

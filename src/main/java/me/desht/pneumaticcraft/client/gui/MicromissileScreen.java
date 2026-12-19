@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.*;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetButtonExtended;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetLabel;
@@ -152,7 +153,7 @@ public class MicromissileScreen extends AbstractPneumaticCraftScreen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
         super.extractRenderState(graphics, x, y, partialTicks);
 
-        if (ClientUtils.isKeyDown(GLFW.GLFW_KEY_F1)) {
+        if (ClientUtils.isKeyDown(InputConstants.KEY_F1)) {
             GuiUtils.showPopupHelpScreen(graphics, this, font,
                     GuiUtils.xlateAndSplit("pneumaticcraft.gui.entityFilter.helpText"));
         } else if (textField.isHoveredOrFocused()) {

@@ -269,7 +269,7 @@ public class WidgetKeybindCheckBox extends WidgetCheckBox {
             l.add(xlate("pneumaticcraft.gui.keybindBoundKey", ClientUtils.translateKeyBind(keyBinding)).withStyle(ChatFormatting.GOLD));
             if (!isListeningForBinding) {
                 l.add(xlate("pneumaticcraft.gui.keybindRightClickToSet").withStyle(ChatFormatting.GRAY));
-                if (keyBinding.getKey().getValue() != GLFW.GLFW_KEY_UNKNOWN) {
+                if (keyBinding.getKey().getValue() != InputConstants.UNKNOWN.getValue()) {
                     l.add(xlate("pneumaticcraft.gui.keybindShiftRightClickToClear").withStyle(ChatFormatting.GRAY));
                 }
             }

@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui.pneumatic_armor.options;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.api.client.pneumatic_helmet.IGuiScreen;
 import me.desht.pneumaticcraft.api.client.pneumatic_helmet.IOptionPage;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetButtonExtended;
@@ -79,7 +80,7 @@ public class EntityTrackOptions extends IOptionPage.SimpleOptionPage<EntityTrack
     public void renderPost(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
         Font font = getGuiScreen().getFontRenderer();
         graphics.text(font, I18n.get("pneumaticcraft.gui.entityFilter"), 35, textField.getY() - font.lineHeight - 2, 0xFFFFFFFF, false);
-        if (ClientUtils.isKeyDown(GLFW.GLFW_KEY_F1)) {
+        if (ClientUtils.isKeyDown(InputConstants.KEY_F1)) {
             GuiUtils.showPopupHelpScreen(graphics, getGuiScreen().getScreen(), font,
                     GuiUtils.xlateAndSplit("pneumaticcraft.gui.entityFilter.helpText"));
         }

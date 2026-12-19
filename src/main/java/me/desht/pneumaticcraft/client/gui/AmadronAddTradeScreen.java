@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.api.crafting.AmadronTradeResource;
 import me.desht.pneumaticcraft.api.item.IPositionProvider;
 import me.desht.pneumaticcraft.client.gui.semiblock.LogisticsLiquidFilterScreen;
@@ -176,10 +177,10 @@ public class AmadronAddTradeScreen extends AbstractPneumaticCraftContainerScreen
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             removed();
             return true;
-        } else if (keyCode == GLFW.GLFW_KEY_TAB) {
+        } else if (keyCode == InputConstants.KEY_TAB) {
             WidgetTextFieldNumber amountIn = amountFields[INPUT_SLOT];
             WidgetTextFieldNumber amountOut = amountFields[OUTPUT_SLOT];
             if (amountIn.isFocused()) {

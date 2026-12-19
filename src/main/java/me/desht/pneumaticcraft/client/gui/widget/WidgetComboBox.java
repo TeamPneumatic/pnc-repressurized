@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui.widget;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.api.misc.ITranslatableEnum;
 import me.desht.pneumaticcraft.api.misc.Symbols;
 import net.minecraft.client.gui.Font;
@@ -166,7 +167,7 @@ public class WidgetComboBox extends WidgetTextField implements IDrawAfterRender 
         int keyCode = event.key();
         if (fixedOptions) return false;
 
-        if (enabled && expanded && keyCode == GLFW.GLFW_KEY_TAB) { // Tab completion
+        if (enabled && expanded && keyCode == InputConstants.KEY_TAB) { // Tab completion
             List<String> applicableElements = getApplicableElements();
             if (!applicableElements.isEmpty()) {
                 setValue(applicableElements.getFirst());

@@ -18,6 +18,7 @@
 package me.desht.pneumaticcraft.client.gui;
 
 import com.google.common.collect.ImmutableList;
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.api.client.IGuiAnimatedStat;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetAnimatedStat;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetButtonExtended;
@@ -315,8 +316,8 @@ public class SmartChestScreen extends AbstractPneumaticCraftContainerScreen<Smar
             ItemStack stack = te.getFilter(s.index);
             if (!stack.isEmpty()) {
                 int newCount = switch (keyCode) {
-                    case GLFW.GLFW_KEY_UP -> Minecraft.getInstance().hasShiftDown() ? stack.getCount() * 2 : stack.getCount() + 1;
-                    case GLFW.GLFW_KEY_DOWN -> Minecraft.getInstance().hasShiftDown() ? stack.getCount() / 2 : stack.getCount() - 1;
+                    case InputConstants.KEY_UP -> Minecraft.getInstance().hasShiftDown() ? stack.getCount() * 2 : stack.getCount() + 1;
+                    case InputConstants.KEY_DOWN -> Minecraft.getInstance().hasShiftDown() ? stack.getCount() / 2 : stack.getCount() - 1;
                     default -> stack.getCount();
                 };
                 newCount = Mth.clamp(newCount, 1, stack.getMaxStackSize());

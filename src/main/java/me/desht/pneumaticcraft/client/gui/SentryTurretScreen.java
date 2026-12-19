@@ -17,6 +17,7 @@
 
 package me.desht.pneumaticcraft.client.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetButtonExtended;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetLabel;
 import me.desht.pneumaticcraft.client.gui.widget.WidgetTextField;
@@ -103,7 +104,7 @@ public class SentryTurretScreen extends AbstractPneumaticCraftContainerScreen<Se
         super.extractLabels(graphics, x, y);
 
         graphics.text(font, xlate("pneumaticcraft.gui.sentryTurret.ammo"), 80, 28, 0xFF404040, false);
-        if (ClientUtils.isKeyDown(GLFW.GLFW_KEY_F1)) {
+        if (ClientUtils.isKeyDown(InputConstants.KEY_F1)) {
             GuiUtils.showPopupHelpScreen(graphics, this, font,
                     GuiUtils.xlateAndSplit("pneumaticcraft.gui.entityFilter.helpText"));
         } else if (y >= topPos + 72 && y <= topPos + 84) {
@@ -116,7 +117,7 @@ public class SentryTurretScreen extends AbstractPneumaticCraftContainerScreen<Se
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             minecraft.player.closeContainer();
         }
 
