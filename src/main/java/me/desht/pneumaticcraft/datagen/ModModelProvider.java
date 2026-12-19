@@ -35,6 +35,7 @@ import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelInstance;
+import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -53,12 +54,7 @@ import net.neoforged.neoforge.client.model.item.DynamicFluidContainerModel;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.UncheckedIOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -132,6 +128,9 @@ public class ModModelProvider extends ModelProvider {
                 output.accept(item, model(item, RL("item/" + holder.getId().getPath())));
             }
         }
+
+        // the patchouli manual: not a pneumaticcraft item, but needs a client item file generated for it
+        output.register(RL("manual"), new ClientItem(ItemModelUtils.plainModel(RL("item/manual")), ClientItem.Properties.DEFAULT));
     }
 
     private void fluidTank(ItemModelOutput output, ItemLike item, String modelName) {
