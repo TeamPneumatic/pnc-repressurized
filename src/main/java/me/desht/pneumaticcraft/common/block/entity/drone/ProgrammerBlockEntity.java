@@ -106,10 +106,12 @@ public class ProgrammerBlockEntity extends AbstractTickingBlockEntity implements
         inventory.deserialize(input.childOrEmpty("Items"));
         displayedStack = inventory.getStackInSlot(0);
         programOnInsert = input.getBooleanOr("ProgramOnInsert", false);
+        history.clear();
         input.listOrEmpty("history", ExtraCodecs.NBT).forEach(history::add);
         if (history.isEmpty()) {
             history.add(new ListTag());
         }
+        historyIndex = history.size() - 1;
         setProgWidgets(ProgWidgetUtils.readWidgets(input, IProgrammable.NBT_WIDGETS));
     }
 

@@ -289,12 +289,13 @@ public class ModCommands {
             posOrItem.ifLeft(pos -> {
                 GlobalVariableHelper.getInstance().setPos(id, v, pos);
                 source.sendSuccess(() -> xlate("pneumaticcraft.command.globalVariable.output", v, PneumaticCraftUtils.posToString(pos)), true);
-            }).ifRight(item -> {
-                ItemStack stack = new ItemStack(item.item());
+            });
+            if (posOrItem.right().isPresent()) {
+                ItemStack stack = posOrItem.right().get().createItemStack(1);
                 GlobalVariableHelper.getInstance().setStack(id, v, stack);
                 Identifier itemId = PneumaticCraftUtils.getRegistryName(stack.getItem()).orElse(UNKNOWN_ITEM);
                 source.sendSuccess(() -> xlate("pneumaticcraft.command.globalVariable.output", v, itemId.toString()), true);
-            });
+            }
         } catch (CommandSyntaxException e) {
             source.sendFailure(xlate("pneumaticcraft.command.globalVariable.contextError"));
         }
