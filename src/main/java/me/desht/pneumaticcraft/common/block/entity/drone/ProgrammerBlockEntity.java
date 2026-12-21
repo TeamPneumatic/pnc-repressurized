@@ -105,6 +105,7 @@ public class ProgrammerBlockEntity extends AbstractTickingBlockEntity implements
         inventory.deserializeNBT(provider, tag.getCompound("Items"));
         displayedStack = inventory.getStackInSlot(0);
         programOnInsert = tag.getBoolean("ProgramOnInsert");
+        history.clear();
         history.addAll(tag.getList("history", Tag.TAG_LIST));
         if (history.isEmpty()) {
             history.add(new ListTag());
