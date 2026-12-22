@@ -19,6 +19,7 @@ package me.desht.pneumaticcraft.common.thirdparty;
 
 import me.desht.pneumaticcraft.common.config.subconfig.ThirdPartyConfig;
 import me.desht.pneumaticcraft.common.thirdparty.cofhcore.CoFHCore;
+import me.desht.pneumaticcraft.common.thirdparty.computercraft.ComputerCraft;
 import me.desht.pneumaticcraft.common.thirdparty.curios.Curios;
 import me.desht.pneumaticcraft.common.thirdparty.patchouli.Patchouli;
 import me.desht.pneumaticcraft.common.thirdparty.theoneprobe.TheOneProbe;
@@ -58,8 +59,7 @@ public enum ThirdPartyManager {
     private void discoverMods() {
         Map<String, Supplier<? extends IThirdParty>> thirdPartyClasses = new HashMap<>();
         try {
-            // TODO 26.1 integration
-//          thirdPartyClasses.put(ModIds.COMPUTERCRAFT, ComputerCraft::new);
+            thirdPartyClasses.put(ModIds.COMPUTERCRAFT, ComputerCraft::new);
             thirdPartyClasses.put(ModIds.WAILA, () -> IMPLICIT_INIT);
             thirdPartyClasses.put(ModIds.TOP, TheOneProbe::new);
             // TODO 26.1 integration
