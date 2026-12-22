@@ -1458,6 +1458,7 @@ public class DroneEntity extends AbstractDroneEntity implements
         return server != null ? server.getPlayerList().getPlayer(ownerUUID) : null;
     }
 
+    @Override
     public void setStandby(boolean standby, boolean allowPickup) {
         this.standby = standby;
         this.allowStandbyPickup = allowPickup;
@@ -1589,6 +1590,7 @@ public class DroneEntity extends AbstractDroneEntity implements
     @Override
     public void overload(String msgKey, Object... params) {
         if (level() instanceof ServerLevel serverLevel) {
+            kill(serverLevel);
             kill(serverLevel);
         }
         Player owner = getOwner();

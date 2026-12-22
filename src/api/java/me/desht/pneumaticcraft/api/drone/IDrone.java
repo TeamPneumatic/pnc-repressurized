@@ -304,4 +304,6 @@ public interface IDrone {
                 Component.translatable(label.substring(1)).withStyle(ChatFormatting.ITALIC) :
                 Component.literal(label);
     }
+
+    void setStandby(boolean standby, boolean allowItemPickup);
 }

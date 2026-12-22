@@ -113,7 +113,6 @@ public class ProgrammableControllerBlockEntity extends AbstractAirHandlingBlockE
     public static final Set<Identifier> BLACKLISTED_WIDGETS = ImmutableSet.of(
             RL("entity_attack"),
             RL("drone_condition_entity"),
-            RL("standby"),
             RL("teleport"),
             RL("entity_export"),
             RL("entity_import")
@@ -763,7 +762,7 @@ public class ProgrammableControllerBlockEntity extends AbstractAirHandlingBlockE
                     .map(h -> IOHelper.insert(h, stack, false).isEmpty())
                     .orElse(false);
             if (!inserted) PneumaticCraftUtils.dropItemOnGround(stack, level, worldPosition.above());
-            nonNullLevel().playSound(null, worldPosition, ModSounds.DRONE_DEATH.get(), SoundSource.BLOCKS, 1f, 1f);
+            nonNullLevel().playSound(null, worldPosition, ModSounds.DRONE_DEATH.get(), SoundSource.BLOCKS, 0.2f, 1f);
         }
         NetworkHandler.sendToAllTracking(new PacketSpawnParticle(ParticleTypes.SMOKE,
                 new Vector3f(getBlockPos().getX() - 0.5f, getBlockPos().getY() + 1, getBlockPos().getZ() - 0.5f),
@@ -862,6 +861,11 @@ public class ProgrammableControllerBlockEntity extends AbstractAirHandlingBlockE
     @Override
     public boolean isDroneStillValid() {
         return !remove;
+    }
+
+    @Override
+    public void setStandby(boolean standby, boolean allowItemPickup) {
+        // no-op
     }
 
     public boolean chunkloadSelf() {

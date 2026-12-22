@@ -17,7 +17,6 @@
 
 package me.desht.pneumaticcraft.common.thirdparty.computer_common;
 
-import me.desht.pneumaticcraft.api.PNCCapabilities;
 import me.desht.pneumaticcraft.api.PneumaticRegistry;
 import me.desht.pneumaticcraft.api.drone.IProgWidget;
 import me.desht.pneumaticcraft.api.drone.ProgWidgetType;
@@ -180,7 +179,6 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             @Override
             public Object[] call(Object[] args) {
                 requireNoArgs(args);
-                //noinspection ResultOfMethodCallIgnored
                 validateAndGetDrone();
                 setDrone(null); // disconnect
                 return null;

@@ -23,7 +23,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.desht.pneumaticcraft.api.drone.IDrone;
 import me.desht.pneumaticcraft.api.drone.IProgWidget;
 import me.desht.pneumaticcraft.api.drone.ProgWidgetType;
-import me.desht.pneumaticcraft.common.entity.drone.DroneEntity;
 import me.desht.pneumaticcraft.common.registry.ModProgWidgetTypes;
 import me.desht.pneumaticcraft.lib.Textures;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -98,7 +97,7 @@ public class ProgWidgetStandby extends ProgWidget implements IStandbyWidget {
 
     @Override
     public Goal getWidgetAI(IDrone drone, IProgWidget widget) {
-        return new DroneAIStandby((DroneEntity) drone, (ProgWidget) widget);
+        return new DroneAIStandby(drone, widget);
     }
 
     @Override
@@ -140,10 +139,10 @@ public class ProgWidgetStandby extends ProgWidget implements IStandbyWidget {
     }
 
     public static class DroneAIStandby extends Goal {
-        private final DroneEntity drone;
-        private final ProgWidget widget;
+        private final IDrone drone;
+        private final IProgWidget widget;
 
-        DroneAIStandby(DroneEntity drone, ProgWidget widget) {
+        DroneAIStandby(IDrone drone, IProgWidget widget) {
             this.drone = drone;
             this.widget = widget;
         }
