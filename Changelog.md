@@ -8,8 +8,18 @@ Changes are in reverse chronological order; newest changes at the top.
 
 ## [8.2.25]
 
+### Changed
+* Updated `fr_fr` translation - thanks @programgames
+* Updated `pt_br` translation - thanks @PrincessStellar
+
 ### Fixed
+* Fixed middle-click not working to lock ammo slots in Minigun GUI
+* Fixed Chestplate Launcher upgrade not functioning
 * Fixed `IClientRegistry#drawPressureGauge` drawing a gauge with an invisible needle (thanks @Loulouw)
+* Fixed an issue causing semiblock references to get dropped (when reloading chunks that previously unloaded) in SSP instances
+* Fixed a memory leak in clientside Programmer block entity causing history to grow on NBT reload - thanks @Rainy1127
+* Fixed `/pncr global_var set` command losing item component data - thanks @Rainy1127
+* Fixed some client->server packet validation issues
 
 ## [8.2.24]
 
