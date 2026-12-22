@@ -26,12 +26,14 @@ import me.desht.pneumaticcraft.api.upgrade.IUpgradeRegistry;
 import me.desht.pneumaticcraft.api.upgrade.PNCUpgrade;
 import me.desht.pneumaticcraft.common.block.entity.AbstractTickingBlockEntity;
 import me.desht.pneumaticcraft.common.block.entity.ILuaMethodProvider;
+import me.desht.pneumaticcraft.common.drone.IDroneBase;
 import me.desht.pneumaticcraft.common.drone.ai.DroneAIManager.WrappedGoal;
 import me.desht.pneumaticcraft.common.drone.progwidgets.IBlockOrdered.Ordering;
 import me.desht.pneumaticcraft.common.drone.progwidgets.IBlockRightClicker;
 import me.desht.pneumaticcraft.common.drone.progwidgets.ICondition;
 import me.desht.pneumaticcraft.common.drone.progwidgets.ProgWidget;
 import me.desht.pneumaticcraft.common.entity.drone.DroneEntity;
+import me.desht.pneumaticcraft.common.network.DronePacket;
 import me.desht.pneumaticcraft.common.network.NetworkHandler;
 import me.desht.pneumaticcraft.common.network.PacketShowArea;
 import me.desht.pneumaticcraft.common.network.PacketSpawnRing;
@@ -53,6 +55,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.apache.commons.lang3.Validate;
@@ -60,6 +63,7 @@ import org.apache.commons.lang3.Validate;
 import javax.annotation.Nullable;
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.function.Consumer;
 
 import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
 
@@ -68,13 +72,14 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
 
     private final LuaMethodRegistry luaMethodRegistry = new LuaMethodRegistry(this);
 
-    private DroneEntity drone;
+    // either a drone entity or a programmable controller
+    private IDroneBase drone;
     public float rotationYaw;
     public float rotationPitch = (float) Math.toRadians(-42);
     private final ConcurrentLinkedQueue<Integer> ringSendQueue = new ConcurrentLinkedQueue<>();
     private int ringSendCooldown;
     private IProgWidget curAction;
-    private int droneId; // track drone ID client-side
+    private DronePacket.DroneTarget droneTarget = DronePacket.DroneTarget.none(); // track connected drone client-side
 
     public DroneInterfaceBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.DRONE_INTERFACE.get(), pos, state);
@@ -84,12 +89,13 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
     public void tickClient() {
         super.tickClient();
 
-        drone = nonNullLevel().getEntity(droneId) instanceof DroneEntity eDrone ? eDrone : null;
+        drone = droneTarget.getDrone(nonNullLevel());
 
         if (drone != null) {
-            double dx = drone.getX() - (getBlockPos().getX() + 0.5);
-            double dy = drone.getY() - (getBlockPos().getY() + 0.5);
-            double dz = drone.getZ() - (getBlockPos().getZ() + 0.5);
+            Vec3 pos = drone.getDronePos();
+            double dx = pos.x - (getBlockPos().getX() + 0.5);
+            double dy = pos.y - (getBlockPos().getY() + 0.5);
+            double dz = pos.z - (getBlockPos().getZ() + 0.5);
             double f3 = Math.sqrt(dx * dx + dz * dz);
             rotationYaw = (float) -Math.atan2(dx, dz);
             rotationPitch = (float) -Math.atan2(dy, f3);
@@ -100,7 +106,7 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
     public void tickServer() {
         super.tickServer();
 
-        if (drone != null && !drone.isAlive()) {
+        if (drone != null && (!drone.isDroneStillValid() || isAbandonedByController())) {
             setDrone(null);
         }
         if (drone != null) {
@@ -108,7 +114,7 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             if (!ringSendQueue.isEmpty() && ringSendCooldown <= 0) {
                 ringSendCooldown = ringSendQueue.size() > 10 ? 1 : 5;
                 Integer color = ringSendQueue.poll();
-                NetworkHandler.sendToAllTracking(PacketSpawnRing.create(getBlockPos(), drone, color), this);
+                NetworkHandler.sendToAllTracking(PacketSpawnRing.create(getBlockPos(), drone.getPacketTarget(), color), this);
             }
             if (!getBlockState().getValue(DroneInterfaceBlock.CONNECTED)) {
                 nonNullLevel().setBlockAndUpdate(worldPosition, getBlockState().setValue(DroneInterfaceBlock.CONNECTED, true));
@@ -130,22 +136,22 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
         CompoundTag tag = super.getUpdateTag(provider);
-        tag.putInt("drone",  drone != null ? drone.getId() : -1);
+        tag.store("drone", DronePacket.DroneTarget.CODEC, drone != null ? drone.getPacketTarget() : DronePacket.DroneTarget.none());
         return tag;
     }
 
     @Override
     public void handleUpdateTag(ValueInput input) {
         super.handleUpdateTag(input);
-        droneId = input.getIntOr("drone", 0);
+        droneTarget = input.read("drone", DronePacket.DroneTarget.CODEC).orElse(DronePacket.DroneTarget.none());
     }
 
     @Override
     public void onDataPacket(Connection net, ValueInput input) {
-        droneId = input.getIntOr("drone", 0);
+        droneTarget = input.read("drone", DronePacket.DroneTarget.CODEC).orElse(DronePacket.DroneTarget.none());
     }
 
-    private DroneEntity validateAndGetDrone() {
+    private IDroneBase validateAndGetDrone() {
         if (drone == null) throw new IllegalStateException("There's no connected Drone!");
         return drone;
     }
@@ -165,7 +171,7 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             public Object[] call(Object[] args) {
                 requireNoArgs(args);
                 return new Object[]{
-                        (double) validateAndGetDrone().getCapability(PNCCapabilities.AIR_HANDLER_ENTITY).getPressure()
+                        (double) validateAndGetDrone().getDronePressure()
                 };
             }
         });
@@ -186,10 +192,11 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             public Object[] call(Object[] args) {
                 requireNoArgs(args);
                 List<String> actions = new ArrayList<>();
-                DroneEntity drone = ModEntityTypes.DRONE.get().create(nonNullLevel(), EntitySpawnReason.TRIGGERED);
+                IDroneBase connected = validateAndGetDrone();
+                DroneEntity dummy = ModEntityTypes.DRONE.get().create(nonNullLevel(), EntitySpawnReason.TRIGGERED);
                 PNCRegistries.PROG_WIDGETS_REGISTRY.entrySet().forEach(entry -> {
                     IProgWidget widget = IProgWidget.create(entry.getValue());
-                    if (widget.canBeRunByComputers(drone, getWidget())) {
+                    if (connected.isProgramApplicable(entry.getValue()) && widget.canBeRunByComputers(dummy, getWidget())) {
                         actions.add(entry.getKey().identifier().toString());
                     }
                 });
@@ -201,8 +208,8 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             @Override
             public Object[] call(Object[] args) {
                 requireNoArgs(args);
-                DroneEntity d = validateAndGetDrone();
-                return new Double[]{d.getX(), d.getY(), d.getZ()};
+                Vec3 pos = validateAndGetDrone().getDronePos();
+                return new Double[]{pos.x, pos.y, pos.z};
             }
         });
 
@@ -210,8 +217,8 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             @Override
             public Object[] call(Object[] args) {
                 requireNoArgs(args);
-                DroneEntity d = validateAndGetDrone();
-                return new Object[]{Map.of("x", d.getX(), "y", d.getY(), "z", d.getZ())};
+                Vec3 pos = validateAndGetDrone().getDronePos();
+                return new Object[]{Map.of("x", pos.x, "y", pos.y, "z", pos.z)};
             }
         });
 
@@ -614,12 +621,14 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
                 IProgWidget widget = IProgWidget.create(type);
                 Validate.isTrue(widget.isAvailable(),
                         "Widget '" + id + "' is not available in this instance!");
+                Validate.isTrue(validateAndGetDrone().isProgramApplicable(type),
+                        "Widget '" + id + "' can't be used by this drone!");
                 Goal ai = widget.getWidgetAI(drone, getWidget());
                 Validate.isTrue(ai != null && widget.canBeRunByComputers(drone, getWidget()),
                         "Parsed action '" + widgetName + "' is not a runnable action!");
 
                 getAI().setAction(widget, ai);
-                getTargetAI().setAction(widget, widget.getWidgetTargetAI(drone, getWidget()));
+                withTargetAI(targetAI -> targetAI.setAction(widget, widget.getWidgetTargetAI(drone, getWidget())));
                 messageToDrone(widget.getColor());
                 curAction = widget;
 
@@ -647,7 +656,7 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             public Object[] call(Object[] args) {
                 requireNoArgs(args);
                 getAI().abortAction();
-                getTargetAI().abortAction();
+                withTargetAI(DroneAICC::abortAction);
                 messageToDrone(0xFFFFFFFF);
                 curAction = null;
                 return null;
@@ -666,7 +675,9 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             @Override
             public Object[] call(Object[] args) {
                 requireNoArgs(args);
-                validateAndGetDrone().setTarget(null);
+                if (validateAndGetDrone() instanceof DroneEntity entity) {
+                    entity.setTarget(null);
+                }
                 return null;
             }
         });
@@ -700,7 +711,7 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             @Override
             public Object[] call(Object[] args) {
                 requireArgs(args, new int[]{2,4}, "<string> var_name, true/false OR <string> var_name, <int> x, <int> y, <int> z");
-                DroneEntity d = validateAndGetDrone();
+                IDroneBase d = validateAndGetDrone();
                 String varName = (String) args[0];
                 int x = args[1] instanceof Double ? ((Double) args[1]).intValue() : (Boolean) args[1] ? 1 : 0;
                 int y = 0;
@@ -709,7 +720,7 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
                     y = ((Double) args[2]).intValue();
                     z = ((Double) args[3]).intValue();
                 }
-                d.setVariable(varName, new BlockPos(x, y, z));
+                d.getAIManager().setCoordinate(varName, new BlockPos(x, y, z));
                 messageToDrone(0xFFFFFFFF);
                 return null;
             }
@@ -720,7 +731,8 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             @Override
             public Object[] call(Object[] args) {
                 requireArgs(args, 1, "<string> var_name");
-                return validateAndGetDrone().getVariable((String) args[0]).map(var -> {
+                IDroneBase d = validateAndGetDrone();
+                return d.getAIManager().getCoordinate(d.getOwnerUUID(), (String) args[0]).map(var -> {
                     messageToDrone(0xFFFFFFFF);
                     return new Object[]{var.getX(), var.getY(), var.getZ()};
                 }).orElse(null);
@@ -762,7 +774,7 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
             @Override
             public Object[] call(Object[] args) {
                 requireNoArgs(args);
-                return new Object[]{validateAndGetDrone().getName().getString()};
+                return new Object[]{validateAndGetDrone().getDroneName().getString()};
             }
         });
 
@@ -818,14 +830,14 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
         return null;
     }
 
-    public void setDrone(DroneEntity drone) {
+    public void setDrone(IDroneBase drone) {
         this.drone = drone;
         ComputerEventManager.getInstance().sendEvents(this, drone != null ? "droneConnected" : "droneDisconnected");
         BlockState state = nonNullLevel().getBlockState(getBlockPos());
         nonNullLevel().sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_ALL);
     }
 
-    public DroneEntity getDrone() {
+    public IDroneBase getDrone() {
         return drone;
     }
 
@@ -834,21 +846,45 @@ public class DroneInterfaceBlockEntity extends AbstractTickingBlockEntity
     }
 
     private DroneAICC getAI() {
-        if (drone != null) {
-            for (WrappedGoal wrappedGoal : drone.getRunningTasks()) {
-                if (wrappedGoal.goal() instanceof DroneAICC) {
-                    return (DroneAICC) wrappedGoal.goal();
-                }
-            }
-        }
+        DroneAICC ai = findAI();
+        if (ai != null) return ai;
         // shouldn't get here under normal circumstances : drone is connected but somehow isn't running the CC piece
         setDrone(null);
         throw new IllegalStateException("There's no connected Drone!");
     }
 
+    @Nullable
+    private DroneAICC findAI() {
+        if (drone != null) {
+            for (WrappedGoal wrappedGoal : drone.getAIManager().getRunningTasks()) {
+                if (wrappedGoal.goal() instanceof DroneAICC ai && ai.isUsing(this)) {
+                    return ai;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * A programmable controller outlives its program, so changing the program can leave us connected to a controller
+     * which is no longer running a Computer Control piece for this interface.
+     */
+    private boolean isAbandonedByController() {
+        return !(drone instanceof DroneEntity) && findAI() == null;
+    }
+
+    /**
+     * Only drone entities have target AI; programmable controllers can't use any widget which needs it.
+     */
+    private void withTargetAI(Consumer<DroneAICC> consumer) {
+        if (drone instanceof DroneEntity) {
+            consumer.accept(getTargetAI());
+        }
+    }
+
     private DroneAICC getTargetAI() {
-        if (drone != null && drone.getRunningTargetAI() instanceof DroneAICC) {
-            return (DroneAICC) drone.getRunningTargetAI();
+        if (drone instanceof DroneEntity entity && entity.getRunningTargetAI() instanceof DroneAICC ai) {
+            return ai;
         } else {
             // shouldn't get here under normal circumstances : drone is connected but somehow isn't running the CC piece
             setDrone(null);

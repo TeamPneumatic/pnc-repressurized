@@ -111,7 +111,6 @@ public class ProgrammableControllerBlockEntity extends AbstractAirHandlingBlockE
     private static final int MAX_ENERGY = 100000;
 
     public static final Set<Identifier> BLACKLISTED_WIDGETS = ImmutableSet.of(
-            RL("computer_control"),
             RL("entity_attack"),
             RL("drone_condition_entity"),
             RL("standby"),
@@ -380,6 +379,20 @@ public class ProgrammableControllerBlockEntity extends AbstractAirHandlingBlockE
                     PneumaticCraftUtils.posToString(getBlockPos()), ownerID);
         }
         return ownerID;
+    }
+
+    @Override
+    public Component getOwnerName() {
+        getOwnerUUID(); // ensures the name is set too
+        return ownerName;
+    }
+
+    /**
+     * The client-side "minidrone" entity, which may be null (and is always null server-side)
+     */
+    @Nullable
+    public ProgrammableControllerEntity getMiniDrone() {
+        return drone;
     }
 
     @Override

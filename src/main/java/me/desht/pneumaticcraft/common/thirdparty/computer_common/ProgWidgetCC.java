@@ -25,6 +25,7 @@ import me.desht.pneumaticcraft.api.drone.IProgWidget;
 import me.desht.pneumaticcraft.api.drone.ProgWidgetType;
 import me.desht.pneumaticcraft.api.drone.area.EnumOldAreaType;
 import me.desht.pneumaticcraft.common.drone.progwidgets.*;
+import me.desht.pneumaticcraft.common.drone.IDroneBase;
 import me.desht.pneumaticcraft.common.entity.drone.DroneEntity;
 import me.desht.pneumaticcraft.common.recipes.VanillaRecipeCache;
 import me.desht.pneumaticcraft.common.registry.ModProgWidgetTypes;
@@ -141,12 +142,13 @@ public class ProgWidgetCC extends ProgWidgetInventoryBase implements IBlockOrder
 
     @Override
     public Goal getWidgetAI(IDrone drone, IProgWidget widget) {
-        return new DroneAICC((DroneEntity) drone, (ProgWidgetCC) widget, false);
+        return new DroneAICC(IDroneBase.asDroneBase(drone), (ProgWidgetCC) widget, false);
     }
 
     @Override
     public Goal getWidgetTargetAI(IDrone drone, IProgWidget widget) {
-        return new DroneAICC((DroneEntity) drone, (ProgWidgetCC) widget, true);
+        // only drone entities have target AI
+        return drone instanceof DroneEntity entity ? new DroneAICC(entity, (ProgWidgetCC) widget, true) : null;
     }
 
     Set<BlockPos> getInterfaceArea() {

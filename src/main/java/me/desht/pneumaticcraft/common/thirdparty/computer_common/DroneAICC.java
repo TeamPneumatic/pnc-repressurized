@@ -18,7 +18,7 @@
 package me.desht.pneumaticcraft.common.thirdparty.computer_common;
 
 import me.desht.pneumaticcraft.api.drone.IProgWidget;
-import me.desht.pneumaticcraft.common.entity.drone.DroneEntity;
+import me.desht.pneumaticcraft.common.drone.IDroneBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -26,19 +26,19 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.util.Set;
 
 class DroneAICC extends Goal {
-    private final DroneEntity drone;
+    private final IDroneBase drone;
     private final ProgWidgetCC widget;
     private Goal curAction;
     private boolean curActionActive;
     private final DroneInterfaceBlockEntity droneInterface;
     private boolean newAction;
 
-    DroneAICC(DroneEntity drone, ProgWidgetCC widget, boolean targetAI) {
+    DroneAICC(IDroneBase drone, ProgWidgetCC widget, boolean targetAI) {
         this.drone = drone;
         this.widget = widget;
         Set<BlockPos> area = widget.getInterfaceArea();
         for (BlockPos pos : area) {
-            BlockEntity te = drone.level().getBlockEntity(pos);
+            BlockEntity te = drone.getDroneLevel().getBlockEntity(pos);
             if (te instanceof DroneInterfaceBlockEntity interfaceTE) {
                 if (targetAI) {
                     if (interfaceTE.getDrone() == drone) {
@@ -46,7 +46,9 @@ class DroneAICC extends Goal {
                         return;
                     }
                 } else {
-                    if (interfaceTE.getDrone() == null) {
+                    // a controller rebuilds its AI when its program item changes, so allow reconnecting to our own
+                    IDroneBase current = interfaceTE.getDrone();
+                    if (current == null || current == drone || !current.isDroneStillValid()) {
                         droneInterface = interfaceTE;
                         droneInterface.setDrone(drone);
                         return;
@@ -55,6 +57,10 @@ class DroneAICC extends Goal {
             }
         }
         droneInterface = null;
+    }
+
+    boolean isUsing(DroneInterfaceBlockEntity interfaceTE) {
+        return droneInterface == interfaceTE;
     }
 
     public ProgWidgetCC getWidget() {

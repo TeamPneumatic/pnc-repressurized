@@ -19,6 +19,7 @@ package me.desht.pneumaticcraft.common.network;
 
 import me.desht.pneumaticcraft.client.util.ClientUtils;
 import me.desht.pneumaticcraft.common.entity.RingEntity;
+import me.desht.pneumaticcraft.common.block.entity.drone.ProgrammableControllerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -38,18 +39,18 @@ import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
  * Received on: CLIENT
  * Sent by server to get the client to spawn a new client-side ring entity
  */
-public record PacketSpawnRing(Vector3f vec, int targetEntityId, int color) implements CustomPacketPayload {
+public record PacketSpawnRing(Vector3f vec, DronePacket.DroneTarget target, int color) implements CustomPacketPayload {
     public static final Type<PacketSpawnRing> TYPE = new Type<>(RL("spawn_ring"));
 
     public static final StreamCodec<FriendlyByteBuf, PacketSpawnRing> STREAM_CODEC = StreamCodec.composite(
             NetworkHandler.VECTOR3F, PacketSpawnRing::vec,
-            ByteBufCodecs.INT, PacketSpawnRing::targetEntityId,
+            DronePacket.DroneTarget.STREAM_CODEC, PacketSpawnRing::target,
             ByteBufCodecs.INT, PacketSpawnRing::color,
             PacketSpawnRing::new
     );
 
-    public static PacketSpawnRing create(BlockPos pos, Entity targetEntity, Integer color) {
-        return new PacketSpawnRing(Vec3.atCenterOf(pos).toVector3f(), targetEntity.getId(), Objects.requireNonNullElse(color, 0xFFFFFFFF));
+    public static PacketSpawnRing create(BlockPos pos, DronePacket.DroneTarget target, Integer color) {
+        return new PacketSpawnRing(Vec3.atCenterOf(pos).toVector3f(), target, Objects.requireNonNullElse(color, 0xFFFFFFFF));
     }
 
     @Override
@@ -59,7 +60,11 @@ public record PacketSpawnRing(Vector3f vec, int targetEntityId, int color) imple
 
     public static void handle(PacketSpawnRing message, IPayloadContext ctx) {
         Level level = ctx.player().level();
-        Entity entity = level.getEntity(message.targetEntityId());
+        // a programmable controller has no server-side entity, so target its client-side minidrone
+        Entity entity = message.target().idOrPos().map(
+                level::getEntity,
+                pos -> level.getBlockEntity(pos) instanceof ProgrammableControllerBlockEntity pc ? pc.getMiniDrone() : null
+        );
         if (entity != null) {
             Vector3f vec = message.vec();
             ClientUtils.spawnEntityClientside(new RingEntity(level, vec.x, vec.y, vec.z, entity, message.color()));

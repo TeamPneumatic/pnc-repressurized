@@ -22,6 +22,7 @@ import me.desht.pneumaticcraft.common.drone.ai.DroneAIManager;
 import me.desht.pneumaticcraft.common.entity.drone.DroneEntity;
 import me.desht.pneumaticcraft.common.network.DronePacket;
 import me.desht.pneumaticcraft.common.util.fakeplayer.DroneItemHandler;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -58,6 +59,8 @@ public interface IDroneBase extends IDrone {
     void setLogisticsManager(LogisticsManager logisticsManager);
 
     DroneItemHandler getDroneItemHandler();
+
+    Component getOwnerName();
 
     DronePacket.DroneTarget getPacketTarget();
 
