@@ -34,7 +34,10 @@ import me.desht.pneumaticcraft.common.upgrades.BuiltinUpgrade;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -136,6 +139,17 @@ public class ModItems {
             () -> new PneumaticArmorItem(ArmorType.LEGGINGS));
     public static final DeferredItem<PneumaticArmorItem> PNEUMATIC_BOOTS = register("pneumatic_boots",
             () -> new PneumaticArmorItem(ArmorType.BOOTS));
+
+    public static final DeferredItem<Item> COMPRESSED_IRON_SWORD = ITEMS.registerItem("compressed_iron_sword",
+            props -> new Item(props.sword(ModToolMaterials.COMPRESSED_IRON, 3, -2.4f)));
+    public static final DeferredItem<Item> COMPRESSED_IRON_AXE = ITEMS.registerItem("compressed_iron_axe",
+            props -> new Item(props.axe(ModToolMaterials.COMPRESSED_IRON, 7.0F, -3.2F)));
+    public static final DeferredItem<Item> COMPRESSED_IRON_PICKAXE = ITEMS.registerItem("compressed_iron_pickaxe",
+            props -> new Item(props.pickaxe(ModToolMaterials.COMPRESSED_IRON, 1F, -2.8F)));
+    public static final DeferredItem<Item> COMPRESSED_IRON_SHOVEL = ITEMS.registerItem("compressed_iron_shovel",
+            props -> new Item(props.shovel(ModToolMaterials.COMPRESSED_IRON, 1.5F, -3F)));
+    public static final DeferredItem<Item> COMPRESSED_IRON_HOE = ITEMS.registerItem("compressed_iron_hoe",
+            props -> new Item(props.hoe(ModToolMaterials.COMPRESSED_IRON, -1F, -2F)));
 
     public static final DeferredItem<AssemblyProgramItem> ASSEMBLY_PROGRAM_LASER = register(AssemblyRecipe.AssemblyProgramType.LASER);
     public static final DeferredItem<AssemblyProgramItem> ASSEMBLY_PROGRAM_DRILL = register(AssemblyRecipe.AssemblyProgramType.DRILL);

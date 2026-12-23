@@ -1050,6 +1050,28 @@ public class ModRecipeProvider extends RecipeProvider {
         buildLogisticsFrameSelfCraft(ModItems.LOGISTICS_FRAME_STORAGE.get(), consumer);
         buildLogisticsFrameSelfCraft(ModItems.LOGISTICS_FRAME_DEFAULT_STORAGE.get(), consumer);
 
+        // compressed iron tools
+        shaped(ModItems.COMPRESSED_IRON_AXE.get(), ModItems.COMPRESSED_IRON_INGOT.get(), "II/IS/ S",
+                'I', PneumaticCraftTags.Items.INGOTS_COMPRESSED_IRON,
+                'S', Items.STICK
+        ).save(consumer);
+        shaped(ModItems.COMPRESSED_IRON_PICKAXE.get(), ModItems.COMPRESSED_IRON_INGOT.get(), "III/ S / S ",
+                'I', PneumaticCraftTags.Items.INGOTS_COMPRESSED_IRON,
+                'S', Items.STICK
+        ).save(consumer);
+        shaped(ModItems.COMPRESSED_IRON_SHOVEL.get(), ModItems.COMPRESSED_IRON_INGOT.get(), "I/S/S",
+                'I', PneumaticCraftTags.Items.INGOTS_COMPRESSED_IRON,
+                'S', Items.STICK
+        ).save(consumer);
+        shaped(ModItems.COMPRESSED_IRON_SWORD.get(), ModItems.COMPRESSED_IRON_INGOT.get(), "I/I/S",
+                'I', PneumaticCraftTags.Items.INGOTS_COMPRESSED_IRON,
+                'S', Items.STICK
+        ).save(consumer);
+        shaped(ModItems.COMPRESSED_IRON_HOE.get(), ModItems.COMPRESSED_IRON_INGOT.get(), "II/ S/ S",
+                'I', PneumaticCraftTags.Items.INGOTS_COMPRESSED_IRON,
+                'S', Items.STICK
+        ).save(consumer);
+
         // pressurizable tools
         pneumaticTool(ModItems.CAMO_APPLICATOR.get(), Tags.Items.DYES_BLUE).save(consumer);
         pneumaticTool(ModItems.PNEUMATIC_WRENCH.get(), Tags.Items.DYES_ORANGE).save(consumer);
