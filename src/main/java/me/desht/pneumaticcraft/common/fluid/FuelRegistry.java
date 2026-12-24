@@ -74,16 +74,16 @@ public enum FuelRegistry implements IFuelRegistry {
     }
 
     private FuelEntry findEntry(Level level, Fluid fluid) {
-        // special case for high-temperature fluids
-        FuelEntry fe = hotFluids.get(fluid);
-        if (fe != null) return fe;
-
         // stuff from datapacks (override default registered stuff)
         for (FuelQualityRecipe recipe : ModRecipeTypes.FUEL_QUALITY.get().allRecipes(level)) {
             if (recipe.matchesFluid(fluid)) {
                 return new FuelEntry(recipe.getAirPerBucket(), recipe.getBurnRate());
             }
         }
+
+        // special case for high-temperature fluids
+        FuelEntry fe = hotFluids.get(fluid);
+        if (fe != null) return fe;
 
         return MISSING_FUEL_ENTRY;
     }
