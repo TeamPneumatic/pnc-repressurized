@@ -8,8 +8,23 @@ Changes are in reverse chronological order; newest changes at the top.
 
 ## [26.1.2.1]
 
+### Added
+* Added Compressed Iron versions of vanilla tools (pickaxe/axe/shovel/sword/hoe)
+  * They sit between Iron and Diamond in terms of durability/speed/damage
+* Left-clicking Minigun while no block targeted now zooms in like a Spyglass
+  * Entity Tracker upgrades still allow zooming, but now also make it easier to hit targets (at a small air cost)
+
+### Changed
 * Ported to Minecraft 26.1.2.
-  * Same functionality as latest 1.21.1 releases
+  * Based on latest 1.21.1 releases
+  * Much credit is due to @Rainy1127, who did a lot of the porting work
+* Programmable Controller can now be controlled by computers (ComputerCraft)
+  * The Standby widget is now accepted by the Programmable Controller, although it does nothing there
+
+### Fixed
+* Fix UV Light Box getting stuck when the output was full at 100% exposure
+* Fixed `/pncr global_var set` command losing data components when used with itemstacks
+* Fixed Programmer undo history growing on every load operation
 
 # Minecraft 1.21.1
 
