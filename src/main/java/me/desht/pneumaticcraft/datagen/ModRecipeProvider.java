@@ -103,8 +103,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ).save(consumer);
 
         shapedPressure(ModItems.AIR_CANISTER_ARRAY.get(), ModItems.AIR_CANISTER.get(),
-            "CC/CC",
-        'C', ModItems.AIR_CANISTER.get()
+                "CC/CC",
+                'C', ModItems.AIR_CANISTER.get()
         ).save(consumer);
 
         shapedCompressorUpgrade(ModBlocks.ADVANCED_AIR_COMPRESSOR.get(), ModBlocks.ADVANCED_PRESSURE_TUBE.get(),
@@ -1735,6 +1735,13 @@ public class ModRecipeProvider extends RecipeProvider {
         fuelQuality(fluidTag(PneumaticCraftTags.Fluids.commonTag("hydrogen")), 300_000, 1.5f)
                 .save(consumer.withConditions(new FluidTagPresentCondition("c:fuels/hydrogen")), recipeId("pneumaticcraft_fuels/hydrogen"));
 
+        fuelQuality(Identifier.fromNamespaceAndPath(ModIds.ENDERIO, "fluid_hootch_still"), 800_000, 0.8f)
+                .save(consumer.withConditions(new ModLoadedCondition(ModIds.ENDERIO)), recipeId("pneumaticcraft_fuels/enderio_hootch"));
+        fuelQuality(Identifier.fromNamespaceAndPath(ModIds.ENDERIO, "fluid_fire_water_still"), 1_100_000, 1f)
+                .save(consumer.withConditions(new ModLoadedCondition(ModIds.ENDERIO)), recipeId("pneumaticcraft_fuels/enderio_fire_water"));
+        fuelQuality(Identifier.fromNamespaceAndPath(ModIds.ENDERIO, "fluid_rocket_fuel_still"), 1_800_000, 1.25f)
+                .save(consumer.withConditions(new ModLoadedCondition(ModIds.ENDERIO)), recipeId("pneumaticcraft_fuels/enderio_rocket_fuel"));
+
 //        ModLoadedCondition thermalLoaded = new ModLoadedCondition("thermal");
 //        conditionalFuelQuality(consumer, RL("pneumaticcraft_fuels/cofh_biofuel"), thermalLoaded,
 //                FluidIngredient.tag(new Identifier("thermal:refined_biofuel")), 1_000_000, 0.8f);
@@ -1962,6 +1969,12 @@ public class ModRecipeProvider extends RecipeProvider {
     private RecipeBuilder fluidMixer(SizedFluidIngredient input1, SizedFluidIngredient input2, @Nullable FluidStackTemplate outputFluid, @Nullable ItemStackTemplate outputItem, float pressure, int processingTime) {
         return new FluidMixerRecipeBuilder(input1, input2, outputFluid, outputItem, pressure, processingTime)
                 .unlockedBy(getHasName(ModBlocks.FLUID_MIXER.get()), has(ModBlocks.FLUID_MIXER.get()));
+    }
+
+    private RecipeBuilder fuelQuality(Identifier fluidId, int airPerBucket, float burnRate) {
+        Fluid fluid = BuiltInRegistries.FLUID.getValueOrThrow(ResourceKey.create(Registries.FLUID, fluidId));
+        return new FuelQualityBuilder(FluidIngredient.of(fluid), airPerBucket, burnRate)
+                .unlockedBy(getHasName(ModBlocks.LIQUID_COMPRESSOR.get()), has(ModBlocks.LIQUID_COMPRESSOR.get()));
     }
 
     private RecipeBuilder fuelQuality(FluidIngredient fuel, int airPerBucket, float burnRate) {

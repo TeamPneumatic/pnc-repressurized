@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enderio"
+    }
+  ],
+  "type": "pneumaticcraft:fuel_quality",
+  "air_per_bucket": 1800000,
+  "burn_rate": 1.25,
+  "fluid": "enderio:fluid_rocket_fuel_still"
+}

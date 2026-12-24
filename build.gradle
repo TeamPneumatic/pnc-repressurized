@@ -7,12 +7,12 @@ buildscript {
 }
 
 plugins {
-    id 'java-library'
-    id 'eclipse'
-    id 'idea'
-    id 'maven-publish'
+	id 'java-library'
+	id 'eclipse'
+	id 'idea'
+	id 'maven-publish'
 	id 'net.neoforged.moddev' version '2.0.148'
-    id "me.modmuss50.mod-publish-plugin" version "2.1.1"
+	id "me.modmuss50.mod-publish-plugin" version "2.1.1"
 }
 
 ext {
@@ -79,13 +79,17 @@ repositories {
 		}
 	}
 	maven {
-		name = "Illusive Soulworks maven"
-		url = "https://maven.theillusivec4.top/"
+		name "Illusive Soulworks maven"
+		url "https://maven.theillusivec4.top/"
+	}
+	maven {
+		name "EnderIO"
+		url 'https://maven.rover656.dev/releases'
 	}
 }
 
 base {
-    archivesName = "${archive_base_name}-${mod_version}+mc${minecraft_version}"
+	archivesName = "${archive_base_name}-${mod_version}+mc${minecraft_version}"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -174,8 +178,8 @@ dependencies {
 	//  integration code is excluded from compilation (see disabledIntegrations below)
 	localImplementation("mcjty.theoneprobe:theoneprobe:${top_version}")
 			{
-		exclude group: "net.minecraftforge", module: "forge"
-	}
+				exclude group: "net.minecraftforge", module: "forge"
+			}
 
 	compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
 	compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
@@ -197,6 +201,9 @@ dependencies {
 
 	compileOnly("dev.ftb.mods:ftb-filter-system-neoforge:${ffs_version}") { transitive = false }
 	compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}")
+
+	compileOnly("com.enderio:enderio:${enderio_version}")
+	localRuntime("com.enderio:enderio:${enderio_version}")
 
 //	localImplementation("blusunrize.immersiveengineering:ImmersiveEngineering:${immersive_engineering_version}")
 
@@ -232,18 +239,18 @@ dependencies {
 }
 
 tasks.withType(ProcessResources).configureEach {
-    var replaceProperties = [
-            minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
-            neo_version         : neo_version, neo_version_range: neo_version_range,
-            loader_version_range: loader_version_range,
-            mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-            mod_authors         : mod_authors, mod_description: mod_description, pack_format_number: pack_format_number,
-    ]
-    inputs.properties replaceProperties
+	var replaceProperties = [
+			minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
+			neo_version         : neo_version, neo_version_range: neo_version_range,
+			loader_version_range: loader_version_range,
+			mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+			mod_authors         : mod_authors, mod_description: mod_description, pack_format_number: pack_format_number,
+	]
+	inputs.properties replaceProperties
 
-    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
-    }
+	filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+		expand replaceProperties + [project: project]
+	}
 }
 
 jar {
@@ -276,69 +283,69 @@ javadoc {
 
 def snapExt = ext.releaseTag == "" ? "-SNAPSHOT" : ""
 publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
+	publications {
+		register('mavenJava', MavenPublication) {
 			artifactId = archive_base_name
 			groupId = mod_group_id
 			version = "${mod_version}+mc${minecraft_version}${snapExt}"
-            from components.java
+			from components.java
 			artifact sourcesJar
 			artifact apiJar
-        }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/repo"
-        }
-        if (System.getenv("MODMAVEN_USER") != null) {
-            maven {
-                name = "modmaven"
-                credentials {
-                    username System.getenv("MODMAVEN_USER")
-                    password System.getenv("MODMAVEN_PASSWORD")
-                }
-                url = "https://modmaven.dev/artifactory/local-releases/"
-            }
-        }
-    }
+		}
+	}
+	repositories {
+		maven {
+			url "file://${project.projectDir}/repo"
+		}
+		if (System.getenv("MODMAVEN_USER") != null) {
+			maven {
+				name = "modmaven"
+				credentials {
+					username System.getenv("MODMAVEN_USER")
+					password System.getenv("MODMAVEN_PASSWORD")
+				}
+				url = "https://modmaven.dev/artifactory/local-releases/"
+			}
+		}
+	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+	options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
 def releaseType = ext.isAlpha ? ReleaseType.ALPHA : (ext.isBeta ? ReleaseType.BETA : ReleaseType.STABLE)
 publishMods {
-    dryRun = providers.environmentVariable("CURSEFORGE_TOKEN").getOrNull() == null
-    changelog = providers.environmentVariable("CHANGELOG").orElse("dryrun")
-    version = mod_version
-    type = releaseType
-    file = jar.archiveFile
-    displayName = "${mod_name} ${mod_version} MC-${minecraft_version}"
-    modLoaders.add("neoforge")
+	dryRun = providers.environmentVariable("CURSEFORGE_TOKEN").getOrNull() == null
+	changelog = providers.environmentVariable("CHANGELOG").orElse("dryrun")
+	version = mod_version
+	type = releaseType
+	file = jar.archiveFile
+	displayName = "${mod_name} ${mod_version} MC-${minecraft_version}"
+	modLoaders.add("neoforge")
 
-    curseforge {
-        projectId = curse_project_id
-        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
-        minecraftVersions.add(minecraft_version)
-        projectSlug = "pneumaticcraft-repressurized"
-        announcementTitle = "Download from Curseforge"
-        optional("patchouli", "ctm")
+	curseforge {
+		projectId = curse_project_id
+		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+		minecraftVersions.add(minecraft_version)
+		projectSlug = "pneumaticcraft-repressurized"
+		announcementTitle = "Download from Curseforge"
+		optional("patchouli", "ctm")
 		client = true
 		server = true
-    }
+	}
 
-    modrinth {
-        projectId = modrinth_project_id
-        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-        minecraftVersions.add(minecraft_version)
-        announcementTitle = "Download from Modrinth"
-        optional("patchouli")
-    }
+	modrinth {
+		projectId = modrinth_project_id
+		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+		minecraftVersions.add(minecraft_version)
+		announcementTitle = "Download from Modrinth"
+		optional("patchouli")
+	}
 
-    discord {
-        webhookUrl = providers.environmentVariable("DISCORD_WEBHOOK").orElse("dryrun")
+	discord {
+		webhookUrl = providers.environmentVariable("DISCORD_WEBHOOK").orElse("dryrun")
 		content = changelog.map { "# ${mod_name} v${mod_version} for MC ${minecraft_version} has been released! \n" + it}.get().take(1999)
-    }
+	}
 }
 

@@ -48,4 +48,5 @@ public class ModIds {
     public static final String CTM = "ctm";
     public static final String FUSION = "fusion";
     public static final String COLD_SWEAT = "cold_sweat";
+    public static final String ENDERIO = "enderio";
 }
