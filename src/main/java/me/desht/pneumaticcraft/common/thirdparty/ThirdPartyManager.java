@@ -21,6 +21,8 @@ import me.desht.pneumaticcraft.common.config.subconfig.ThirdPartyConfig;
 import me.desht.pneumaticcraft.common.thirdparty.cofhcore.CoFHCore;
 import me.desht.pneumaticcraft.common.thirdparty.computercraft.ComputerCraft;
 import me.desht.pneumaticcraft.common.thirdparty.curios.Curios;
+import me.desht.pneumaticcraft.common.thirdparty.ffs.FTBFilterSystem;
+import me.desht.pneumaticcraft.common.thirdparty.ftbteams.FTBTeams;
 import me.desht.pneumaticcraft.common.thirdparty.patchouli.Patchouli;
 import me.desht.pneumaticcraft.common.thirdparty.theoneprobe.TheOneProbe;
 import me.desht.pneumaticcraft.lib.Log;
@@ -62,7 +64,6 @@ public enum ThirdPartyManager {
             thirdPartyClasses.put(ModIds.COMPUTERCRAFT, ComputerCraft::new);
             thirdPartyClasses.put(ModIds.WAILA, () -> IMPLICIT_INIT);
             thirdPartyClasses.put(ModIds.TOP, TheOneProbe::new);
-            // TODO 26.1 integration
             thirdPartyClasses.put(ModIds.CURIOS, Curios::new);
             // TODO 26.1 integration
 //          thirdPartyClasses.put(ModIds.BOTANIA, Botania::new);
@@ -80,10 +81,8 @@ public enum ThirdPartyManager {
             // TODO 26.1 integration
 //          thirdPartyClasses.put(ModIds.CREATE, Create::new);
             thirdPartyClasses.put(ModIds.FUSION, Fusion::new);
-            // TODO 26.1 integration
-//          thirdPartyClasses.put(ModIds.FFS, FTBFilterSystem::new);
-            // TODO 26.1 integration
-//          thirdPartyClasses.put(ModIds.FTB_TEAMS, FTBTeams::new);
+            thirdPartyClasses.put(ModIds.FFS, FTBFilterSystem::new);
+            thirdPartyClasses.put(ModIds.FTB_TEAMS, FTBTeams::new);
             // TODO 26.1 integration
 //          thirdPartyClasses.put(ModIds.COLD_SWEAT, ColdSweat::new);
 
