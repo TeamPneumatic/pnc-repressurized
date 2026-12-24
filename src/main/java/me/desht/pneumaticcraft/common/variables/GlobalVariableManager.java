@@ -247,9 +247,7 @@ public class GlobalVariableManager extends SavedData {
         for (Map.Entry<String, ItemStack> entry : map.entrySet()) {
             CompoundTag t = new CompoundTag();
             t.putString("varName", entry.getKey());
-            CompoundTag itemTag = new CompoundTag();
-            entry.getValue().save(provider, itemTag);
-            t.put("item", itemTag);
+            t.put("item", entry.getValue().saveOptional(provider));
             list.add(t);
         }
         return list;
