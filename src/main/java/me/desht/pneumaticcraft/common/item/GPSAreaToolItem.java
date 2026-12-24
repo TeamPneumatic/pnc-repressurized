@@ -66,11 +66,8 @@ import java.util.UUID;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class GPSAreaToolItem extends Item implements IPositionProvider, IGPSToolSync, ILeftClickableItem, IShiftScrollable {
-    public GPSAreaToolItem() {
-        super(ModItems.defaultProps()
-                .component(ModDataComponents.SAVED_DRONE_PROGRAM, SavedDroneProgram.EMPTY)
-                .component(ModDataComponents.GPS_AREA_TOOL_INDEX, 0)
-        );
+    public GPSAreaToolItem(Properties props) {
+        super(props);
     }
 
     @Override

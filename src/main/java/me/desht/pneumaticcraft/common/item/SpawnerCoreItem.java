@@ -27,7 +27,6 @@ import me.desht.pneumaticcraft.client.util.ClientUtils;
 import me.desht.pneumaticcraft.client.util.TintColor;
 import me.desht.pneumaticcraft.common.inventory.handler.BaseItemStackHandler;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
@@ -67,8 +66,8 @@ import java.util.*;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class SpawnerCoreItem extends Item implements ColorHandlers.ITintableItem {
-    public SpawnerCoreItem() {
-        super(ModItems.defaultProps().component(ModDataComponents.SPAWNER_CORE_STATS, SpawnerCoreStats.EMPTY));
+    public SpawnerCoreItem(Properties props) {
+        super(props);
     }
 
     @Override

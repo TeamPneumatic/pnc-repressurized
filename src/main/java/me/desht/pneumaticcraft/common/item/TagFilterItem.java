@@ -21,7 +21,6 @@ import com.google.common.collect.Sets;
 import me.desht.pneumaticcraft.api.item.IFilteringItem;
 import me.desht.pneumaticcraft.api.misc.Symbols;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
@@ -42,8 +41,8 @@ import java.util.stream.Collectors;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class TagFilterItem extends Item implements IFilteringItem {
-    public TagFilterItem() {
-        super(ModItems.defaultProps().stacksTo(1).component(ModDataComponents.TAG_FILTER_KEYS, List.of()));
+    public TagFilterItem(Properties props) {
+        super(props);
     }
 
     @Override

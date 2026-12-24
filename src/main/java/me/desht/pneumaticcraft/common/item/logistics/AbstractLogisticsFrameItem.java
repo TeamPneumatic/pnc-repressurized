@@ -56,6 +56,10 @@ import static me.desht.pneumaticcraft.api.misc.Symbols.bullet;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public abstract class AbstractLogisticsFrameItem extends SemiblockItem {
+    protected AbstractLogisticsFrameItem(Properties props) {
+        super(props);
+    }
+
     @Override
     public InteractionResult use(Level world, Player player, InteractionHand handIn) {
         ItemStack stack = player.getItemInHand(handIn);

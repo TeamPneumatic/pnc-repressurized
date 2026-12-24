@@ -25,7 +25,6 @@ import me.desht.pneumaticcraft.common.config.ConfigHelper;
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -272,8 +271,8 @@ public class AphorismTileBlock extends AbstractPneumaticCraftBlock implements Co
     }
 
     public static class ItemBlockAphorismTile extends PNCBlockItem implements ColorHandlers.ITintableItem {
-        public ItemBlockAphorismTile(AphorismTileBlock blockAphorismTile) {
-            super(blockAphorismTile, ModItems.defaultProps());
+        public ItemBlockAphorismTile(AphorismTileBlock blockAphorismTile, Item.Properties props) {
+            super(blockAphorismTile, props);
         }
 
         private static int getColor(ItemStack stack, Function<SavedData, Integer> getter, DyeColor fallback) {

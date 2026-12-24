@@ -45,6 +45,10 @@ import java.util.List;
 import java.util.Optional;
 
 public class FreezingGunAmmoItem extends AbstractGunAmmoItem {
+    public FreezingGunAmmoItem(Properties props) {
+        super(props);
+    }
+
     @Override
     public int getMaxDamage(ItemStack stack) {
         return ConfigHelper.common().minigun.freezingAmmoCartridgeSize.get();

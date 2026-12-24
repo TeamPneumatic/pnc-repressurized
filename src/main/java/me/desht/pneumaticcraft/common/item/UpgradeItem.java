@@ -23,7 +23,6 @@ import me.desht.pneumaticcraft.api.upgrade.PNCUpgrade;
 import me.desht.pneumaticcraft.client.util.ClientUtils;
 import me.desht.pneumaticcraft.common.network.PacketPlaySound;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.upgrades.IUpgradeHolder;
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.util.IOHelper;
@@ -38,7 +37,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
@@ -56,10 +54,6 @@ import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 public class UpgradeItem extends Item implements IUpgradeItem, CreativeTabStackProvider {
     private final PNCUpgrade upgrade;
     private final int tier;
-
-    public UpgradeItem(PNCUpgrade upgrade, int tier, Rarity rarity) {
-        this(upgrade, tier, ModItems.defaultProps().rarity(rarity));
-    }
 
     public UpgradeItem(PNCUpgrade upgrade, int tier, Properties properties) {
         super(properties);

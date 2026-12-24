@@ -10,6 +10,7 @@ import me.desht.pneumaticcraft.common.item.PNCBlockItem;
 import me.desht.pneumaticcraft.common.thirdparty.computer_common.DroneInterfaceBlock;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -19,8 +20,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
-import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 
@@ -29,25 +31,21 @@ public class ModBlocks {
     public static final DeferredRegister<Item> ITEMS = ModItems.ITEMS;
 
     private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, ? extends T> sup, BlockBehaviour.Properties props) {
-        return register(name, sup, props, ModBlocks::itemDefault);
+        return register(name, sup, props, PNCBlockItem::new);
     }
 
-    private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, ? extends T> sup, BlockBehaviour.Properties props, Function<DeferredBlock<T>, Supplier<? extends Item>> itemCreator) {
+    private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, ? extends T> sup, BlockBehaviour.Properties props, BiFunction<? super T, Item.Properties, ? extends Item> itemCreator) {
+        return register(name, sup, props, itemCreator, UnaryOperator.identity());
+    }
+
+    private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, ? extends T> sup, BlockBehaviour.Properties props, BiFunction<? super T, Item.Properties, ? extends Item> itemCreator, UnaryOperator<Item.Properties> itemProps) {
         DeferredBlock<T> ret = registerNoItem(name, sup, props);
-        ModItems.registerBlockItem(name, itemCreator.apply(ret));
+        ModItems.ITEMS.registerItem(name, p -> itemCreator.apply(ret.get(), p), p -> itemProps.apply(p.useBlockDescriptionPrefix()));
         return ret;
     }
 
     private static <T extends Block> DeferredBlock<T> registerNoItem(String name, Function<BlockBehaviour.Properties, ? extends T> sup, BlockBehaviour.Properties props) {
         return BLOCKS.registerBlock(name, sup, () -> props);
-    }
-
-    private static Supplier<PNCBlockItem> itemDefault(final DeferredBlock<? extends Block> blockSupplier) {
-        return item(blockSupplier);
-    }
-
-    private static Supplier<PNCBlockItem> item(final DeferredBlock<? extends Block> blockSupplier) {
-        return () -> new PNCBlockItem(blockSupplier.get(), ModItems.defaultProps());
     }
 
     public static Block.Properties defaultProps() {
@@ -101,7 +99,7 @@ public class ModBlocks {
     public static final DeferredBlock<ChargingStationBlock> CHARGING_STATION = register("charging_station",
             ChargingStationBlock::new,
             defaultProps(),
-            block -> () -> new ChargingStationBlock.ItemBlockChargingStation(block.get()));
+            ChargingStationBlock.ItemBlockChargingStation::new);
     public static final DeferredBlock<DrillPipeBlock> DRILL_PIPE = register("drill_pipe",
             DrillPipeBlock::new, defaultProps());
     public static final DeferredBlock<ElevatorBaseBlock> ELEVATOR_BASE = register("elevator_base",
@@ -113,7 +111,7 @@ public class ModBlocks {
     public static final DeferredBlock<PneumaticDoorBaseBlock> PNEUMATIC_DOOR_BASE = register("pneumatic_door_base",
             PneumaticDoorBaseBlock::new, camoProps());
     public static final DeferredBlock<PneumaticDoorBlock> PNEUMATIC_DOOR = register("pneumatic_door",
-            PneumaticDoorBlock::new, defaultProps(), block -> () -> new PneumaticDoorBlock.ItemBlockPneumaticDoor(block.get()));
+            PneumaticDoorBlock::new, defaultProps(), PneumaticDoorBlock.ItemBlockPneumaticDoor::new);
     public static final DeferredBlock<AssemblyPlatformBlock> ASSEMBLY_PLATFORM = register("assembly_platform",
             AssemblyPlatformBlock::new, defaultProps());
     public static final DeferredBlock<AbstractAssemblyIOUnitBlock> ASSEMBLY_IO_UNIT_IMPORT = register("assembly_io_unit_import",
@@ -141,11 +139,11 @@ public class ModBlocks {
     public static final DeferredBlock<AphorismTileBlock> APHORISM_TILE = register("aphorism_tile",
             AphorismTileBlock::new,
             defaultProps().mapColor(MapColor.QUARTZ).strength(1.5f, 4.0f).noCollision(),
-            block -> () -> new AphorismTileBlock.ItemBlockAphorismTile(block.get()));
+            AphorismTileBlock.ItemBlockAphorismTile::new);
     public static final DeferredBlock<OmnidirectionalHopperBlock> OMNIDIRECTIONAL_HOPPER = register("omnidirectional_hopper",
             OmnidirectionalHopperBlock::new,
             defaultProps(),
-            block -> () -> new OmnidirectionalHopperBlock.ItemBlockOmnidirectionalHopper(block.get()));
+            OmnidirectionalHopperBlock.ItemBlockOmnidirectionalHopper::new);
     public static final DeferredBlock<ElevatorCallerBlock> ELEVATOR_CALLER = register("elevator_caller",
             ElevatorCallerBlock::new, camoProps());
     public static final DeferredBlock<ProgrammerBlock> PROGRAMMER = register("programmer",
@@ -153,11 +151,11 @@ public class ModBlocks {
     public static final DeferredBlock<CreativeCompressorBlock> CREATIVE_COMPRESSOR = register("creative_compressor",
             CreativeCompressorBlock::new,
             defaultProps(),
-            block -> () -> new CreativeCompressorBlock.ItemBlockCreativeCompressor(block.get()));
+            PNCBlockItem::new, itemProps -> itemProps.rarity(Rarity.EPIC));
     public static final DeferredBlock<CreativeCompressedIronBlock> CREATIVE_COMPRESSED_IRON_BLOCK = register("creative_compressed_iron_block",
             CreativeCompressedIronBlock::new,
             defaultProps(),
-            block -> () -> new CreativeCompressedIronBlock.ItemBlockCreativeCompressedIron(block.get()));
+            PNCBlockItem::new, itemProps -> itemProps.rarity(Rarity.EPIC));
     public static final DeferredBlock<LiquidCompressorBlock> LIQUID_COMPRESSOR = register("liquid_compressor",
             LiquidCompressorBlock::new, defaultProps().noOcclusion());
     public static final DeferredBlock<AdvancedLiquidCompressorBlock> ADVANCED_LIQUID_COMPRESSOR = register("advanced_liquid_compressor",
@@ -171,7 +169,7 @@ public class ModBlocks {
     public static final DeferredBlock<LiquidHopperBlock> LIQUID_HOPPER = register("liquid_hopper",
             LiquidHopperBlock::new,
             defaultProps(),
-            block -> () -> new LiquidHopperBlock.ItemBlockLiquidHopper(block.get()));
+            LiquidHopperBlock.ItemBlockLiquidHopper::new);
     public static final DeferredBlock<ManualCompressorBlock> MANUAL_COMPRESSOR = register("manual_compressor",
             ManualCompressorBlock::new, defaultProps());
     public static final DeferredBlock<DroneRedstoneEmitterBlock> DRONE_REDSTONE_EMITTER = registerNoItem("drone_redstone_emitter",
@@ -193,7 +191,7 @@ public class ModBlocks {
     public static final DeferredBlock<KeroseneLampBlock> KEROSENE_LAMP = register("kerosene_lamp",
             KeroseneLampBlock::new,
             defaultProps().lightLevel(state -> state.getValue(LIT) ? 15 : 0),
-            block -> () -> new KeroseneLampBlock.ItemBlockKeroseneLamp(block.get()));
+            KeroseneLampBlock.ItemBlockKeroseneLamp::new);
     public static final DeferredBlock<KeroseneLampLightBlock> KEROSENE_LAMP_LIGHT = registerNoItem("kerosene_lamp_light",
             KeroseneLampLightBlock::new, Block.Properties.ofFullCopy(Blocks.AIR).lightLevel(blockstate -> 15));
     public static final DeferredBlock<SentryTurretBlock> SENTRY_TURRET = register("sentry_turret",
@@ -211,27 +209,27 @@ public class ModBlocks {
     public static final DeferredBlock<FluidTankBlock> TANK_SMALL = register("small_tank",
             props -> new FluidTankBlock(props, FluidTankBlock.Size.SMALL),
             defaultProps(),
-            block -> () -> new FluidTankBlock.ItemBlockFluidTank(block.get()));
+            FluidTankBlock.ItemBlockFluidTank::new);
     public static final DeferredBlock<FluidTankBlock> TANK_MEDIUM = register("medium_tank",
             props -> new FluidTankBlock(props, FluidTankBlock.Size.MEDIUM),
             defaultProps(),
-            block -> () -> new FluidTankBlock.ItemBlockFluidTank(block.get()));
+            FluidTankBlock.ItemBlockFluidTank::new);
     public static final DeferredBlock<FluidTankBlock> TANK_LARGE = register("large_tank",
             props -> new FluidTankBlock(props, FluidTankBlock.Size.LARGE),
             defaultProps(),
-            block -> () -> new FluidTankBlock.ItemBlockFluidTank(block.get()));
+            FluidTankBlock.ItemBlockFluidTank::new);
     public static final DeferredBlock<FluidTankBlock> TANK_HUGE = register("huge_tank",
             props -> new FluidTankBlock(props, FluidTankBlock.Size.HUGE),
             defaultProps(),
-            block -> () -> new FluidTankBlock.ItemBlockFluidTank(block.get()));
+            FluidTankBlock.ItemBlockFluidTank::new);
     public static final DeferredBlock<ReinforcedChestBlock> REINFORCED_CHEST = register("reinforced_chest",
             ReinforcedChestBlock::new,
             reinforcedStoneProps(),
-            block -> () -> new ReinforcedChestBlock.ItemBlockReinforcedChest(block.get()));
+            ReinforcedChestBlock.ItemBlockReinforcedChest::new);
     public static final DeferredBlock<SmartChestBlock> SMART_CHEST = register("smart_chest",
             SmartChestBlock::new,
             reinforcedStoneProps(),
-            block -> () -> new SmartChestBlock.ItemBlockBlockSmartChest(block.get()));
+            SmartChestBlock.ItemBlockBlockSmartChest::new);
     public static final DeferredBlock<TagWorkbenchBlock> TAG_WORKBENCH = register("tag_workbench",
             TagWorkbenchBlock::new, defaultProps());
     public static final DeferredBlock<DisplayTableBlock> DISPLAY_TABLE = register("display_table",
@@ -247,7 +245,7 @@ public class ModBlocks {
     public static final DeferredBlock<VacuumTrapBlock> VACUUM_TRAP = register("vacuum_trap",
             VacuumTrapBlock::new,
             defaultProps(),
-            block -> () -> new VacuumTrapBlock.ItemBlockVacuumTrap(block.get()));
+            VacuumTrapBlock.ItemBlockVacuumTrap::new);
     public static final DeferredBlock<SpawnerExtractorBlock> SPAWNER_EXTRACTOR = register("spawner_extractor",
             SpawnerExtractorBlock::new, defaultProps());
     public static final DeferredBlock<EmptySpawnerBlock> EMPTY_SPAWNER = register("empty_spawner",
@@ -266,18 +264,18 @@ public class ModBlocks {
             PLASTIC_BRICKS.add(register("plastic_brick_" + color.getName(),
                     props -> new PlasticBrickBlock(props, color),
                     defaultProps().sound(SoundType.WOOD).strength(2f),
-                    block -> () -> new PlasticBrickBlock.ItemPlasticBrick(block.get())));
+                    PlasticBrickBlock.ItemPlasticBrick::new));
             SMOOTH_PLASTIC_BRICKS.add(register("smooth_plastic_brick_" + color.getName(),
                     props -> new SmoothPlasticBrickBlock(props, color),
                     defaultProps().sound(SoundType.WOOD).strength(2f).speedFactor(1.35f),
-                    block -> () -> new SmoothPlasticBrickBlock.SmoothPlasticBrickItem(block.get())));
+                    SmoothPlasticBrickBlock.SmoothPlasticBrickItem::new));
             WALL_LAMPS.add(register("wall_lamp_" + color.getName(), props -> new WallLampBlock(props, color, false),
                     WallLampBlock.wallLampProperties(),
-                    block -> () -> new WallLampBlock.ItemWallLamp(block.get())));
+                    WallLampBlock.ItemWallLamp::new));
             WALL_LAMPS_INVERTED.add(register("wall_lamp_inverted_" + color.getName(),
                     props -> new WallLampBlock(props, color, true),
                     WallLampBlock.wallLampProperties(),
-                    block -> () -> new WallLampBlock.ItemWallLamp(block.get())));
+                    WallLampBlock.ItemWallLamp::new));
         }
     }
 

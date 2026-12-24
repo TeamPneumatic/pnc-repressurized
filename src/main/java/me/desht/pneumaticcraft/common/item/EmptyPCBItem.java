@@ -44,11 +44,8 @@ import java.util.stream.Stream;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class EmptyPCBItem extends NonDespawningItem implements ICustomDurabilityBar, CreativeTabStackProvider {
-    public EmptyPCBItem() {
-        super(ModItems.defaultProps()
-                .component(ModDataComponents.ETCH_PROGRESS, 0)
-                .component(ModDataComponents.UV_EXPOSURE, 0)
-        );
+    public EmptyPCBItem(Properties props) {
+        super(props);
     }
 
     @Override

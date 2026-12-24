@@ -30,7 +30,7 @@ public class PressurizableItem extends Item implements IPressurizableItem  {
     private final float maxPressure;
 
     public PressurizableItem(Item.Properties props, int maxAir, int volume) {
-        super(props.component(ModDataComponents.AIR, 0).enchantable(9));  // same enchantability as iron or compressed iron
+        super(props);
 
         this.volume = volume;
         this.maxPressure = (float) maxAir / volume;

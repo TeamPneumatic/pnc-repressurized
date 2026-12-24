@@ -2,8 +2,8 @@ package me.desht.pneumaticcraft.common.block;
 
 import me.desht.pneumaticcraft.common.item.ICustomTooltipName;
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 
 public class SmoothPlasticBrickBlock extends PlasticBrickBlock {
     public SmoothPlasticBrickBlock(Properties props, DyeColor dyeColor) {
@@ -16,8 +16,8 @@ public class SmoothPlasticBrickBlock extends PlasticBrickBlock {
     }
 
     public static class SmoothPlasticBrickItem extends PNCBlockItem implements ICustomTooltipName {
-        public SmoothPlasticBrickItem(SmoothPlasticBrickBlock blockPlasticBrick) {
-            super(blockPlasticBrick, ModItems.defaultProps());
+        public SmoothPlasticBrickItem(SmoothPlasticBrickBlock blockPlasticBrick, Item.Properties props) {
+            super(blockPlasticBrick, props);
         }
 
         @Override

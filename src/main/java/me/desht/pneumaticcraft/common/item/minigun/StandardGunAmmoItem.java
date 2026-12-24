@@ -48,6 +48,10 @@ import java.util.List;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class StandardGunAmmoItem extends AbstractGunAmmoItem {
+    public StandardGunAmmoItem(Properties props) {
+        super(props);
+    }
+
     @Override
     public int getMaxDamage(ItemStack stack) {
         return ConfigHelper.common().minigun.standardAmmoCartridgeSize.get();

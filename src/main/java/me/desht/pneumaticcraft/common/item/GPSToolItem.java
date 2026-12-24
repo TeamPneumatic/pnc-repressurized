@@ -56,8 +56,8 @@ import java.util.UUID;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class GPSToolItem extends Item implements IPositionProvider, IGPSToolSync, IShiftScrollable {
-    public GPSToolItem() {
-        super(ModItems.defaultProps());
+    public GPSToolItem(Properties props) {
+        super(props);
     }
 
     @Override

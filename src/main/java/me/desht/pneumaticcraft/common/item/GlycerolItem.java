@@ -17,7 +17,6 @@
 
 package me.desht.pneumaticcraft.common.item;
 
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -25,8 +24,8 @@ import net.minecraft.world.level.block.entity.FuelValues;
 import org.jetbrains.annotations.Nullable;
 
 public class GlycerolItem extends Item {
-    public GlycerolItem() {
-        super(ModItems.defaultProps());
+    public GlycerolItem(Properties props) {
+        super(props);
     }
 
     @Override

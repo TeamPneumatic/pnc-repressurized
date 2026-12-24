@@ -33,6 +33,10 @@ import java.util.function.Consumer;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class ExplosiveGunAmmoItem extends AbstractGunAmmoItem {
+    public ExplosiveGunAmmoItem(Properties props) {
+        super(props);
+    }
+
     @Override
     public int getMaxDamage(ItemStack stack) {
         return ConfigHelper.common().minigun.explosiveAmmoCartridgeSize.get();

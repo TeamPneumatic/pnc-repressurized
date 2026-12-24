@@ -34,7 +34,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -140,11 +139,6 @@ public enum ApplicableUpgradesDB implements IUpgradeRegistry {
     @Override
     public Collection<PNCUpgrade> getKnownUpgrades() {
         return Collections.unmodifiableCollection(knownUpgrades.values());
-    }
-
-    @Override
-    public Item makeUpgradeItem(PNCUpgrade upgrade, int tier, Rarity rarity) {
-        return new UpgradeItem(upgrade, tier, rarity);
     }
 
     @Override

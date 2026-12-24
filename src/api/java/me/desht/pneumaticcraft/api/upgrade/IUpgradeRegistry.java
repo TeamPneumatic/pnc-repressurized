@@ -7,7 +7,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -77,7 +76,7 @@ public interface IUpgradeRegistry {
      * This list is intended to be displayed while Shift is held down while hovering over the upgrade item, and will
      * scroll if larger than 12 lines.
      * <p>
-     * This is automatically used by custom upgrades created via {@link #makeUpgradeItem(PNCUpgrade, int, Rarity)}. You can also
+     * This is automatically used by custom upgrades created via {@link #makeUpgradeItem(PNCUpgrade, int, Item.Properties)}. You can also
      * call this yourself <strong>on the client only</strong> for custom upgrades that you create (i.e. items which
      * implement {@link IUpgradeItem}).
      *
@@ -129,26 +128,10 @@ public interface IUpgradeRegistry {
      * You can use this method when registering upgrade items as an alternative to creating an Item which implements
      * {@link IUpgradeItem} yourself.
      * <p>
-     * The item created by this method will be in the PneumaticCraft creative tab and have no other special
-     * item properties; see {@link #makeUpgradeItem(PNCUpgrade, int, Item.Properties)} if you need custom behaviour here.
+     * The item properties must already have the item's ID set, e.g. by using the properties object which is passed to
+     * the factory function in {@code DeferredRegister.Items#registerItem()}.
      *
      * @param upgrade the upgrade object, as returned by {@link #registerUpgrade(Identifier)}
-     * @param tier    upgrade tier of this item
-     * @param rarity  the item rarity, for display purposes
-     * @return an item, which should be registered in the usual way
-     */
-    Item makeUpgradeItem(PNCUpgrade upgrade, int tier, Rarity rarity);
-
-    @Deprecated
-    default Item makeUpgradeItem(PNCUpgrade upgrade, int tier) {
-        return makeUpgradeItem(upgrade, tier, Rarity.COMMON);
-    }
-
-    /**
-     * Same as {@link #makeUpgradeItem(PNCUpgrade, int, Rarity)} but allows a custom item properties object to be supplied for
-     * use when the {@code Item} is created.
-     *
-     * @param upgrade a supplier for the upgrade object, which will not yet be registered
      * @param tier upgrade tier of this item
      * @param properties an item properties object
      * @return an item, which should be registered in the usual way

@@ -21,7 +21,6 @@ import me.desht.pneumaticcraft.client.ColorHandlers;
 import me.desht.pneumaticcraft.common.block.entity.hopper.AbstractHopperBlockEntity;
 import me.desht.pneumaticcraft.common.block.entity.hopper.OmnidirectionalHopperBlockEntity;
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.upgrades.UpgradableItemUtils;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
@@ -31,6 +30,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockAndLightGetter;
@@ -192,8 +192,8 @@ public class OmnidirectionalHopperBlock extends AbstractPneumaticCraftBlock
     }
 
     public static class ItemBlockOmnidirectionalHopper extends PNCBlockItem implements ColorHandlers.ITintableItem {
-        public ItemBlockOmnidirectionalHopper(Block block) {
-            super(block, ModItems.defaultProps());
+        public ItemBlockOmnidirectionalHopper(Block block, Item.Properties props) {
+            super(block, props);
         }
 
         @Override

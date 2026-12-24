@@ -20,7 +20,6 @@ package me.desht.pneumaticcraft.common.item;
 import me.desht.pneumaticcraft.api.item.IProgrammable;
 import me.desht.pneumaticcraft.client.gui.SecurityStationHackingScreen;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -62,8 +61,8 @@ public class NetworkComponentItem extends Item implements IProgrammable {
         }
     }
 
-    public NetworkComponentItem(NetworkComponentType type) {
-        super(ModItems.defaultProps());
+    public NetworkComponentItem(Properties props, NetworkComponentType type) {
+        super(props);
         this.type = type;
     }
 

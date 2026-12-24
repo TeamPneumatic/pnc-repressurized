@@ -21,13 +21,13 @@ import me.desht.pneumaticcraft.api.item.IInventoryItem;
 import me.desht.pneumaticcraft.common.block.entity.utility.SmartChestBlockEntity;
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -94,8 +94,8 @@ public class SmartChestBlock extends AbstractPneumaticCraftBlock implements Pneu
     }
 
     public static class ItemBlockBlockSmartChest extends PNCBlockItem implements IInventoryItem {
-        public ItemBlockBlockSmartChest(Block block) {
-            super(block, ModItems.defaultProps());
+        public ItemBlockBlockSmartChest(Block block, Item.Properties props) {
+            super(block, props);
         }
 
         @Override

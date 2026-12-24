@@ -18,7 +18,6 @@
 package me.desht.pneumaticcraft.common.item;
 
 import me.desht.pneumaticcraft.common.config.ConfigHelper;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -33,8 +32,8 @@ import net.minecraft.world.phys.Vec3;
 import javax.annotation.Nonnull;
 
 public class BandageItem extends Item {
-    public BandageItem() {
-        super(ModItems.defaultProps().stacksTo(16));
+    public BandageItem(Properties props) {
+        super(props);
     }
 
     @Nonnull

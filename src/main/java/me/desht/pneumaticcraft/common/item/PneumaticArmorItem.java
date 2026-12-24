@@ -34,7 +34,6 @@ import me.desht.pneumaticcraft.common.entity.drone.ProgrammableControllerEntity;
 import me.desht.pneumaticcraft.common.network.DronePacket.DroneTarget;
 import me.desht.pneumaticcraft.common.pneumatic_armor.*;
 import me.desht.pneumaticcraft.common.pneumatic_armor.handlers.ElytraHandler;
-import me.desht.pneumaticcraft.common.registry.ModArmorMaterials;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.registry.ModMenuTypes;
@@ -106,8 +105,8 @@ public class PneumaticArmorItem extends Item implements
 
     private final ArmorType type;
 
-    public PneumaticArmorItem(ArmorType type) {
-        super(ModItems.pressurizableToolProps().humanoidArmor(ModArmorMaterials.PNEUMATIC, type));
+    public PneumaticArmorItem(Properties props, ArmorType type) {
+        super(props);
         this.type = type;
     }
 

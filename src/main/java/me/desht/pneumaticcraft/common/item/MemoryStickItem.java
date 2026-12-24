@@ -52,7 +52,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -73,11 +72,8 @@ public class MemoryStickItem extends Item implements ColorHandlers.ITintableItem
                 0xdeff00
     };
 
-    public MemoryStickItem() {
-        super(ModItems.defaultProps().stacksTo(1)
-                .component(ModDataComponents.ABSORB_ORBS, false)
-                .component(ModDataComponents.STORED_FLUID, SimpleFluidContent.EMPTY)
-        );
+    public MemoryStickItem(Properties props) {
+        super(props);
     }
 
     @Override

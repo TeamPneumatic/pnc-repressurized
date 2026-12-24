@@ -15,6 +15,10 @@ import java.util.function.Consumer;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class SpawnerAgitatorItem extends SemiblockItem {
+    public SpawnerAgitatorItem(Properties props) {
+        super(props);
+    }
+
     @Override
     public void appendHoverText(ItemStack pStack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, context, tooltipDisplay, pTooltipComponents, pIsAdvanced);

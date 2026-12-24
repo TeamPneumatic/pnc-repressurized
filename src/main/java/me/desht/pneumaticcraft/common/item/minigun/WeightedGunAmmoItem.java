@@ -23,6 +23,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
 public class WeightedGunAmmoItem extends AbstractGunAmmoItem {
+    public WeightedGunAmmoItem(Properties props) {
+        super(props);
+    }
+
     @Override
     public int getMaxDamage(ItemStack stack) {
         return ConfigHelper.common().minigun.weightedAmmoCartridgeSize.get();

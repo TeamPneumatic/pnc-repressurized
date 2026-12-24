@@ -25,6 +25,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
 public class ArmorPiercingGunAmmoItem extends AbstractGunAmmoItem {
+    public ArmorPiercingGunAmmoItem(Properties props) {
+        super(props);
+    }
+
     @Override
     public int getMaxDamage(ItemStack stack) {
         return ConfigHelper.common().minigun.armorPiercingAmmoCartridgeSize.get();
