@@ -1735,7 +1735,7 @@ public class ModRecipeProvider extends RecipeProvider {
         fuelQuality(fluidTag(PneumaticCraftTags.Fluids.commonTag("hydrogen")), 300_000, 1.5f)
                 .save(consumer.withConditions(new FluidTagPresentCondition("c:fuels/hydrogen")), recipeId("pneumaticcraft_fuels/hydrogen"));
 
-        fuelQuality(Identifier.fromNamespaceAndPath(ModIds.ENDERIO, "fluid_hootch_still"), 800_000, 0.8f)
+        fuelQuality(Identifier.fromNamespaceAndPath(ModIds.ENDERIO, "fluid_hootch_still"), 400_000, 1f)
                 .save(consumer.withConditions(new ModLoadedCondition(ModIds.ENDERIO)), recipeId("pneumaticcraft_fuels/enderio_hootch"));
         fuelQuality(Identifier.fromNamespaceAndPath(ModIds.ENDERIO, "fluid_fire_water_still"), 1_100_000, 1f)
                 .save(consumer.withConditions(new ModLoadedCondition(ModIds.ENDERIO)), recipeId("pneumaticcraft_fuels/enderio_fire_water"));
