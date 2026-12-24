@@ -115,15 +115,16 @@ public class UVLightBoxBlockEntity extends AbstractAirHandlingBlockEntity implem
                     progress++;
                     setExposureProgress(stack, progress);
                 }
-                if (progress >= threshold) {
-                    try (Transaction tx = Transaction.openRoot()) {
-                        ItemStack toMove = IOHelper.extract(inputHandler, 0, 1, tx);
-                        if (!toMove.isEmpty() && IOHelper.insert(outputHandler, 0, toMove, tx).isEmpty()) {
-                            tx.commit();
-                        }
+                didWork = true;
+            }
+            // must be checked even at 100% exposure: the output slot could have been full until now
+            if (progress >= threshold) {
+                try (Transaction tx = Transaction.openRoot()) {
+                    ItemStack toMove = IOHelper.extract(inputHandler, 0, 1, tx);
+                    if (!toMove.isEmpty() && IOHelper.insert(outputHandler, 0, toMove, tx).isEmpty()) {
+                        tx.commit();
                     }
                 }
-                didWork = true;
             }
         }
         if (getUpgrades(ModUpgrades.DISPENSER.get()) > 0) {
