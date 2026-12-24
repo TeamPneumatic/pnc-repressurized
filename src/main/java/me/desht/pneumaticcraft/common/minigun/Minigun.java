@@ -257,12 +257,12 @@ public abstract class Minigun {
             if (!world.isClientSide() && getMinigunSpeed() == MAX_GUN_SPEED && (!requiresTarget || gunAimedAtTarget)) {
                 HitResult rtr = null;
                 if (!requiresTarget) {
-                    rtr = RayTraceUtils.getMouseOverServer(player, getRange());
+                    rtr = RayTraceUtils.getMouseOverServer(player, getRange(), 0.3f * getUpgrades(ModUpgrades.ENTITY_TRACKER.get()));
                     target = rtr instanceof EntityHitResult e ? e.getEntity() : null;
                 }
                 if (airCapability != null) {
                     int usage = (int) Math.ceil(airUsage * ammoItem.getAirUsageMultiplier(this, ammoStack));
-                    usage += getUpgrades(ModUpgrades.RANGE.get());
+                    usage += getUpgrades(ModUpgrades.RANGE.get()) + getUpgrades(ModUpgrades.ENTITY_TRACKER.get());
                     if (getUpgrades(ModUpgrades.SPEED.get()) > 0) {
                         usage *= getUpgrades(ModUpgrades.SPEED.get()) + 1;
                     }

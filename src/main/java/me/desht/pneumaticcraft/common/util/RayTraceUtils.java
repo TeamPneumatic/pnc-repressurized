@@ -43,6 +43,10 @@ public class RayTraceUtils {
     }
 
     public static HitResult getMouseOverServer(LivingEntity lookingEntity, double range) {
+        return getMouseOverServer(lookingEntity, range, 0f);
+    }
+
+    public static HitResult getMouseOverServer(LivingEntity lookingEntity, double range, float inflateBB) {
         HitResult result = raytraceEntityBlocks(lookingEntity, range);
         double rangeSq = range * range;
         Pair<Vec3, Vec3> startAndEnd = getStartAndEndLookVec(lookingEntity, (float) range);
@@ -60,7 +64,7 @@ public class RayTraceUtils {
         AABB box = lookingEntity.getBoundingBox().inflate(lookVec.x, lookVec.y, lookVec.z);
 
         for (Entity entity : lookingEntity.level().getEntities(lookingEntity, box, Entity::isPickable)) {
-            AABB aabb = entity.getBoundingBox().inflate(entity.getPickRadius());
+            AABB aabb = entity.getBoundingBox().inflate(entity.getPickRadius() + inflateBB);
             Optional<Vec3> vec = aabb.clip(eyePos, startAndEnd.getRight());
 
             if (aabb.contains(eyePos)) {
