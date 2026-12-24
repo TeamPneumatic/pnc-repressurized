@@ -7,7 +7,6 @@ import me.desht.pneumaticcraft.api.misc.ITranslatableEnum;
 import me.desht.pneumaticcraft.api.misc.Symbols;
 import me.desht.pneumaticcraft.client.gui.ClassifyFilterScreen;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -49,8 +48,8 @@ import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class ClassifyFilterItem extends Item implements IFilteringItem {
 
-    public ClassifyFilterItem() {
-        super(ModItems.defaultProps().component(ModDataComponents.CLASSIFY_FILTER_SETTINGS, FilterSettings.NONE));
+    public ClassifyFilterItem(Properties props) {
+        super(props);
     }
 
     @Override

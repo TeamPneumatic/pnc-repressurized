@@ -21,7 +21,6 @@ import me.desht.pneumaticcraft.api.PNCCapabilities;
 import me.desht.pneumaticcraft.api.tileentity.IAirHandlerItem;
 import me.desht.pneumaticcraft.common.entity.projectile.VortexEntity;
 import me.desht.pneumaticcraft.common.registry.ModEntityTypes;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.registry.ModSounds;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.sounds.SoundEvents;
@@ -36,8 +35,8 @@ import net.minecraft.world.phys.Vec3;
 
 public class VortexCannonItem extends PressurizableItem {
 
-    public VortexCannonItem() {
-        super(ModItems.toolProps(), PneumaticValues.VORTEX_CANNON_MAX_AIR, PneumaticValues.VORTEX_CANNON_VOLUME);
+    public VortexCannonItem(Properties props) {
+        super(props, PneumaticValues.VORTEX_CANNON_MAX_AIR, PneumaticValues.VORTEX_CANNON_VOLUME);
     }
 
     @Override

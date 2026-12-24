@@ -21,12 +21,12 @@ import me.desht.pneumaticcraft.common.block.entity.utility.KeroseneLampBlockEnti
 import me.desht.pneumaticcraft.common.config.ConfigHelper;
 import me.desht.pneumaticcraft.common.item.ICustomTooltipName;
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.DirectionUtil;
 import me.desht.pneumaticcraft.common.util.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -117,8 +117,8 @@ public class KeroseneLampBlock extends AbstractPneumaticCraftBlock implements Pn
     }
 
     public static class ItemBlockKeroseneLamp extends PNCBlockItem implements ICustomTooltipName {
-        public ItemBlockKeroseneLamp(Block blockIn) {
-            super(blockIn, ModItems.defaultProps());
+        public ItemBlockKeroseneLamp(Block blockIn, Item.Properties props) {
+            super(blockIn, props);
         }
 
         @Override

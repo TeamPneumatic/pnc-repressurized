@@ -18,7 +18,6 @@
 package me.desht.pneumaticcraft.common.item;
 
 import me.desht.pneumaticcraft.api.data.PneumaticCraftTags;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,8 +36,8 @@ import java.util.*;
 public class SeismicSensorItem extends Item {
     private static final int MAX_SEARCH = 500;
 
-    public SeismicSensorItem() {
-        super(ModItems.defaultProps().stacksTo(1));
+    public SeismicSensorItem(Properties props) {
+        super(props);
     }
 
     @Override

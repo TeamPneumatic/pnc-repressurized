@@ -20,7 +20,6 @@ package me.desht.pneumaticcraft.common.item;
 import me.desht.pneumaticcraft.api.PNCCapabilities;
 import me.desht.pneumaticcraft.api.tileentity.IAirHandler;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -47,8 +46,8 @@ import static me.desht.pneumaticcraft.lib.PneumaticValues.*;
 public class AirCanisterItem extends PressurizableItem {
     private final CanisterType type;
 
-    public AirCanisterItem(CanisterType type) {
-        super(ModItems.defaultProps().component(ModDataComponents.CHARGING_MODE, ChargeMode.NONE), type.maxAir, type.volume);
+    public AirCanisterItem(Properties props, CanisterType type) {
+        super(props, type.maxAir, type.volume);
         this.type = type;
     }
 

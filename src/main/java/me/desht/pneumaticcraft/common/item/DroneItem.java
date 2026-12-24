@@ -63,11 +63,8 @@ public class DroneItem extends PressurizableItem
     private final boolean programmable;
     private final DyeColor defaultColor;
 
-    public DroneItem(BiFunction<Level, Player, DroneEntity> droneCreator, boolean programmable, DyeColor defaultColor) {
-        super(ModItems.defaultProps()
-                        .component(ModDataComponents.DRONE_COLOR, defaultColor.getId())
-                        .component(ModDataComponents.STORED_FLUID, SimpleFluidContent.EMPTY),
-                (int)(PneumaticValues.DRONE_MAX_PRESSURE * PneumaticValues.DRONE_VOLUME), PneumaticValues.DRONE_VOLUME);
+    public DroneItem(Properties props, BiFunction<Level, Player, DroneEntity> droneCreator, boolean programmable, DyeColor defaultColor) {
+        super(props, (int)(PneumaticValues.DRONE_MAX_PRESSURE * PneumaticValues.DRONE_VOLUME), PneumaticValues.DRONE_VOLUME);
         this.droneCreator = droneCreator;
         this.programmable = programmable;
         this.defaultColor = defaultColor;

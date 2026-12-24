@@ -19,7 +19,6 @@ package me.desht.pneumaticcraft.common.item;
 
 import me.desht.pneumaticcraft.common.block.PressureTubeBlock;
 import me.desht.pneumaticcraft.common.block.entity.tube.PressureTubeBlockEntity;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.tubemodules.AbstractTubeModule;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -42,8 +41,8 @@ import java.util.function.BiFunction;
 public class TubeModuleItem extends Item {
     private final BiFunction<Direction, PressureTubeBlockEntity, AbstractTubeModule> moduleFactory;
 
-    public TubeModuleItem(BiFunction<Direction, PressureTubeBlockEntity, AbstractTubeModule> moduleFactory) {
-        super(ModItems.defaultProps());
+    public TubeModuleItem(Properties props, BiFunction<Direction, PressureTubeBlockEntity, AbstractTubeModule> moduleFactory) {
+        super(props);
         this.moduleFactory = moduleFactory;
     }
 

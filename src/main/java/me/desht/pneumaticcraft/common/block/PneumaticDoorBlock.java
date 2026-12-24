@@ -25,7 +25,6 @@ import me.desht.pneumaticcraft.common.item.PNCBlockItem;
 import me.desht.pneumaticcraft.common.registry.ModBlockEntityTypes;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,6 +35,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -311,8 +311,8 @@ public class PneumaticDoorBlock extends AbstractPneumaticCraftBlock implements P
     }
 
     public static class ItemBlockPneumaticDoor extends PNCBlockItem implements ColorHandlers.ITintableItem {
-        public ItemBlockPneumaticDoor(Block blockIn) {
-            super(blockIn, ModItems.defaultProps());
+        public ItemBlockPneumaticDoor(Block blockIn, Item.Properties props) {
+            super(blockIn, props);
         }
 
         @Override

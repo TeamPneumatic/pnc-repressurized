@@ -36,7 +36,6 @@ import me.desht.pneumaticcraft.common.network.NetworkHandler;
 import me.desht.pneumaticcraft.common.network.PacketPlayMovingSound;
 import me.desht.pneumaticcraft.common.network.PacketPlayMovingSound.MovingSoundFocus;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.registry.ModMenuTypes;
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.upgrades.UpgradableItemUtils;
@@ -106,13 +105,8 @@ public class JackHammerItem extends PressurizableItem
 
     private static long lastModeSwitchTime; // client-side: when player last scrolled to change mode
 
-    public JackHammerItem() {
-        super(ModItems.toolProps()
-                        .component(ModDataComponents.JACKHAMMER_DIG_MODE, DigMode.MODE_1X1)
-                        .component(ModDataComponents.JACKHAMMER_DRILL_BIT, ItemContainerContents.EMPTY)
-                        .component(ModDataComponents.JACKHAMMER_SPEED_CAPPED, false),
-                PneumaticValues.VOLUME_JACKHAMMER * 10, PneumaticValues.VOLUME_JACKHAMMER
-        );
+    public JackHammerItem(Properties props) {
+        super(props, PneumaticValues.VOLUME_JACKHAMMER * 10, PneumaticValues.VOLUME_JACKHAMMER);
     }
 
     public static long getLastModeSwitchTime() {

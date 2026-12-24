@@ -24,7 +24,6 @@ import me.desht.pneumaticcraft.common.item.IFluidCapProvider;
 import me.desht.pneumaticcraft.common.item.IFluidRendered;
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.FluidUtils;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import me.desht.pneumaticcraft.common.util.RayTraceUtils;
@@ -33,6 +32,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -198,8 +198,8 @@ public class FluidTankBlock extends AbstractPneumaticCraftBlock
 
         private RenderFluidTank.ItemRenderInfoProvider renderInfoProvider;
 
-        public ItemBlockFluidTank(Block block) {
-            super(block, ModItems.defaultProps());
+        public ItemBlockFluidTank(Block block, Item.Properties props) {
+            super(block, props);
             this.capacity = ((FluidTankBlock) block).size.capacity;
         }
 

@@ -17,7 +17,6 @@
 
 package me.desht.pneumaticcraft.common.item;
 
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.mixin.accessors.ItemEntityAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -35,10 +34,6 @@ import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 public class NonDespawningItem extends Item {
     public NonDespawningItem(Properties props) {
         super(props);
-    }
-
-    public NonDespawningItem() {
-        this(ModItems.defaultProps());
     }
 
     @Override

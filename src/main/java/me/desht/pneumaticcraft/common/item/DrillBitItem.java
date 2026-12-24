@@ -35,8 +35,8 @@ import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 public class DrillBitItem extends Item {
     private final DrillBitType type;
 
-    public DrillBitItem(DrillBitType type) {
-        super(ModItems.defaultProps().stacksTo(1));
+    public DrillBitItem(Properties props, DrillBitType type) {
+        super(props);
 
         this.type = type;
     }

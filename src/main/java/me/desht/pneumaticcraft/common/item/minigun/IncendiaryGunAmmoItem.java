@@ -28,6 +28,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class IncendiaryGunAmmoItem extends AbstractGunAmmoItem {
+    public IncendiaryGunAmmoItem(Properties props) {
+        super(props);
+    }
 
     @Override
     public int getMaxDamage(ItemStack stack) {

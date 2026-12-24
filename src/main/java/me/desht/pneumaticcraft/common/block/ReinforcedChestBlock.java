@@ -21,12 +21,12 @@ import me.desht.pneumaticcraft.api.item.IInventoryItem;
 import me.desht.pneumaticcraft.common.block.entity.utility.ReinforcedChestBlockEntity;
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.BlockGetter;
@@ -90,8 +90,8 @@ public class ReinforcedChestBlock extends AbstractPneumaticCraftBlock implements
     }
 
     public static class ItemBlockReinforcedChest extends PNCBlockItem implements IInventoryItem {
-        public ItemBlockReinforcedChest(ReinforcedChestBlock block) {
-            super(block, ModItems.defaultProps());
+        public ItemBlockReinforcedChest(ReinforcedChestBlock block, Item.Properties props) {
+            super(block, props);
         }
 
         @Override

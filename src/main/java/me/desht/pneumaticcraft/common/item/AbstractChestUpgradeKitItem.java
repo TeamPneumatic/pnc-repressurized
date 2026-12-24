@@ -19,7 +19,6 @@ package me.desht.pneumaticcraft.common.item;
 
 import me.desht.pneumaticcraft.common.block.entity.AbstractPneumaticCraftBlockEntity;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.IOHelper;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
 import net.minecraft.core.BlockPos;
@@ -127,14 +126,14 @@ public abstract class AbstractChestUpgradeKitItem extends Item {
     }
 
     public static class Reinforced extends AbstractChestUpgradeKitItem {
-        public Reinforced() {
-            super(ModItems.defaultProps(), ModBlocks.REINFORCED_CHEST, state -> state.is(Tags.Blocks.CHESTS_WOODEN));
+        public Reinforced(Properties props) {
+            super(props, ModBlocks.REINFORCED_CHEST, state -> state.is(Tags.Blocks.CHESTS_WOODEN));
         }
     }
 
     public static class Smart extends AbstractChestUpgradeKitItem {
-        public Smart() {
-            super(ModItems.defaultProps(), ModBlocks.SMART_CHEST, state -> state.is(Tags.Blocks.CHESTS_WOODEN) || state.getBlock() == ModBlocks.REINFORCED_CHEST.get());
+        public Smart(Properties props) {
+            super(props, ModBlocks.SMART_CHEST, state -> state.is(Tags.Blocks.CHESTS_WOODEN) || state.getBlock() == ModBlocks.REINFORCED_CHEST.get());
         }
 
         @Override

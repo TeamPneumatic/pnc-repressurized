@@ -20,7 +20,6 @@ package me.desht.pneumaticcraft.common.item;
 import me.desht.pneumaticcraft.common.block.entity.utility.SecurityStationBlockEntity;
 import me.desht.pneumaticcraft.common.inventory.RemoteMenu;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.registry.ModMenuTypes;
 import me.desht.pneumaticcraft.common.remote.SavedRemoteLayout;
 import me.desht.pneumaticcraft.common.util.GlobalPosHelper;
@@ -55,10 +54,8 @@ import javax.annotation.Nullable;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class RemoteItem extends Item {
-    public RemoteItem() {
-        super(ModItems.defaultProps().stacksTo(1)
-                .component(ModDataComponents.REMOTE_LAYOUT, SavedRemoteLayout.EMPTY)
-        );
+    public RemoteItem(Properties props) {
+        super(props);
     }
 
     @Override

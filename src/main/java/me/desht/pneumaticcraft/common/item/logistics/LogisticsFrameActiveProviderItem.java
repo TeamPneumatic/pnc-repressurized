@@ -21,6 +21,10 @@ import me.desht.pneumaticcraft.common.registry.ModMenuTypes;
 import net.minecraft.world.inventory.MenuType;
 
 public class LogisticsFrameActiveProviderItem extends AbstractLogisticsFrameItem {
+    public LogisticsFrameActiveProviderItem(Properties props) {
+        super(props);
+    }
+
     @Override
     protected MenuType<?> getContainerType() {
         return ModMenuTypes.LOGISTICS_FRAME_PROVIDER.get();

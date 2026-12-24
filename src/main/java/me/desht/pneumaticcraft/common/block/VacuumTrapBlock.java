@@ -4,7 +4,6 @@ import me.desht.pneumaticcraft.common.block.entity.spawning.VacuumTrapBlockEntit
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
 import me.desht.pneumaticcraft.common.item.SpawnerCoreItem;
 import me.desht.pneumaticcraft.common.registry.ModDataComponents;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.VoxelShapeUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -14,6 +13,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -148,8 +148,8 @@ public class VacuumTrapBlock extends AbstractPneumaticCraftBlock implements Simp
     }
 
     public static class ItemBlockVacuumTrap extends PNCBlockItem {
-        public ItemBlockVacuumTrap(VacuumTrapBlock blockVacuumTrap) {
-            super(blockVacuumTrap, ModItems.defaultProps());
+        public ItemBlockVacuumTrap(VacuumTrapBlock blockVacuumTrap, Item.Properties props) {
+            super(blockVacuumTrap, props);
         }
 
         @Override

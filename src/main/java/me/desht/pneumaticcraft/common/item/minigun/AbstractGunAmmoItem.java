@@ -20,7 +20,6 @@ package me.desht.pneumaticcraft.common.item.minigun;
 import me.desht.pneumaticcraft.common.PNCDamageSource;
 import me.desht.pneumaticcraft.common.config.ConfigHelper;
 import me.desht.pneumaticcraft.common.minigun.Minigun;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
@@ -42,10 +41,8 @@ import java.util.function.Consumer;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public abstract class AbstractGunAmmoItem extends Item {
-    public AbstractGunAmmoItem() {
-        // note: max uses (MAX_DAMAGE component) for each ammo type is set in config, which isn't available at this point
-        //       hence the arbitrary durability value, which is overridden by getMaxDamage() for each ammo type
-        super(ModItems.defaultProps().setNoCombineRepair().durability(2000).enchantable(9));
+    public AbstractGunAmmoItem(Properties props) {
+        super(props);
     }
 
     /**

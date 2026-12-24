@@ -23,7 +23,6 @@ import me.desht.pneumaticcraft.common.recipes.assembly.ProgramDrill;
 import me.desht.pneumaticcraft.common.recipes.assembly.ProgramDrillLaser;
 import me.desht.pneumaticcraft.common.recipes.assembly.ProgramLaser;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -47,8 +46,8 @@ public class AssemblyProgramItem extends Item {
 
     private final AssemblyProgramType programType;
 
-    public AssemblyProgramItem(AssemblyProgramType programType) {
-        super(ModItems.defaultProps());
+    public AssemblyProgramItem(Properties props, AssemblyProgramType programType) {
+        super(props);
         this.programType = programType;
     }
 

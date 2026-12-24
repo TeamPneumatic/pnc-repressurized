@@ -17,13 +17,10 @@
 
 package me.desht.pneumaticcraft.common.item;
 
-import me.desht.pneumaticcraft.common.registry.ModArmorMaterials;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.equipment.ArmorType;
 
 public class CompressedIronArmorItem extends Item {
-    public CompressedIronArmorItem(ArmorType type) {
-        super(ModItems.defaultProps().humanoidArmor(ModArmorMaterials.COMPRESSED_IRON, type));
+    public CompressedIronArmorItem(Properties props) {
+        super(props);
     }
 }

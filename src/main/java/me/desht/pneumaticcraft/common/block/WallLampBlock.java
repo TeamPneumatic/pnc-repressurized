@@ -5,7 +5,6 @@ import me.desht.pneumaticcraft.client.util.TintColor;
 import me.desht.pneumaticcraft.common.item.ICustomTooltipName;
 import me.desht.pneumaticcraft.common.item.PNCBlockItem;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
-import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.common.util.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.LevelReader;
@@ -164,8 +164,8 @@ public class WallLampBlock extends AbstractPneumaticCraftBlock implements ColorH
     }
 
     public static class ItemWallLamp extends PNCBlockItem implements ICustomTooltipName {
-        public ItemWallLamp(WallLampBlock blockWallLamp) {
-            super(blockWallLamp, ModItems.defaultProps());
+        public ItemWallLamp(WallLampBlock blockWallLamp, Item.Properties props) {
+            super(blockWallLamp, props);
         }
 
         @Override
