@@ -38,10 +38,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
+import static me.desht.pneumaticcraft.api.crafting.TemperatureRange.TemperatureScale.CELSIUS;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public class JEIThermopneumaticProcessingPlantCategory extends AbstractPNCCategory<ThermoPlantRecipe> {
@@ -122,6 +122,12 @@ public class JEIThermopneumaticProcessingPlantCategory extends AbstractPNCCatego
             if (recipe.getAirUseMultiplier() != 1f) {
                 tooltip.add(xlate("pneumaticcraft.gui.tab.info.pneumatic_armor.usage").append(" x")
                         .append(String.format("%.1f", recipe.getAirUseMultiplier())).withStyle(ChatFormatting.GRAY));
+            }
+        } else {
+            WidgetTemperature w = tempWidgets.get(recipe);
+            if (w != null && w.isMouseOver(mouseX, mouseY)) {
+                var operatingRange = recipe.getOperatingTemperature();
+                tooltip.add(xlate("pneumaticcraft.gui.misc.requiredTemperatureString", operatingRange.asString(CELSIUS)));
             }
         }
     }
