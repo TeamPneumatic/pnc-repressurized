@@ -186,6 +186,7 @@ public class RenderEntityTarget {
             stat.renderStat(matrixStack, buffer, partialTicks);
             RenderUtils.renderString3d(Component.translatable("pneumaticcraft.blockTracker.info.lostTarget"), 0, 0, 0xFF7F7F7F, matrixStack, buffer, false, true);
         }
+        stat.setHovered(stat.isStatOpen());
 
         matrixStack.popPose();
 

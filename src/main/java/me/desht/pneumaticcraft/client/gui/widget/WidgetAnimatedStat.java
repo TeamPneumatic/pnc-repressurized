@@ -193,6 +193,11 @@ public class WidgetAnimatedStat extends AbstractWidget implements IGuiAnimatedSt
     }
 
     @Override
+    public void setHovered(boolean isHovered) {
+        this.isHovered = isHovered;
+    }
+
+    @Override
     public boolean isLeftSided() {
         return leftSided;
     }

@@ -57,8 +57,8 @@ public class ProgressBarRenderer {
 
     public static void render2d(GuiGraphicsExtractor graphics, float minX, float minY, float maxX, float maxY, float progress, int color1, int color2) {
         Pair<float[], float[]> cols = calcColors(color1, color2, progress);
-        int c1 = ARGB.colorFromFloat(cols.getLeft()[3], cols.getLeft()[0], cols.getLeft()[1], cols.getLeft()[2]);
-        int c2 = ARGB.colorFromFloat(cols.getRight()[3], cols.getRight()[0], cols.getRight()[1], cols.getRight()[2]);
+        int c1 = ARGB.colorFromFloat(cols.getLeft()[0], cols.getLeft()[1], cols.getLeft()[2], cols.getLeft()[3]);
+        int c2 = ARGB.colorFromFloat(cols.getRight()[0], cols.getRight()[1], cols.getRight()[2], cols.getRight()[3]);
 
         float x = Mth.lerp(progress / 100F, minX, maxX);
         float lineWidth = GuiVertexRenderState.pixels(2f);

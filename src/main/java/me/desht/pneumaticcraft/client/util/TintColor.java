@@ -198,10 +198,10 @@ public class TintColor {
      */
     public float[] getComponents(float[] compArray) {
         float[] f = compArray == null ? new float[4] : compArray;
-        f[0] = getRed() / 255f;
-        f[1] = getGreen() / 255f;
-        f[2] = getBlue() / 255f;
-        f[3] = getAlpha() / 255f;
+        f[0] = getAlpha() / 255f;
+        f[1] = getRed() / 255f;
+        f[2] = getGreen() / 255f;
+        f[3] = getBlue() / 255f;
         return f;
     }
 }

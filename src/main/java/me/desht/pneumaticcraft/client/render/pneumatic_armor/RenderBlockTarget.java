@@ -227,6 +227,7 @@ public class RenderBlockTarget {
                 RenderUtils.renderString3d(Component.translatable("pneumaticcraft.blockTracker.info.lostTarget"), 0, -ticksExisted / 2.5f, 0xFFFF0000, matrixStack, buffer, false, true);
             }
         }
+        stat.setHovered(stat.isStatOpen());
 
         matrixStack.popPose();
     }

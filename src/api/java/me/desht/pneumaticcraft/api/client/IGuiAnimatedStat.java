@@ -313,4 +313,13 @@ public interface IGuiAnimatedStat extends ITickableWidget, GuiEventListener {
      * @param right X offset when widget opens to the right
      */
     void setSubwidgetRenderOffsets(int left, int right);
+
+    /**
+     * Mark this widget as being hovered or not, for the purpose of keyboard and mouse input. Intended for use when
+     * stat panels are being rendered in-world (in 3d context); stat widgets which render on a 2D GUI handle
+     * is-hovered themselves.
+     *
+     * @param hovered true if the widget should be considered as hovered, false otherwise
+     */
+    void setHovered(boolean hovered);
 }
