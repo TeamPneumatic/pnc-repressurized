@@ -9,6 +9,7 @@ import me.desht.pneumaticcraft.common.entity.drone.DroneEntity;
 import me.desht.pneumaticcraft.common.item.minigun.AbstractGunAmmoItem;
 import me.desht.pneumaticcraft.lib.Textures;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -72,6 +74,18 @@ public class RenderDrone extends MobRenderer<AbstractDroneEntity, DroneRenderSta
     @Override
     public DroneRenderState createRenderState() {
         return new DroneRenderState();
+    }
+
+    @Override
+    public boolean shouldRender(AbstractDroneEntity entity, Frustum culler, double camX, double camY, double camZ) {
+        if (super.shouldRender(entity, culler, camX, camY, camZ)) {
+            return true;
+        } else if (entity.getTarget() != null && entity.getTarget().isAlive()) {
+            // if the drone is targeting something which is visible, ensure targeting laser is rendered
+            AABB aabb = entity.getBoundingBox().inflate(0.5F);
+            return !aabb.hasNaN() && aabb.getSize() > 0 && culler.isVisible(aabb);
+        }
+        return false;
     }
 
     @Override

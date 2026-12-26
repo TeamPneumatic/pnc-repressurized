@@ -887,8 +887,6 @@ public class DroneEntity extends AbstractDroneEntity implements
 
                 oldTargetLine.setProgress(targetLine.getProgress());
                 targetLine.incProgressByDistance(0.2f);
-                // TODO 26.1 render: Entity#noCulling is gone; the drone renderer should override affectedByCulling() to
-                //  return false while targetLine != null, so the target lines still render when the drone is off-screen
             } else {
                 targetLine = oldTargetLine = null;
             }
