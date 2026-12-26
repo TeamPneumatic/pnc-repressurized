@@ -26,6 +26,7 @@ import me.desht.pneumaticcraft.api.item.IPositionProvider;
 import me.desht.pneumaticcraft.api.lib.Names;
 import me.desht.pneumaticcraft.api.semiblock.ISemiBlock;
 import me.desht.pneumaticcraft.common.block.entity.drone.ProgrammerBlockEntity;
+import me.desht.pneumaticcraft.common.block.entity.spawning.SpawnerExtractorBlockEntity;
 import me.desht.pneumaticcraft.common.block.entity.spawning.VacuumTrapBlockEntity;
 import me.desht.pneumaticcraft.common.config.ConfigHelper;
 import me.desht.pneumaticcraft.common.drone.DroneClaimManager;
@@ -294,9 +295,10 @@ public class MiscEventHandler {
     public void onMobSpawn(FinalizeSpawnEvent event) {
         if (event.getSpawner() != null) {
             // tag any mob spawned by a vanilla Spawner (rather than naturally) as a "defender"
-            // such defenders are immune to being absorbed by a Vacuum Trap
-            // note: mobs spawned by a Pressurized Spawner are not considered to be defenders
-            if (event.getSpawner().map(be -> be instanceof SpawnerBlockEntity, e -> e instanceof MinecartSpawner)) {
+            // - such defenders are immune to being absorbed by a Vacuum Trap
+            // note: mobs spawned by a Pressurized Spawner are not considered to be defenders,
+            //  but mobs spawned by a Spawner Extractor are defenders
+            if (event.getSpawner().map(be -> be instanceof SpawnerBlockEntity || be instanceof SpawnerExtractorBlockEntity, e -> e instanceof MinecartSpawner)) {
                 event.getEntity().addTag(VacuumTrapBlockEntity.DEFENDER_TAG);
             }
 
