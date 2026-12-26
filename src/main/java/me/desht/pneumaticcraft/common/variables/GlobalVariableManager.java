@@ -27,12 +27,19 @@ import me.desht.pneumaticcraft.api.lib.Names;
 import me.desht.pneumaticcraft.common.util.CodecUtil;
 import me.desht.pneumaticcraft.lib.Log;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.level.storage.SavedDataStorage;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -40,6 +47,9 @@ import net.neoforged.fml.util.thread.EffectiveSide;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
 import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
@@ -67,6 +77,8 @@ public class GlobalVariableManager extends SavedData {
 
     private static final SavedDataType<GlobalVariableManager> TYPE = new SavedDataType<>(RL("global_variables"),
             GlobalVariableManager::new, CODEC);
+    // where this data was saved before 26.1; saved data now has a namespaced id, so vanilla doesn't look here
+    private static final LevelResource LEGACY_FILE = new LevelResource("data/PneumaticCraftGlobalVariables.dat");
     private static final GlobalVariableManager CLIENT_INSTANCE = new GlobalVariableManager();
 
     private static ServerLevel overworld;
@@ -80,7 +92,7 @@ public class GlobalVariableManager extends SavedData {
         if (EffectiveSide.get() == LogicalSide.CLIENT) {
             return CLIENT_INSTANCE;
         } else {
-            return getOverworld().getDataStorage().computeIfAbsent(TYPE);
+            return getOrLoad(getOverworld());
         }
     }
 
@@ -93,6 +105,31 @@ public class GlobalVariableManager extends SavedData {
         this.globalItemVars.putAll(globalItemVars);
         this.playerVars.putAll(playerVars);
         this.playerItemVars.putAll(playerItemVars);
+    }
+
+    private static GlobalVariableManager getOrLoad(ServerLevel level) {
+        SavedDataStorage storage = level.getDataStorage();
+        GlobalVariableManager gvm = storage.get(TYPE);
+        if (gvm == null) {
+            gvm = loadLegacyFile(level.getServer().getWorldPath(LEGACY_FILE), level.registryAccess())
+                    .orElseGet(GlobalVariableManager::new);
+            storage.set(TYPE, gvm);
+        }
+        return gvm;
+    }
+
+    private static Optional<GlobalVariableManager> loadLegacyFile(Path path, HolderLookup.Provider provider) {
+        if (!Files.exists(path)) {
+            return Optional.empty();
+        }
+        try {
+            CompoundTag tag = NbtIo.readCompressed(path, NbtAccounter.unlimitedHeap());
+            return CODEC.parse(provider.createSerializationContext(NbtOps.INSTANCE), tag.getCompoundOrEmpty("data"))
+                    .resultOrPartial(err -> Log.error("Can't parse global variables from {}: {}", path, err));
+        } catch (IOException e) {
+            Log.error("Can't read global variables from {}: {}", path, e.getMessage());
+            return Optional.empty();
+        }
     }
 
     private static ServerLevel getOverworld() {
