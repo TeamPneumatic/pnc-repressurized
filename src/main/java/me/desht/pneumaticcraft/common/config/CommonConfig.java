@@ -280,7 +280,7 @@ public class CommonConfig {
                 .translation("pneumaticcraft.config.common.machine_properties.electric_compressor_efficiency")
                 .defineInRange("electric_compressor_efficiency", 40, 0, Integer.MAX_VALUE);
         machines.electrostaticLightningChance = builder
-                .comment("Base chance (1/x) per tick of a lightning strike on/around the Electrostatic Generator")
+                .comment("Base chance (1/x) per tick of a lightning strike on/around the Electrostatic Generator. Lower numbers increase base strike chance, but setting to 0 disables.")
                 .translation("pneumaticcraft.config.common.machine_properties.electrostatic_lightning_chance")
                 .defineInRange("electrostatic_lightning_chance", 100000, 0, Integer.MAX_VALUE);
         machines.elevatorBaseBlocksPerBase = builder

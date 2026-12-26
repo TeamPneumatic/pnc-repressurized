@@ -121,16 +121,18 @@ public class ElectrostaticCompressorBlockEntity extends AbstractAirHandlingBlock
 
     public int getStrikeChance() {
         float strikeChance = ConfigHelper.common().machines.electrostaticLightningChance.get();
+        if (strikeChance == 0f) return 0;
         if (nonNullLevel().isRaining()) strikeChance *= 0.5f;  // slightly more likely if raining
         if (nonNullLevel().isThundering()) strikeChance *= 0.2f; // much more likely if thundering
         strikeChance *= (1f - (0.02f * ironBarsAbove));
-        return (int) strikeChance;
+        return Math.max(1, (int) strikeChance);
     }
 
     private void maybeLightningStrike() {
         Level level = nonNullLevel();
         RandomSource rnd = level.getRandom();
-        if (rnd.nextInt(getStrikeChance()) == 0) {
+        int strikeChance = getStrikeChance();
+        if (strikeChance > 0 && rnd.nextInt(strikeChance) == 0) {
             int dist = rnd.nextInt(6);
             float angle = rnd.nextFloat() * (float)Math.PI * 2;
             int x = (int)(getBlockPos().getX() + dist * Mth.sin(angle));
