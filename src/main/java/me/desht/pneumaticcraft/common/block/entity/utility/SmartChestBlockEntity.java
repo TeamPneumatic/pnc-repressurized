@@ -492,8 +492,7 @@ public class SmartChestBlockEntity extends AbstractTickingBlockEntity
                 if (!filter[i].isEmpty()) {
                     CompoundTag subTag = new CompoundTag();
                     subTag.putInt("Slot", i);
-                    filter[i].save(provider, subTag);
-                    l.add(subTag);
+                    l.add(filter[i].save(provider, subTag));
                 }
             }
             tag.put("Filter", l);
