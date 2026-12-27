@@ -156,6 +156,10 @@ public class JetBootsHandler extends BaseArmorUpgradeHandler<JetBootsHandler.Jet
         }
 
         if (jetbootsAirUsage != 0 && !player.level().isClientSide()) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                // don't get kicked for flying on servers with allow-flight=false
+                serverPlayer.connection.resetFlyingTicks();
+            }
             if (jbLocal.getPrevJetBootsAirUsage() == 0) {
                 // jet boots starting up
                 NetworkHandler.sendToAllTracking(new PacketPlayMovingSound(MovingSounds.Sound.JET_BOOTS, MovingSoundFocus.of(player)), player.level(), player.blockPosition());
