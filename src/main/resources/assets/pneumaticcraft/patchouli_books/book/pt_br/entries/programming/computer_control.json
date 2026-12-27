@@ -7,7 +7,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "O widget $(thing)Controle de Computador/$ permite que $(l:tools/drone)Drones/$ sejam controlados via computadores $(thing)ComputerCraft/$ ou $(thing)OpenComputers/$. Consulte a $(l:machines/drone_interface)Interface de Drone/$ para obter mais informações sobre como fazer isso."
+      "text": "O widget $(thing)Controle de Computador/$ permite que $(l:tools/drone)Drones/$ (e $(l:programming/programmable_controller)Controladores Programáveis/$) sejam controlados via computadores $(thing)ComputerCraft/$ ou $(thing)OpenComputers/$. Consulte a $(l:machines/drone_interface)Interface de Drone/$ para obter mais informações sobre como fazer isso."
     },
     {
       "type": "image",
