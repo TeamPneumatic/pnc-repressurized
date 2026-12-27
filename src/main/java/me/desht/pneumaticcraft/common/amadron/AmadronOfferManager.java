@@ -93,6 +93,8 @@ public enum AmadronOfferManager {
     private final Map<Identifier, AmadronOffer> activeOffers = new LinkedHashMap<>();
     // rebuild offers?  true initially and after a /reload
     private boolean rebuildRequired = true;
+    // true if villager trades couldn't be discovered yet because no overworld chunk was loaded
+    private boolean villagerDiscoveryPending = false;
 
     public static AmadronOfferManager getInstance() {
         return INSTANCE;
@@ -349,13 +351,18 @@ public enum AmadronOfferManager {
         }
     }
 
-    private void discoverVillagerTrades(ServerLevel serverLevel) {
-        if (!villagerTrades.isEmpty()) return;
+    /**
+     * Discover all the possible villager trades. This needs a loaded overworld chunk, which isn't always available: a
+     * dedicated server has no loaded chunks until a player joins.
+     *
+     * @return true if discovery is complete, false if it needs to be tried again later
+     */
+    private boolean discoverVillagerTrades(ServerLevel serverLevel) {
+        if (!villagerTrades.isEmpty()) return true;
 
         BlockPos loadedPos = findLoadedPos(serverLevel);
         if (loadedPos == null) {
-            Log.warning("can't find a loaded blockpos in overworld!? skipping Amadron villager trades discovery");
-            return;
+            return false;
         }
 
         Set<Holder.Reference<VillagerProfession>> validSet = new HashSet<>();
@@ -382,6 +389,8 @@ public enum AmadronOfferManager {
                 }));
 
         validProfessions.addAll(validSet);
+
+        return true;
     }
 
     private boolean shouldSkipTrade(VillagerTrade trade) {
@@ -435,10 +444,15 @@ public enum AmadronOfferManager {
                 }
             });
 
-            discoverVillagerTrades(level);
+            villagerDiscoveryPending = !discoverVillagerTrades(level);
             compileActiveOffersList();
 
             rebuildRequired = false;
+        } else if (villagerDiscoveryPending && discoverVillagerTrades(level)) {
+            Log.debug("Discovered villager trades, updating Amadron offer list");
+
+            villagerDiscoveryPending = false;
+            compileActiveOffersList();
         }
     }
 
