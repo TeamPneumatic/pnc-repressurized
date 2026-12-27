@@ -43,6 +43,7 @@ jobs:
       - name: Publish to Curseforge/Modrinth
         run: ./gradlew publishMods --no-daemon
         env:
+          TAG: ${{ github.ref_name }}
           CHANGELOG: ${{ github.event.release.body }}
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
