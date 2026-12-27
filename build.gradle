@@ -22,18 +22,11 @@ ext {
 }
 
 // All jar files from this folder will be added automatically as runtime-only mod dependencies
-def extraModsDir = "extra-mods-${minecraft_version}"
+//def extraModsDir = "extra-mods-${minecraft_version}"
 
 repositories {
 	mavenLocal()
 	mavenCentral()
-	flatDir {
-		name "extra-mods"
-		dir file(extraModsDir)
-		content {
-			includeGroup "extra-mods"
-		}
-	}
 	maven {
 		url "https://www.cursemaven.com"
 		content {
@@ -226,16 +219,6 @@ dependencies {
 //	compileOnly("curse.maven:thermal_locomotion-406959:${thermal_locomotion_curse_id}")
 
 //	compileOnly("net.darkhax.gamestages:GameStages-Forge-1.20.1:${gamestages_version}")
-
-	// Locally sourced extra mods for runtime (i.e. testing) - thanks AE2 for this idea
-	for (extraModJar in fileTree(dir: extraModsDir, include: '*.jar')) {
-		def basename = extraModJar.name.substring(0, extraModJar.name.length() - ".jar".length())
-		def versionSep = basename.lastIndexOf('-')
-		assert versionSep != -1
-		def artifactId = basename.substring(0, versionSep)
-		def version = basename.substring(versionSep + 1)
-		localRuntime("extra-mods:$artifactId:$version")
-	}
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -257,12 +240,14 @@ jar {
 	from sourceSets.api.output
 }
 
-task apiJar(type: Jar, dependsOn: apiClasses) {
+tasks.register('apiJar', Jar) {
+	dependsOn apiClasses
 	archiveClassifier = 'api'
 	from sourceSets.api.output
 }
 
-task sourcesJar(type: Jar, dependsOn: classes) {
+tasks.register('sourcesJar', Jar) {
+	dependsOn classes
 	archiveClassifier = 'sources'
 	from sourceSets.main.allSource
 	from sourceSets.api.allSource
@@ -314,10 +299,45 @@ tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
+
+ext.createChangelog = () -> {
+	assert project != null
+	assert project.mod_version != null
+
+	def changelogFile = rootProject.file('Changelog.md')
+	if (!changelogFile.exists()) {
+		return "No changelog provided"
+	}
+
+	def changelogData = changelogFile.text as String
+	def changelogLines = changelogData.split('\n')
+
+	def changelogOutput = ""
+	def inVersion = false
+	for (def line : changelogLines) {
+		if (line.startsWith("# ")) {
+			continue
+		}
+		if (line.startsWith("## ")) {
+			def wasInVersion = inVersion
+			inVersion = line.contains(mod_version.toString())
+			if (wasInVersion && !inVersion) {
+				break
+			}
+		}
+
+		if (inVersion) {
+			changelogOutput += line + '\n'
+		}
+	}
+
+	return changelogOutput.trim() + '\n'
+}
+
 def releaseType = ext.isAlpha ? ReleaseType.ALPHA : (ext.isBeta ? ReleaseType.BETA : ReleaseType.STABLE)
 publishMods {
 	dryRun = providers.environmentVariable("CURSEFORGE_TOKEN").getOrNull() == null
-	changelog = providers.environmentVariable("CHANGELOG").orElse("dryrun")
+	changelog = createChangelog()
 	version = mod_version
 	type = releaseType
 	file = jar.archiveFile
