@@ -1,0 +1,22 @@
+{
+  "name": "Комплект: Умный",
+  "icon": "pneumaticcraft:smart_chest_kit",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:printed_circuit_board",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Комплект улучшения/$ превращает любой деревянный или $(l:machines/reinforced_chest)укрепленный сундук/$ в $(l:machines/smart_chest)умный/$ прямо на месте, вместе с содержимым. Щелкните комплектом по подходящему сундуку $(thing)Shift + ПКМ/$."
+    },
+    {
+      "type": "text",
+      "text": "$(p)Прежний сундук вернется вам предметом: после $(item)укрепленного/$ - укрепленный, после $(item)деревянного/$ - деревянный."
+    },
+    {
+      "title": "Комплект: Умный",
+      "type": "crafting",
+      "text": "Создание комплекта улучшения.$(p)Умный сундук должен быть совсем пустым и без настроек.",
+      "recipe": "pneumaticcraft:smart_chest_kit"
+    }
+  ]
+}

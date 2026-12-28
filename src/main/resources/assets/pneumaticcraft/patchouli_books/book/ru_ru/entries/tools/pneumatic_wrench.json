@@ -1,0 +1,21 @@
+{
+  "name": "Гаечный пневмоключ",
+  "icon": "pneumaticcraft:pneumatic_wrench[pneumaticcraft:air=30000]",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это $(thing)гаечный ключ/$ мода $(pncr). Он умеет многое, например:$(p)$(li)$(thing)ПКМ/$ по блокам, ванильным и из модов: повернуть их$(li)$(thing)Shift + ПКМ/$ по машинам $(pncr): снять их, сохранив внутри улучшения и воздух."
+    },
+    {
+      "type": "text",
+      "text": "$(li)$(thing)ПКМ/$ по $(l:tools/drone)дронам/$: разобрать их, дрон выпадет предметом.$(li)$(thing)ПКМ/$ по $(l:tubes/pressure_tubes)напорным трубам/$: закрыть или открыть стороны, чтобы отделить части сети друг от друга.$(p)Перед работой зарядите $(item)гаечный пневмоключ/$ на $(l:machines/charging_station)станции заправки/$."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание гаечного пневмоключа",
+      "recipe": "pneumaticcraft:pneumatic_wrench"
+    }
+  ]
+}
