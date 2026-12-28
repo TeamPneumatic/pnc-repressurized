@@ -1,0 +1,23 @@
+{
+  "name": "Активатор спаунера",
+  "icon": "pneumaticcraft:spawner_agitator",
+  "category": "pneumaticcraft:spawning",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Поставьте его на ванильный $(item)спаунер/$, и он $(thing)растормошит/$ его:$(li)Спаунер будет работать, даже если рядом нет игроков$(li)Мобы не исчезнут, когда игроки уйдут$(p)Как насчет фермы мобов?$(p)Чтобы снять активатор, щелкните по нему $(thing)Shift + ПКМ/$ $(l:logistics/logistics_configurator)логистическим пневмоключом/$."
+    },
+    {
+      "type": "text",
+      "flag": "mod:apotheosis",
+      "title": "Apotheosis",
+      "text": "$(thing)Apotheosis/$ - мод, который (среди прочего) позволяет сильно менять ванильные спаунеры. Он переделывает их внутри так, что активатор спаунера не может работать с ними полностью. Раз у вас установлен Apotheosis, активатор лишь не дает мобам исчезать, когда игроки далеко. Чтобы мобы появлялись без игроков, используйте возможности Apotheosis."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание активатора спаунера",
+      "recipe": "pneumaticcraft:spawner_agitator"
+    }
+  ]
+}

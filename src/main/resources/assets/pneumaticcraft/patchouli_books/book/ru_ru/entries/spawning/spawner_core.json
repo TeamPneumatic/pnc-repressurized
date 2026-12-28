@@ -1,0 +1,30 @@
+{
+  "name": "Ядро спаунера",
+  "icon": "pneumaticcraft:spawner_core",
+  "category": "pneumaticcraft:spawning",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Ядро спаунера/$ - бьющееся сердце ванильного $(item)спаунера/$. В нем хранится эссенция моба, который будет появляться.$(p)Ядро можно силой вытащить из спаунера $(l:spawning/spawner_extractor)экстрактором спаунера/$ или сделать самому, а потом вставить в более мощный $(l:spawning/pressurized_spawner)герметичный спаунер/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:spawner_core",
+      "text": "Получить ядро спаунера можно двумя способами:$(li)Силой вытащить его из спаунера $(l:spawning/spawner_extractor)экстрактором спаунера/$ (готовьтесь к бою!). Такое ядро на 100% заполнено эссенцией моба из этого спаунера.$(li)Создать пустое ядро и наполнить его эссенцией мобов в $(l:spawning/vacuum_trap)вакуумной ловушке/$."
+    },
+    {
+      "type": "text",
+      "text": "В ядре, наполненном $(item)вакуумной ловушкой/$, может оказаться эссенция разных мобов. Хорошо это или плохо, решать вам.$(p)$(thing)ПКМ/$ с ядром в руке выпускает из него случайного моба, но это лотерея. Получить $(thing)вакуумной ловушкой/$ ядро с одним мобом на 100% непросто: придется постараться."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание оболочки. Из нее делают само $(item)ядро спаунера/$.",
+      "recipe": "pneumaticcraft:spawner_core_shell"
+    },
+    {
+      "type": "pneumaticcraft:thermo_plant",
+      "recipe": "pneumaticcraft:thermo_plant/spawner_core"
+    }
+  ]
+}
