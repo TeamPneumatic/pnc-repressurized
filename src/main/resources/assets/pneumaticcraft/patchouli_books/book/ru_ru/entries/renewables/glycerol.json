@@ -1,0 +1,28 @@
+{
+  "name": "Глицерин",
+  "icon": "pneumaticcraft:glycerol",
+  "category": "pneumaticcraft:renewables",
+  "advancement": "pneumaticcraft:ethanol",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Глицерин/$ - побочный продукт производства $(l:renewables/biodiesel)биодизеля/$, но и сам по себе очень полезен. Зачем он нужен, написано на следующих страницах."
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:bandage",
+      "text": "$(thing)Бинт/$ быстро лечит 3 сердца. Быстро, но не мгновенно: удерживайте ПКМ 2 секунды, чтобы его наложить, а следующий можно будет использовать через 8 секунд."
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:speed_upgrade_from_glycerol",
+      "text": "Вдвое больше, чем из $(thing)сахара/$. Что тут может не нравиться? К тому же это бережет вашу драгоценную $(l:components/lubricant)смазку/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "minecraft:furnace",
+      "title": "Как топливо",
+      "text": "$(thing)Глицерин/$ и горит неплохо: как 4 $(thing)доски/$ или половина куска $(thing)угля/$."
+    }
+  ]
+}
