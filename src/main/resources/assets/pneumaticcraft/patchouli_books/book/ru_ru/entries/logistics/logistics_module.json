@@ -1,0 +1,17 @@
+{
+  "name": "Модуль: Логистика",
+  "icon": "pneumaticcraft:logistics_module",
+  "category": "pneumaticcraft:logistics",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Подробности - в статье $(l:tubes/logistics_module)\"Модуль: Логистика\"/$ раздела $(thing)\"Трубы и модули\"/$."
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:logistics_module",
+      "text": "Создание модуля логистики"
+    }
+  ]
+}
