@@ -1,0 +1,59 @@
+{
+  "name": "Фильтры существ",
+  "icon": "minecraft:player_head",
+  "category": "pneumaticcraft:base_concepts",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Фильтры существ/$ встречаются в $(pncr) там, где нужно указать, на каких $(thing)существ/$ действует машина или инструмент.$(p)Почти везде, где вводят фильтр, можно открыть справку: удерживайте клавишу $(thing)F1/$."
+    },
+    {
+      "type": "text",
+      "text": "Чтобы выбрать вид существ, укажите его название: например, $(#800)creeper/$ означает $(thing)minecraft:creeper/$. Чтобы выбрать существо с именем (в том числе игрока), возьмите имя в кавычки: $(#800)'Minemaarten'/$ или $(#800)'desht'/$.$(p)Чтобы выбрать целую $(italic)группу/$ существ (животных, агрессивных мобов, всех игроков), поставьте в начале '@'. Дальше идут примеры и все $(thing)обозначения с @/$."
+    },
+    {
+      "type": "text",
+      "title": "Примеры",
+      "text": "$(li)$(#800)@player/$ - все игроки$(li)$(#800)@mob/$ - все агрессивные существа$(li)$(#800)@animal/$ - все мирные существа (животные)$(li)$(#800)@animal(age=adult)/$ - все взрослые животные$(li)$(#800)@animal(age=baby)/$ - все детеныши животных$(li)$(#800)@animal(breedable=yes)/$ - все животные, готовые к размножению$(li)$(#800)sheep(shearable=yes)/$ - все овцы, которых можно остричь"
+    },
+    {
+      "type": "text",
+      "title": "Примеры (прод.)",
+      "text": "$(li)$(#800)sheep(shearable=yes,color=black)/$ - все черные овцы, которых можно остричь$(li)$(#800)wolf(color=blue)/$ - все волки и собаки с синим ошейником$(li)$(#800)cat(color=white)/$ - все кошки с белым ошейником$(li)$(#800)@minecart/$ - вагонетки$(li)$(#800)@boat/$ - лодки$(li)$(#800)@living/$ - все живые существа$(li)$(#800)@item/$ - выброшенные предметы$(li)$(#800)@orb/$ - сферы опыта"
+    },
+    {
+      "type": "text",
+      "title": "Примеры (прод.)",
+      "text": "$(li)$(#800)@drone/$ - $(l:tools/drone)дроны/$$(li)$(#800)@mob(mod=minecraft)/$ - агрессивные мобы, но только из пространства имен $(thing)minecraft/$$(li)$(#800)Creeper/$ - криперы$(li)$(#800)'MineMaarten'/$ (или $(#800)\"Minemaarten\"/$) - существо по имени 'MineMaarten'$(li)$(#800)c*/$ - все, чье название начинается с 'c' (например, creeper или cow)$(li)$(#800)*pig*/$ - все, у кого в названии есть 'pig' (например, pig или zombified_piglin)"
+    },
+    {
+      "type": "text",
+      "text": "$(li)$(#800)@player(team=team1)/$ - игроки из ванильной команды \"team1\" (/team)$(li)$(#800)@player(holding=stick)/$ - игроки, у которых сейчас в руке палка$(li)$(#800)@player(holding=#minecraft:planks)/$ - игроки, у которых в руке любой предмет с тегом $(thing)minecraft:planks/$"
+    },
+    {
+      "type": "text",
+      "flag": "mod:ftbteams",
+      "text": "$(li)$(#800)@player(ftbteam=<uuid>|<shortname>)/$ - игроки из команды $(l:https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge)FTB Teams/$ с этим UUID или коротким именем.$(p)Можно указать и роль: $(#800)ftbteam_officer/$, $(#800)ftbteam_owner/$ и $(#800)ftbteam_ally/$ - игроки, которые в команде (как минимум) офицеры, владельцы или союзники, а $(#800)ftbteam_enemy/$ - игроки, отмеченные как враги команды."
+    },
+    {
+      "type": "text",
+      "text": "Регистр не важен: и $(#800)zombie/$, и $(#800)Zombie/$ означают зомби.$(p)Можно задать $(thing)список/$ фильтров через ';' (точку с запятой), тогда подойдет $(italic)любой из них/$:$(li)$(#800)creeper;zombie/$ - и криперы, $(italic)и/$ зомби."
+    },
+    {
+      "type": "text",
+      "text": "Знак '!' в начале фильтра означает \"все, кроме\":$(li)$(#800)!@player/$ - все, кто $(italic)не/$ игрок$(li)$(#800)!Creeper;Zombie/$ - все, кто не крипер $(italic)и не/$ зомби$(li)$(#800)Creeper;!Zombie/$ - $(#f00)ошибка/$: '!' можно ставить только в самом начале фильтра/$$(p)$(bold)Важно:/$ в фильтрах $(l:tools/drone)дронов/$ на виджете $(l:programming/text)\"Текст\"/$ знак '!' не работает: присоедините этот виджет слева, как обычно."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "pneumaticcraft:tools/micromissiles",
+        "pneumaticcraft:tubes/air_grate_module",
+        "pneumaticcraft:armor/pneumatic_helmet",
+        "pneumaticcraft:machines/sentry_turret",
+        "pneumaticcraft:machines/universal_sensor",
+        "pneumaticcraft:programming/text"
+      ],
+      "text": "$(italic)Машины и инструменты с фильтром существ/$"
+    }
+  ]
+}

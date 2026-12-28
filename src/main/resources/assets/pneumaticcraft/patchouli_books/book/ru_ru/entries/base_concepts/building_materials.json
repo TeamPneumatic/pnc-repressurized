@@ -1,0 +1,70 @@
+{
+    "name": "Стройматериалы",
+    "icon": "pneumaticcraft:reinforced_bricks",
+    "category": "pneumaticcraft:base_concepts",
+    "pages": [
+        {
+            "type": "text",
+            "text": "$(pncr) добавляет набор блоков из $(thing)укрепленного камня/$: их делают из $(item)камня/$ и небольшого количества $(item)сжатого железа/$. Укрепленный камень в том или ином виде нужен для многих рецептов.$(p)Из него хорошо и строить: все его виды отлично выдерживают взрывы."
+        },
+        {
+            "type": "spotlight",
+            "item": "pneumaticcraft:compressed_stone",
+            "text": "Есть и $(thing)сжатый камень/$ с разными блоками из него: он пригодится для отделки. Как и $(thing)укрепленный камень/$, он отлично выдерживает взрывы."
+        },
+        {
+            "title": "Камень и плита",
+            "type": "crafting",
+            "recipe": "pneumaticcraft:reinforced_stone",
+            "recipe2": "pneumaticcraft:reinforced_stone_slab"
+        },
+        {
+            "type": "crafting",
+            "recipe": "pneumaticcraft:reinforced_bricks",
+            "recipe2": "pneumaticcraft:reinforced_bricks_from_tile"
+        },
+        {
+            "title": "Плитка и ступеньки",
+            "type": "crafting",
+            "recipe": "pneumaticcraft:reinforced_brick_tile",
+            "recipe2": "pneumaticcraft:reinforced_brick_stairs"
+        },
+        {
+            "title": "Плита и стена",
+            "type": "crafting",
+            "recipe": "pneumaticcraft:reinforced_brick_slab",
+            "recipe2": "pneumaticcraft:reinforced_brick_wall"
+        },
+        {
+            "title": "Укрепленный столб",
+            "type": "crafting",
+            "recipe": "pneumaticcraft:reinforced_brick_pillar"
+        },
+        {
+            "type": "pneumaticcraft:pressure_chamber",
+            "recipe": "pneumaticcraft:pressure_chamber/compressed_stone"
+        },
+        {
+            "type": "crafting",
+            "recipe": "pneumaticcraft:compressed_stone_slab",
+            "recipe2": "pneumaticcraft:compressed_brick_pillar"
+        },
+        {
+            "type": "crafting",
+            "recipe": "pneumaticcraft:compressed_bricks",
+            "recipe2": "pneumaticcraft:compressed_bricks_from_tile"
+        },
+        {
+            "title": "Плитка и ступеньки",
+            "type": "crafting",
+            "recipe": "pneumaticcraft:compressed_brick_tile",
+            "recipe2": "pneumaticcraft:compressed_brick_stairs"
+        },
+        {
+            "title": "Плита и стена",
+            "type": "crafting",
+            "recipe": "pneumaticcraft:compressed_brick_slab",
+            "recipe2": "pneumaticcraft:compressed_brick_wall"
+        }
+    ]
+}

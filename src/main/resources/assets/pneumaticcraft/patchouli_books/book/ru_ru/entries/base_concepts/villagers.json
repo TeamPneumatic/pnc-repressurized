@@ -1,0 +1,17 @@
+{
+  "name": "Жители-механики",
+  "icon": "minecraft:emerald",
+  "category": "pneumaticcraft:base_concepts",
+  "pages": [
+    {
+      "type": "text",
+      "text": "До вас дошли слухи о $(thing)жителе/$, у которого есть интересные детали для $(pncr). Говорят, с ним что-то стряслось в $(l:manufacturing/pressure_chamber)барокамере/$? Так или иначе, теперь он сидит у себя дома, а дом его стоит в деревне. Если такого дома нет, попробуйте $(l:machines/charging_station)станцию заправки/$: вдруг она приглянется безработным жителям..."
+    },
+    {
+      "type": "entity",
+      "name": "Механик",
+      "entity": "minecraft:villager{VillagerData:{profession:'pneumaticcraft:mechanic'}}",
+      "text": "$(italic)Не в восторге от $(l:tools/amadron_tablet)Амадрон/$."
+    }
+  ]
+}
