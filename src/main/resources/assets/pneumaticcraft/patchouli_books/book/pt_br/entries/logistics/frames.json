@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "$(thing)Molduras Logísticas/$ são dispositivos acopláveis que são colocados em inventários ou tanques para marcá-los como parte de um $(thing)Sistema Logístico/$.$(p)Molduras posicionadas podem ser configuradas $(thing)clicando com o botão direito/$ com um $(l:tools/logistics_configurator)Configurador Logístico/$, e removidas $(thing)clicando com Shift+botão direito/$ com o Configurador. Molduras também podem ser configuradas na mão clicando com o botão direito no item."
+      "text": "$(thing)Molduras Logísticas/$ são dispositivos acopláveis que são colocados em inventários ou tanques para marcá-los como parte de um $(thing)Sistema Logístico/$.$(p)Molduras posicionadas podem ser configuradas $(thing)clicando com o botão direito/$ com um $(l:logistics/logistics_configurator)Configurador Logístico/$, e removidas $(thing)clicando com Shift+botão direito/$ com o Configurador. Molduras também podem ser configuradas na mão clicando com o botão direito no item."
     },
     {
       "type": "text",

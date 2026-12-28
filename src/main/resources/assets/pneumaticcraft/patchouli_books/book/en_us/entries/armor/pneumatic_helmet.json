@@ -38,7 +38,7 @@
     {
       "type": "spotlight",
       "item": "pneumaticcraft:search_upgrade",
-      "text": "Do you know the problem of trying to find a certain item in your base, which has many many chests? If so, then the $(l:base_concepts/upgrades#item_searcher)Search Upgrade/$ is for you. You can search for an item in the GUI: either browse to the item you're looking for with the scrollbar, or type the item name in the search box. When you've found the item, put it in the Target slot."
+      "text": "Do you know the problem of trying to find a certain item in your base, which has many many chests? If so, then the $(l:base_concepts/upgrades#search)Search Upgrade/$ is for you. You can search for an item in the GUI: either browse to the item you're looking for with the scrollbar, or type the item name in the search box. When you've found the item, put it in the Target slot."
     },
     {
       "type": "text",

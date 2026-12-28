@@ -17,7 +17,7 @@
     {
       "type": "text",
       "title": "Open Computers",
-      "text": "コンピュータを$(item)アダプター/$を使用して$(pnc)マシンに接続する必要があります。そうするとOCコンポーネントとして表示されます。OCのLua環境で$(thing)=components.list()/$を実行すると表示されます。次に、次のいずれかの関数を使用できます。たとえば、$(thing)p = components.air_compressor.getPressure()/$は接続されている$(item)エアコンプレッサー/$の現在の圧力を取得します。",
+      "text": "コンピュータを$(item)アダプター/$を使用して$(pncr)マシンに接続する必要があります。そうするとOCコンポーネントとして表示されます。OCのLua環境で$(thing)=components.list()/$を実行すると表示されます。次に、次のいずれかの関数を使用できます。たとえば、$(thing)p = components.air_compressor.getPressure()/$は接続されている$(item)エアコンプレッサー/$の現在の圧力を取得します。",
       "flag": "mod:opencomputers"
     },
     {

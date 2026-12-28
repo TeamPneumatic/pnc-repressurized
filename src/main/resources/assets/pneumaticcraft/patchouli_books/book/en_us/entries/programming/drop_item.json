@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "This will make the $(l:tools/drone)Drone/$ drop items from its inventory in the connected $(l:programming/area)Area/$. By $(thing)right-clicking/$ the $(thing)Drop Item/$ widget you can specify how many items per position in the area may be dropped. You can also toggle between $(thing)Random/$ and $(thing)Straight/$ modes, which mean it will drop the item with a small random offset (like a vanilla $(item)Dropper)/$, or drop the item straight down, respectively."
+      "text": "This will make the $(l:tools/drone)Drone/$ drop items from its inventory in the connected $(l:programming/area)Area/$. By $(thing)right-clicking/$ the $(thing)Drop Item/$ widget you can specify how many items per position in the area may be dropped. You can also toggle between $(thing)Random/$ and $(thing)Straight/$ modes, which mean it will drop the item with a small random offset (like a vanilla $(item)Dropper/$), or drop the item straight down, respectively."
     },
     {
       "type": "text",

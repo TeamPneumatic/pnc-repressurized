@@ -122,7 +122,7 @@
     {
       "title": "getAllActions()",
       "type": "text",
-      "text": "$(#800)getAllActions()/$$(p)現在選択可能なすべてのアクション($(thing)pneumaticcraft:dig/$や$(thing)pneumaticcraft:place'/$など)のテーブルを返します。これらの各アクションは$(l:programming/programmer#ids)プログラマー/$GUIで使用可能なプログラミングウィジェットに直接対応しています。$(p)注: $(thing)pneumaticcraft:/$で始まるアクション(すべてデフォルトのアクション)の場合、$(thing)pneumaticcraft:/$プレフィックスはオプションです。"
+      "text": "$(#800)getAllActions()/$$(p)現在選択可能なすべてのアクション($(thing)pneumaticcraft:dig/$や$(thing)pneumaticcraft:place/$など)のテーブルを返します。これらの各アクションは$(l:programming/programmer#ids)プログラマー/$GUIで使用可能なプログラミングウィジェットに直接対応しています。$(p)注: $(thing)pneumaticcraft:/$で始まるアクション(すべてデフォルトのアクション)の場合、$(thing)pneumaticcraft:/$プレフィックスはオプションです。"
     },
     {
       "title": "getAreaTypes()",

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "Isso fará com que o $(l:tools/drone)Drone/$ solte itens de seu inventário na $(l:programming/area)Área/$ conectada. Ao $(thing)clicar com o botão direito/$ no widget $(thing)Soltar Item/$, você pode especificar quantos itens por posição na área podem ser soltos. Você também pode alternar entre os modos $(thing)Aleatório/$ e $(thing)Direto/$, o que significa que ele soltará o item com um pequeno desvio aleatório (como um $(item)Ejetor/$ vanilla)/$, ou soltará o item diretamente para baixo, respectivamente."
+      "text": "Isso fará com que o $(l:tools/drone)Drone/$ solte itens de seu inventário na $(l:programming/area)Área/$ conectada. Ao $(thing)clicar com o botão direito/$ no widget $(thing)Soltar Item/$, você pode especificar quantos itens por posição na área podem ser soltos. Você também pode alternar entre os modos $(thing)Aleatório/$ e $(thing)Direto/$, o que significa que ele soltará o item com um pequeno desvio aleatório (como um $(item)Ejetor/$ vanilla), ou soltará o item diretamente para baixo, respectivamente."
     },
     {
       "type": "text",

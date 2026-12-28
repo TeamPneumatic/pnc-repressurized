@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "Estes componentes são usados principalmente para configurar uma $(l:programming/security_station)Estação de Segurança/$, mas alguns também são usados como componentes de fabricação, e o $(l:components/network_components#network_storage)Armazenamento de Dados de Rede/$ e $(l:components/network_components#network_api)API de Rede/$ podem ser usados para armazenar programas de $(l:tools/drone)Drone/$."
+      "text": "Estes componentes são usados principalmente para configurar uma $(l:machines/security_station)Estação de Segurança/$, mas alguns também são usados como componentes de fabricação, e o $(l:components/network_components#network_storage)Armazenamento de Dados de Rede/$ e $(l:components/network_components#network_api)API de Rede/$ podem ser usados para armazenar programas de $(l:tools/drone)Drone/$."
     },
     {
       "type": "crafting",

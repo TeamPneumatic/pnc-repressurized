@@ -72,7 +72,7 @@
       "type": "text",
       "title": "Thaumcraft",
       "flag": "mod:thaumcraft",
-      "text": "$(l:base_concepts/upgrades#thaumcraft)Thaumcraft アップグレード/$ は、対応する $(thing)Thaumaturgeの防具/$と同等のvis割引を防具に提供します。さらに$(l:armor/helmet)ヘルメット/$にインストールされた Thaumcraft アップグレードは$(item)Goggles of Revealing/$として機能し、$(thing)オーラノード/$を表示し、コンテナ内の$(thing)側面/$の量を表示します。"
+      "text": "$(l:base_concepts/upgrades#thaumcraft)Thaumcraft アップグレード/$ は、対応する $(thing)Thaumaturgeの防具/$と同等のvis割引を防具に提供します。さらに$(l:armor/pneumatic_helmet)ヘルメット/$にインストールされた Thaumcraft アップグレードは$(item)Goggles of Revealing/$として機能し、$(thing)オーラノード/$を表示し、コンテナ内の$(thing)側面/$の量を表示します。"
     }
   ]
 }
