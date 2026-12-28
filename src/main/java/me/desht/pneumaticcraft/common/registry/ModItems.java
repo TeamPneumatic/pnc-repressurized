@@ -86,7 +86,6 @@ public class ModItems {
     public static final DeferredItem<Item> SMART_CHEST_KIT = ITEMS.registerItem("smart_chest_kit", AbstractChestUpgradeKitItem.Smart::new);
     public static final DeferredItem<Item> RAW_SALMON_TEMPURA = ITEMS.registerSimpleItem("raw_salmon_tempura");
     public static final DeferredItem<Item> UNASSEMBLED_NETHERITE_DRILL_BIT = ITEMS.registerSimpleItem("unassembled_netherite_drill_bit");
-    public static final DeferredItem<Item> COPPER_NUGGET = ITEMS.registerSimpleItem("copper_nugget");
     public static final DeferredItem<Item> UNASSEMBLED_REINFORCED_PRESSURE_CHAMBER_VALVE = ITEMS.registerSimpleItem("unassembled_reinforced_pressure_chamber_valve");
 
     public static final DeferredItem<Item> SOURDOUGH_BREAD = registerFood("sourdough_bread", ModFoods.SOURDOUGH);

@@ -72,8 +72,6 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
 
         addItemsToTag(PneumaticCraftTags.Items.PLASTIC_SHEETS, ModItems.PLASTIC);
         addItemsToTag(PneumaticCraftTags.Items.FLOUR, ModItems.WHEAT_FLOUR);
-        addItemsToTag(Tags.Items.NUGGETS, ModItems.COPPER_NUGGET);
-        addItemsToTag(PneumaticCraftTags.Items.NUGGETS_COPPER, ModItems.COPPER_NUGGET);
         addItemsToTag(PneumaticCraftTags.Items.REINFORCED_CHEST_DISALLOWED, ModBlocks.REINFORCED_CHEST, ModBlocks.SMART_CHEST);
         appendToTag(PneumaticCraftTags.Items.REINFORCED_CHEST_DISALLOWED, Tags.Items.SHULKER_BOXES);
         addItemsToTag(PneumaticCraftTags.Items.LOGISTIC_FRAMES,
@@ -94,7 +92,7 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         appendToTag(ItemTags.DURABILITY_ENCHANTABLE, PneumaticCraftTags.Items.MINIGUN_AMMO);
 
         appendToTag(PneumaticCraftTags.Items.WIRING, Tags.Items.NUGGETS_GOLD);
-        appendToTag(PneumaticCraftTags.Items.WIRING, PneumaticCraftTags.Items.NUGGETS_COPPER);
+        appendToTag(PneumaticCraftTags.Items.WIRING, Tags.Items.NUGGETS_COPPER);
 
         addItemsToTag(PneumaticCraftTags.Items.UPGRADE_COMPONENTS, ModItems.UPGRADE_MATRIX, () -> Items.LAPIS_LAZULI);
 

@@ -105,7 +105,6 @@ public class PneumaticCraftTags {
         public static final TagKey<Item> STORAGE_BLOCKS_COMPRESSED_IRON = commonTag("storage_blocks/compressed_iron");
         public static final TagKey<Item> GEARS = commonTag("gears");
         public static final TagKey<Item> GEARS_COMPRESSED_IRON = commonTag("gears/compressed_iron");
-        public static final TagKey<Item> NUGGETS_COPPER = commonTag("nuggets/copper");
 
         public static final TagKey<Item> CURIO = tag("curios", "curio");
 

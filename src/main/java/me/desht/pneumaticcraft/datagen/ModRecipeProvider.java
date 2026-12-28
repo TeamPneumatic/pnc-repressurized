@@ -307,15 +307,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 'I', PneumaticCraftTags.Items.INGOTS_COMPRESSED_IRON
         ).save(consumer);
 
-        shapeless(ModItems.COPPER_NUGGET.get(), 9, Items.COPPER_INGOT,
-                Items.COPPER_INGOT
-        ).save(consumer);
-
-        shaped(Items.COPPER_INGOT, Items.COPPER_INGOT,
-                "NNN/NNN/NNN",
-                'N', ModItems.COPPER_NUGGET.get()
-        ).save(consumer, recipeId("copper_ingot_from_nugget"));
-
         shaped(ModBlocks.DISPLAY_TABLE.get(), ModBlocks.REINFORCED_STONE.get(),
                 "SSS/I I",
                 'S', ModBlocks.REINFORCED_STONE_SLAB.get(),
