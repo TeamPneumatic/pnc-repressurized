@@ -1,0 +1,16 @@
+{
+  "name": "Матрица улучшений",
+  "icon": "pneumaticcraft:upgrade_matrix",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:tp_plant",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Матрица улучшений/$ заменяет $(item)лазурит/$ в рецептах любых $(l:base_concepts/upgrades)улучшений/$. С ней лазурита уходит намного меньше: это выручит, если его мало, а улучшений нужно много."
+    },
+    {
+      "type": "pneumaticcraft:thermo_plant",
+      "recipe": "pneumaticcraft:thermo_plant/upgrade_matrix"
+    }
+  ]
+}

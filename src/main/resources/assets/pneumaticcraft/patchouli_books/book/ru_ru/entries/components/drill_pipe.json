@@ -1,0 +1,17 @@
+{
+  "name": "Буровая труба",
+  "icon": "pneumaticcraft:drill_pipe",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Буровые трубы/$ нужны $(l:machines/gas_lift)пузырьковому насосу/$, чтобы добуриться до жидкости.$(p)Если хотите, из них можно и просто строить."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание буровой трубы",
+      "recipe": "pneumaticcraft:drill_pipe"
+    }
+  ]
+}
