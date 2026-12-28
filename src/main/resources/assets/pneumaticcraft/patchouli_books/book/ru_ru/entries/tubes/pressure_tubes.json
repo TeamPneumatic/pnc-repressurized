@@ -1,0 +1,44 @@
+{
+  "name": "Напорные трубы",
+  "icon": "pneumaticcraft:pressure_tube",
+  "category": "pneumaticcraft:tubes",
+  "advancement": "pneumaticcraft:root",
+  "priority": "true",
+  "pages": [
+    {
+      "type": "text",
+      "text": "По напорным трубам сжатый воздух в $(pncr) идет от компрессоров к машинам.$(p)Из неподключенных труб утекает воздух! Но стороны трубы можно открывать и закрывать, щелкая по ним ПКМ $(l:tools/pneumatic_wrench)гаечным пневмоключом/$. Ключи из других модов тоже могут подойти."
+    },
+    {
+      "type": "image",
+      "title": "Трубы!",
+      "text": "$(italic)Две напорные трубы с $(l:tubes/pressure_gauge_module)датчиком давления/$ $(italic)соединяют $(l:compressors/air_compressor)воздушный компрессор/$ $(italic)и $(l:machines/air_cannon)воздушную пушку/$",
+      "images": [
+        "pneumaticcraft:textures/patchouli/pressure_tubes.png"
+      ],
+      "border": "true"
+    },
+    {
+      "type": "text",
+      "text": "На напорные трубы можно ставить $(l:tubes/tube_modules)модули/$, которые добавляют трубе разные возможности. Подробности - в статьях об отдельных модулях.$(p)Спрятать напорные трубы поможет $(l:tools/camo_applicator)камуфликатор/$."
+    },
+    {
+      "type": "text",
+      "text": "Трубы бывают трех $(l:base_concepts/pressure_tiers)уровней/$:$(br)$(li)Трубы уровня 1 выдерживают до 5 бар и вмещают 1000 мл воздуха.$(li)Трубы уровня 1.5 (укрепленные) выдерживают до 10 бар и тоже вмещают 1000 мл.$(li)Трубы уровня 2 (продвинутые) выдерживают до 20 бар и вмещают 4000 мл воздуха."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание напорной трубы",
+      "recipe": "pneumaticcraft:pressure_tube"
+    },
+    {
+      "type": "pneumaticcraft:thermo_plant",
+      "recipe": "pneumaticcraft:thermo_plant/reinforced_pressure_tube"
+    },
+    {
+      "anchor": "advanced",
+      "type": "pneumaticcraft:assembly_system",
+      "recipe": "pneumaticcraft:assembly/advanced_pressure_tube"
+    }
+  ]
+}

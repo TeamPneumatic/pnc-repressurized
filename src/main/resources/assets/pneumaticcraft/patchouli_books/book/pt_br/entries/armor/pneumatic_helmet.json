@@ -38,7 +38,7 @@
     {
       "type": "spotlight",
       "item": "pneumaticcraft:search_upgrade",
-      "text": "Você conhece o problema de tentar encontrar um determinado item em sua base, que tem muitos e muitos baús? Se sim, então a $(l:base_concepts/upgrades#item_searcher)Melhoria de Busca/$ é para você. Você pode procurar por um item na GUI: navegue até o item que você está procurando com a barra de rolagem, ou digite o nome do item na caixa de pesquisa. Quando encontrar o item, coloque-o no slot Alvo."
+      "text": "Você conhece o problema de tentar encontrar um determinado item em sua base, que tem muitos e muitos baús? Se sim, então a $(l:base_concepts/upgrades#search)Melhoria de Busca/$ é para você. Você pode procurar por um item na GUI: navegue até o item que você está procurando com a barra de rolagem, ou digite o nome do item na caixa de pesquisa. Quando encontrar o item, coloque-o no slot Alvo."
     },
     {
       "type": "text",

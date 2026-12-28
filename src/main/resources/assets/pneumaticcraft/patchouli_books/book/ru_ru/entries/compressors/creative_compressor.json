@@ -1,0 +1,17 @@
+{
+  "name": "Творческий компрессор",
+  "icon": "pneumaticcraft:creative_compressor",
+  "category": "pneumaticcraft:compressors",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Творческий компрессор/$ - это $(l:base_concepts/pressure)воздушный компрессор/$, который нельзя создать.$(p)Выберите в его интерфейсе нужное давление, и он будет поддерживать его во всех подключенных трубах и машинах."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:creative_compressor",
+      "text": "$(italic)Рецепт? Какой рецепт?/$"
+    }
+  ]
+}

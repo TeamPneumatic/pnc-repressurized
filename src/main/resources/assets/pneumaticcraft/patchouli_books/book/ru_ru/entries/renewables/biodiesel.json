@@ -1,0 +1,17 @@
+{
+  "name": "Биодизель",
+  "icon": "pneumaticcraft:biodiesel_bucket",
+  "category": "pneumaticcraft:renewables",
+  "advancement": "pneumaticcraft:ethanol",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Биодизель/$ делают в $(l:manufacturing/fluid_mixer)смешивателе жидкостей/$ из $(l:renewables/ethanol)этанола/$ и $(l:renewables/vegetable_oil)растительного масла/$. Как топливо он не хуже обычного $(thing)дизеля/$, зато сырье для него возобновляется.$(p)Из биодизеля тоже можно делать $(l:components/plastic)пластик/$ и $(l:components/lubricant)смазку/$ в $(thing)термопневматическом обрабатывающем заводе/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:biodiesel_bucket",
+      "text": "Топливо из еды? Что тут может не нравиться?"
+    }
+  ]
+}

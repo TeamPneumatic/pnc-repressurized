@@ -1,0 +1,22 @@
+{
+  "name": "Вихревая труба",
+  "icon": "pneumaticcraft:vortex_tube",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Вихревая труба/$ существует и в $(l:https://en.wikipedia.org/wiki/vortex_tube)реальной физике/$. Она делит поток $(l:base_concepts/pressure)воздуха/$ на $(l:base_concepts/heat)горячую и холодную/$ части: один конец нагревается, другой остывает. Тепло между концами все же передается, поэтому, если вам нужно тепло, лучше избавляться от холода, и наоборот. Для этого подойдет $(l:machines/heat_sink)радиатор/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:vortex_tube",
+      "text": "Когда вы ставите или поворачиваете $(thing)вихревую трубу/$, горячий конец смотрит на вас. Концы можно отличить по узкой полоске: красной или синей.$(p)Чтобы $(thing)вихревая труба/$ работала, нужен сжатый воздух. Чем выше давление, тем больше разница температур, но и воздуха уходит больше."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание вихревой трубы",
+      "recipe": "pneumaticcraft:vortex_tube"
+    }
+  ]
+}

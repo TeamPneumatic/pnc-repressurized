@@ -1,0 +1,19 @@
+{
+  "name": "Условие - Давление",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_pressure_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие - Давление\"/$ проверяет (на расстоянии), соответствует ли $(l:base_concepts/pressure)давление/$ пневмоблоков в подключенной $(l:programming/area)области/$ заданному порогу."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_pressure_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие - Давление\"/$"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Условие - Блок",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_block_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие - Блок\"/$ проверяет, есть ли в $(l:programming/area)области/$ определенные блоки. Например, созрел ли урожай. Нужные блоки выбирают $(l:programming/item_filter)фильтром предметов/$."
+    },
+    {
+      "type": "text",
+      "text": "Если блок можно добыть \"Шелковым касанием\", дрон сравнивает с фильтром сам блок, а если нельзя - то, что из него выпадает.$(p)Например, поставьте в фильтр пшеницу: он сработает, как только из посева начнет выпадать пшеница, то есть когда она созреет."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_block_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие - Блок\"/$"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Дрон-собиратель",
+  "icon": "pneumaticcraft:collector_drone[pneumaticcraft:air=120000]",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:pressure_chamber",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Дрон-собиратель/$ - особый $(l:tools/drone)дрон/$, который нельзя программировать. Запускайте его, щелкнув по инвентарю (сундуку и т. п.) или по блоку рядом с ним: дрон будет собирать предметы вокруг и складывать туда."
+    },
+    {
+      "type": "spotlight",
+      "title": "Автозарядка",
+      "item": "pneumaticcraft:charging_station",
+      "text": "Как и всем дронам, ему нужно $(l:base_concepts/pressure)давление/$. Когда воздуха мало, он сам ищет $(l:tools/drone#charging)станцию заправки с улучшением раздатчика/$."
+    },
+    {
+      "type": "text",
+      "title": "Фильтр",
+      "text": "У $(thing)дрона-собирателя/$ есть простой фильтр. Если запустить его $(italic)прямо/$ на инвентарь, он будет собирать только те предметы, которые там уже есть. Если запустить его на землю $(italic)рядом/$ с инвентарем (или на пустой инвентарь), он $(italic)не/$ будет выбирать.$(p)Чтобы сменить фильтр, снимите дрона гаечным ключом и запустите заново."
+    },
+    {
+      "type": "text",
+      "text": "$(thing)Дрон-собиратель/$ работает в кубе 17x17x17 вокруг блока, на который его поставили. Область можно увеличить: в него помещается до 16 $(l:base_concepts/upgrades#range)улучшений дальности/$."
+    },
+    {
+      "type": "entity",
+      "entity": "pneumaticcraft:collector_drone",
+      "offset": -0.3
+    },
+    {
+      "type": "crafting",
+      "text": "Создание дрона-собирателя",
+      "recipe": "pneumaticcraft:collector_drone"
+    }
+  ]
+}

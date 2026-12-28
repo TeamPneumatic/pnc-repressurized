@@ -1,0 +1,17 @@
+{
+  "name": "Флаксовый компрессор",
+  "icon": "pneumaticcraft:flux_compressor",
+  "category": "pneumaticcraft:compressors",
+  "advancement": "pneumaticcraft:advanced_pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Флаксовый компрессор/$ превращает $(thing)Forge Energy/$ (совместима с $(thing)Redstone Flux/$ и энергией многих других модов) в $(l:base_concepts/pressure)сжатый воздух/$. Он расходует базовые 40 FE/тик, и его можно ускорить $(l:base_concepts/upgrades#speed)улучшениями скорости/$.$(p)Флаксовый компрессор вмещает 100 000 FE и принимает FE вдвое быстрее, чем расходует."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание $(item)флаксового компрессора/$$(p)Его нужно $(l:base_concepts/heat)охлаждать/$: чем выше температура, тем ниже эффективность, вплоть до полной остановки.",
+      "recipe": "pneumaticcraft:flux_compressor"
+    }
+  ]
+}

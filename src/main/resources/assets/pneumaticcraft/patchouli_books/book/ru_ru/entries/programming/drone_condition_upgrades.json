@@ -1,0 +1,19 @@
+{
+  "name": "Дрон - Улучшения",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_drone_upgrades_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)\"Условие для Дрона - Улучшения\"/$ проверяет, сколько улучшений вставлено в $(l:tools/drone)дрон/$. Какие именно считать, укажите одним или несколькими $(l:programming/item_filter)фильтрами предметов/$, а без фильтра считаются все."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_drone_upgrades_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие для Дрона - Улучшения\"/$"
+    }
+  ]
+}

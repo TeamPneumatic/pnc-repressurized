@@ -10,7 +10,7 @@
     },
     {
       "type": "text",
-      "text": "To increase the chance of this happening, you can connect your compressors to a $(ttcolor)$(t:Grid blocks can be customized via the 'pneumaticraft:electrostatic_grid' block tag)grid/$ of $(item)Iron Bars/$ or $(item)Lightning Rods/$ to this machine, which act as a conductor for the lightning bolt.$(p)Larger grids are better: grid blocks can be up 5 space away horizontally (circular radius), and up to 5 blocks above or below, but they must all be connected to the $(item)Electrostatic Compressor/$ via each other."
+      "text": "To increase the chance of this happening, you can connect your compressors to a $(ttcolor)$(t:Grid blocks can be customized via the 'pneumaticcraft:electrostatic_grid' block tag)grid/$ of $(item)Iron Bars/$ or $(item)Lightning Rods/$ to this machine, which act as a conductor for the lightning bolt.$(p)Larger grids are better: grid blocks can be up 5 space away horizontally (circular radius), and up to 5 blocks above or below, but they must all be connected to the $(item)Electrostatic Compressor/$ via each other."
     },
     {
       "type": "image",

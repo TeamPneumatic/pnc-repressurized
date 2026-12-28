@@ -1,0 +1,23 @@
+{
+  "name": "Перейти",
+  "icon": "pneumaticcraft:textures/progwidgets/jump_piece.png",
+  "category": "pneumaticcraft:widget_flow",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Этот виджет управляет только $(l:programming/flow_control)ходом программы/$. Дойдя до виджета $(thing)\"Перейти\"/$, программа смотрит на подключенный виджет $(l:programming/text)\"Текст\"/$ и переходит к $(l:programming/label)ярлыку/$ с таким именем. Если это почему-то не удалось, она вернется к виджету $(l:programming/start)\"Старт\"/$ (в обычной жизни такого быть не должно)."
+    },
+    {
+      "type": "text",
+      "text": "Виджетом $(thing)\"Перейти\"/$ можно свести вместе несколько $(italic)веток/$ программы (пусть все переходят к одному $(l:programming/label)ярлыку/$) или просто разделить программу на части. Совет: включите флажок $(bold)\"Показать поток\"/$ слева внизу в $(l:programming/programmer)программаторе/$, и виджеты $(thing)\"Перейти\", условия и ярлыки/$ с одинаковыми именами соединятся линиями."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/jump_piece.png"
+      ],
+      "text": "$(italic)Можно и прыгнуть/$"
+    }
+  ]
+}

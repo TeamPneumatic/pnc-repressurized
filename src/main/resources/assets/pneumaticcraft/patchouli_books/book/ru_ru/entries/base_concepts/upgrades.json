@@ -1,0 +1,266 @@
+{
+    "name": "Улучшения",
+    "icon": "pneumaticcraft:volume_upgrade",
+    "category": "pneumaticcraft:base_concepts",
+    "pages": [
+        {
+            "type": "text",
+            "text": "$(thing)Улучшения/$ - это предметы, которые вставляют в машины и некоторые инструменты, чтобы расширить их возможности. Чтобы улучшить инструмент, нужна $(l:machines/charging_station)станция заправки/$.$(p)Что именно дает улучшение, зависит от устройства. Это написано в интерфейсе машины, а для предметов - в окне улучшений станции заправки."
+        },
+        {
+            "title": "Объем",
+            "type": "crafting",
+            "anchor": "volume",
+            "recipe": "pneumaticcraft:volume_upgrade",
+            "text": "Создание улучшения объема"
+        },
+        {
+            "title": "Раздатчик",
+            "type": "crafting",
+            "anchor": "dispenser",
+            "recipe": "pneumaticcraft:dispenser_upgrade",
+            "text": "Создание улучшения раздатчика"
+        },
+        {
+            "title": "Инвентарь",
+            "type": "crafting",
+            "anchor": "inventory",
+            "recipe": "pneumaticcraft:inventory_upgrade",
+            "text": "Создание улучшения инвентаря"
+        },
+        {
+            "title": "Срок службы",
+            "type": "crafting",
+            "anchor": "item_life",
+            "recipe": "pneumaticcraft:item_life_upgrade",
+            "text": "Создание улучшения срока службы предмета"
+        },
+        {
+            "title": "Трекер существ",
+            "type": "crafting",
+            "anchor": "entity_tracker",
+            "recipe": "pneumaticcraft:entity_tracker_upgrade",
+            "text": "Создание улучшения трекера существ"
+        },
+        {
+            "title": "Трекер блоков",
+            "type": "crafting",
+            "anchor": "block_tracker",
+            "recipe": "pneumaticcraft:block_tracker_upgrade",
+            "text": "Создание улучшения трекера блоков"
+        },
+        {
+            "title": "Скорость",
+            "type": "crafting",
+            "anchor": "speed",
+            "recipe": "pneumaticcraft:speed_upgrade",
+            "text": "Создание улучшения скорости$(p)$(bold)Совет:/$ возьмите $(l:machines/liquid_hopper)воронку для жидкостей/$ (или резервуар из другого мода) со $(l:components/lubricant)смазкой/$, и сможете создать сразу несколько улучшений!"
+        },
+        {
+            "title": "Скорость",
+            "type": "crafting",
+            "anchor": "speed2",
+            "recipe": "pneumaticcraft:speed_upgrade_from_glycerol",
+            "text": "Создание улучшений скорости из $(l:renewables/glycerol)глицерина/$"
+        },
+        {
+            "title": "Поиск",
+            "type": "crafting",
+            "anchor": "search",
+            "recipe": "pneumaticcraft:search_upgrade",
+            "text": "Создание улучшения поиска"
+        },
+        {
+            "title": "Трекер координат",
+            "type": "crafting",
+            "anchor": "coordinate_tracker",
+            "recipe": "pneumaticcraft:coordinate_tracker_upgrade",
+            "text": "Создание улучшения трекера координат"
+        },
+        {
+            "title": "Дальность",
+            "type": "crafting",
+            "anchor": "range",
+            "recipe": "pneumaticcraft:range_upgrade",
+            "text": "Создание улучшения дальности"
+        },
+        {
+            "title": "Безопасность",
+            "type": "crafting",
+            "anchor": "security",
+            "recipe": "pneumaticcraft:security_upgrade",
+            "text": "Создание улучшения безопасности"
+        },
+        {
+            "title": "Притяжение",
+            "type": "crafting",
+            "anchor": "magnet",
+            "recipe": "pneumaticcraft:magnet_upgrade",
+            "text": "Создание улучшения притяжения"
+        },
+        {
+            "title": "Таумкрафт",
+            "type": "crafting",
+            "anchor": "thaumcraft",
+            "flag": "mod:thaumcraft",
+            "recipe": "pneumaticcraft:thaumcraft_upgrade",
+            "text": "Создание улучшения Таумкрафт"
+        },
+        {
+            "title": "Зарядка",
+            "type": "crafting",
+            "anchor": "charging",
+            "recipe": "pneumaticcraft:charging_upgrade",
+            "text": "Создание улучшения зарядки"
+        },
+        {
+            "title": "Броня",
+            "type": "crafting",
+            "anchor": "armor",
+            "recipe": "pneumaticcraft:armor_upgrade",
+            "text": "Создание улучшения брони"
+        },
+        {
+            "title": "Реактивные ботинки I",
+            "type": "crafting",
+            "anchor": "jet_boots_1",
+            "recipe": "pneumaticcraft:jet_boots_upgrade_1",
+            "text": "Создание улучшения реактивных ботинок I"
+        },
+        {
+            "title": "Реактивные ботинки II",
+            "type": "crafting",
+            "anchor": "jet_boots_2",
+            "recipe": "pneumaticcraft:jet_boots_upgrade_2",
+            "text": "Создание улучшения реактивных ботинок II"
+        },
+        {
+            "title": "Реактивные ботинки III",
+            "type": "crafting",
+            "anchor": "jet_boots_3",
+            "recipe": "pneumaticcraft:jet_boots_upgrade_3",
+            "text": "Создание улучшения реактивных ботинок III"
+        },
+        {
+            "title": "Реактивные ботинки IV",
+            "type": "crafting",
+            "anchor": "jet_boots_4",
+            "recipe": "pneumaticcraft:jet_boots_upgrade_4",
+            "text": "Создание улучшения реактивных ботинок IV"
+        },
+        {
+            "title": "Реактивные ботинки V",
+            "type": "crafting",
+            "anchor": "jet_boots_5",
+            "recipe": "pneumaticcraft:jet_boots_upgrade_5",
+            "text": "Создание улучшения реактивных ботинок V"
+        },
+        {
+            "title": "Прыгучесть I",
+            "type": "crafting",
+            "anchor": "jumping_1",
+            "recipe": "pneumaticcraft:jumping_upgrade_1",
+            "text": "Создание улучшения прыгучести I"
+        },
+        {
+            "title": "Прыгучесть II",
+            "type": "crafting",
+            "anchor": "jumping_2",
+            "recipe": "pneumaticcraft:jumping_upgrade_2",
+            "text": "Создание улучшения прыгучести II"
+        },
+        {
+            "title": "Прыгучесть III",
+            "type": "crafting",
+            "anchor": "jumping_3",
+            "recipe": "pneumaticcraft:jumping_upgrade_3",
+            "text": "Создание улучшения прыгучести III"
+        },
+        {
+            "title": "Прыгучесть IV",
+            "type": "crafting",
+            "anchor": "jumping_4",
+            "recipe": "pneumaticcraft:jumping_upgrade_4",
+            "text": "Создание улучшения прыгучести IV"
+        },
+        {
+            "title": "Ночное зрение",
+            "type": "crafting",
+            "anchor": "night_vision",
+            "recipe": "pneumaticcraft:night_vision_upgrade",
+            "text": "Создание улучшения ночного зрения"
+        },
+        {
+            "title": "Акваланг",
+            "type": "crafting",
+            "anchor": "scuba",
+            "recipe": "pneumaticcraft:scuba_upgrade",
+            "text": "Создание улучшения акваланга"
+        },
+        {
+            "title": "Ласты",
+            "type": "crafting",
+            "anchor": "flippers",
+            "recipe": "pneumaticcraft:flippers_upgrade",
+            "text": "Создание улучшения ласт"
+        },
+        {
+            "title": "Ожидание",
+            "type": "crafting",
+            "anchor": "standby",
+            "recipe": "pneumaticcraft:standby_upgrade",
+            "text": "Создание улучшения ожидания"
+        },
+        {
+            "title": "Миниган",
+            "type": "crafting",
+            "anchor": "minigun",
+            "recipe": "pneumaticcraft:minigun_upgrade",
+            "text": "Создание улучшения минигана"
+        },
+        {
+            "title": "Кондиционирование",
+            "type": "crafting",
+            "flag": "mod:toughasnails",
+            "anchor": "air_conditioning",
+            "recipe": "pneumaticcraft:air_conditioning_upgrade",
+            "text": "Создание улучшения кондиционирования"
+        },
+        {
+            "title": "Радиационная защита",
+            "type": "crafting",
+            "flag": "mod:mekanism",
+            "anchor": "radiation_shielding",
+            "recipe": "pneumaticcraft:radiation_shielding_upgrade",
+            "text": "Создание улучшения радиационной защиты"
+        },
+        {
+            "title": "Позолота",
+            "type": "crafting",
+            "anchor": "gilded",
+            "recipe": "pneumaticcraft:gilded_upgrade",
+            "text": "Создание улучшения позолоты"
+        },
+        {
+            "title": "Эндер-визор",
+            "type": "crafting",
+            "anchor": "ender_visor",
+            "recipe": "pneumaticcraft:ender_visor_upgrade",
+            "text": "Создание улучшения эндер-визора"
+        },
+        {
+            "title": "Тяжелая поступь",
+            "type": "crafting",
+            "anchor": "stomp",
+            "recipe": "pneumaticcraft:stomp_upgrade",
+            "text": "Создание улучшения тяжелой поступи"
+        },
+        {
+            "title": "Загрузчик чанков",
+            "type": "crafting",
+            "anchor": "chunkloader",
+            "recipe": "pneumaticcraft:chunkloader_upgrade",
+            "text": "Создание улучшения загрузчика чанков"
+        }
+    ]
+}

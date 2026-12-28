@@ -28,7 +28,7 @@
     {
       "type": "text",
       "title": "Aplicações (cont.)",
-      "text": "$(li)Para utilizar o calor residual de compressores avançados, como o $(l:compressors/advanced_air_compressor)Compressor de Ar Avançado/$. Normalmente você descartaria esse calor na atmosfera usando um ou mais $(l:tools/heat_sink)Dissipadores de Calor/$, mas com o Compressor Térmico, também é possível recuperar parte desse calor residual como pressão."
+      "text": "$(li)Para utilizar o calor residual de compressores avançados, como o $(l:compressors/advanced_air_compressor)Compressor de Ar Avançado/$. Normalmente você descartaria esse calor na atmosfera usando um ou mais $(l:machines/heat_sink)Dissipadores de Calor/$, mas com o Compressor Térmico, também é possível recuperar parte desse calor residual como pressão."
     },
     {
       "type": "text",

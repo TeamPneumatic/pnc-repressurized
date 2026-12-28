@@ -22,7 +22,7 @@
     {
       "type": "spotlight",
       "item": "pneumaticcraft:minigun_upgrade",
-      "text": "Insira uma $(l:base_concepts/upgrades#minigun)Melhoria de Minigun/$ no $(l:tools/drone)Drone/$ para dar a ele uma $(l:tools/minigun)Minigun/$. Quando fornecido com $(l:tools/minigun_ammo)Munição de Arma/$ (usando um widget $(l:programming/inventory_import)Importação de Inventário/$), o $(thing)Drone/$ usará esta Minigun para ataques à distância.$(p)O alcance padrão é de 16 blocos, que pode ser aprimorado inserindo até 16 $(l:base_concepts/upgrades#range_upgrade)Melhorias de Alcance/$, para um alcance máximo de 32 blocos."
+      "text": "Insira uma $(l:base_concepts/upgrades#minigun)Melhoria de Minigun/$ no $(l:tools/drone)Drone/$ para dar a ele uma $(l:tools/minigun)Minigun/$. Quando fornecido com $(l:tools/minigun_ammo)Munição de Arma/$ (usando um widget $(l:programming/inventory_import)Importação de Inventário/$), o $(thing)Drone/$ usará esta Minigun para ataques à distância.$(p)O alcance padrão é de 16 blocos, que pode ser aprimorado inserindo até 16 $(l:base_concepts/upgrades#range)Melhorias de Alcance/$, para um alcance máximo de 32 blocos."
     },
     {
       "type": "spotlight",

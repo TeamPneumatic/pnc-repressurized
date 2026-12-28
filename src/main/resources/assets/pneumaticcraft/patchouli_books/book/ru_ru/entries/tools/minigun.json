@@ -1,0 +1,22 @@
+{
+  "name": "Миниган",
+  "icon": "pneumaticcraft:minigun[pneumaticcraft:air=30000]",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Миниган/$ - ручное оружие, которому нужны $(l:base_concepts/pressure)сжатый воздух/$ и $(l:tools/minigun_ammo)боеприпасы/$. Боеприпасы вставляют в $(l:tools/minigun_ammo#magazine)магазин минигана/$: из инвентаря игрока он их не берет.$(p)Чтобы стрелять, удерживайте $(thing)ПКМ/$. Стволы раскрутятся, и миниган откроет огонь."
+    },
+    {
+      "type": "text",
+      "title": "Улучшения",
+      "text": "Многое в $(item)минигане/$ (скорость раскрутки, дальность, шанс эффекта зелья...) можно улучшить на $(l:machines/charging_station)станции заправки/$.$(p)Там же, в окне улучшений, описано каждое улучшение."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание минигана",
+      "recipe": "pneumaticcraft:minigun"
+    }
+  ]
+}

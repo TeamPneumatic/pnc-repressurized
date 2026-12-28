@@ -1,0 +1,17 @@
+{
+  "name": "Ядерный вирус",
+  "icon": "pneumaticcraft:nuke_virus",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Особый компонент, который нужен только для взлома $(l:machines/security_station)станций безопасности/$. Создать его нельзя: ищите в сундуках подземелий или (изредка) в сделках жителей."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:nuke_virus",
+      "text": "Если во время взлома применить $(thing)ядерный вирус/$ к узлу, тот будет взломан мгновенно. Между применениями должно пройти 3 секунды."
+    }
+  ]
+}

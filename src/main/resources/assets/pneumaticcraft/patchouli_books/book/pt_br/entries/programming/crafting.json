@@ -10,7 +10,7 @@
     },
     {
       "type": "text",
-      "text": "Por padrão, o widget de Criação tentará criar o máximo de itens possível; você pode limitar isso na GUI do widget com a configuração $(thing)Contagem de Uso/$.$(p)Você provavelmente vai querer instalar algumas $(l:base_concepts/upgrades#dispenser)Melhorias de Inventário/$ no $(item)Drone/$ para dar a ele um inventário maior."
+      "text": "Por padrão, o widget de Criação tentará criar o máximo de itens possível; você pode limitar isso na GUI do widget com a configuração $(thing)Contagem de Uso/$.$(p)Você provavelmente vai querer instalar algumas $(l:base_concepts/upgrades#inventory)Melhorias de Inventário/$ no $(item)Drone/$ para dar a ele um inventário maior."
     },
     {
       "type": "text",

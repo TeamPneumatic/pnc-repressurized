@@ -1,0 +1,24 @@
+{
+  "name": "Координаты",
+  "icon": "pneumaticcraft:textures/progwidgets/coordinate_piece.png",
+  "category": "pneumaticcraft:widget_other",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Виджет $(thing)\"Координаты\"/$ нужен только как параметр для виджетов $(l:programming/coordinate_operator)\"Оператор координат\"/$ и $(l:programming/condition_coordinate)\"Условие - Координаты\"/$.$(p)Он похож на виджет $(l:programming/area)\"Область\"/$: только в $(thing)области/$ $(italic)две/$ точки, а здесь $(italic)одна/$. Задать точку можно двумя способами:"
+    },
+    {
+      "type": "text",
+      "text": "$(bold)Константа/$$(br)Постоянные координаты, они и есть... постоянные. Выберите $(l:tools/gps_tool)маркер GPS/$ или просто впишите X/Y/Z в поля.$(p)$(bold)Переменная/$$(br)Виджет вернет координаты, записанные в $(l:programming/variables)переменной/$. Изменить переменную он не может, только прочитать!"
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/coordinate_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Координаты\"/$"
+    }
+  ]
+}
+

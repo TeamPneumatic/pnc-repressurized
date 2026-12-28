@@ -1,0 +1,21 @@
+{
+  "name": "Камуфликатор",
+  "icon": "pneumaticcraft:camo_applicator[pneumaticcraft:air=30000]",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Камуфликатор/$ маскирует некоторые блоки $(pncr) под другие:$(li)$(l:tubes/pressure_tubes)напорные трубы/$$(li)$(l:machines/pneumatic_door)основание пневмодвери/$$(li)$(l:machines/elevators)основание и панель вызова лифта/$$(li)$(l:machines/charging_station)станцию заправки/$$(li)$(l:machines/heat_pipe)тепловую трубу/$$(p)$(thing)ПКМ/$ по обычному блоку запоминает его вид, а $(thing)Shift + ПКМ/$ очищает память."
+    },
+    {
+      "type": "text",
+      "text": "Затем щелкните $(thing)ПКМ/$ по блоку из списка, чтобы замаскировать его или снять маскировку.$(p)Для маскировки нужен настоящий блок в инвентаре. Он потратится, но вернется, когда вы снимете маскировку.$(p)Еще маскировку можно сбить киркой или другим подходящим инструментом: сам блок при этом останется на месте."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание камуфликатора",
+      "recipe": "pneumaticcraft:camo_applicator"
+    }
+  ]
+}

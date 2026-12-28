@@ -1,0 +1,40 @@
+{
+  "name": "Атака существ",
+  "icon": "pneumaticcraft:textures/progwidgets/attack_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(l:tools/drone)Дрон/$ атакует любых живых существ в области.$(p)Учтите: у подключенных сюда виджетов $(l:programming/area)\"Область\"/$ тип области может быть только $(thing)\"Коробка\"/$. Другую форму можно получить, подключив несколько областей в белый (справа) и черный (слева) списки."
+    },
+    {
+      "type": "text",
+      "title": "Кого атаковать",
+      "text": "Цели выбирают виджетами $(l:programming/text)\"Текст\"/$ с $(l:base_concepts/entity_filter)фильтром существ/$. Чтобы $(thing)дрон/$ нападал на всех игроков, подключите $(italic)справа/$ от виджета $(thing)\"Атака существ\"/$ виджет $(thing)\"Текст\"/$ с $(#600)@player/$.$(p)Чтобы он не тронул вас, подключите $(italic)слева/$ виджет $(thing)\"Текст\"/$ с вашим именем."
+    },
+    {
+      "type": "spotlight",
+      "item": "minecraft:diamond_sword",
+      "title": "Ближний бой",
+      "text": "$(l:tools/drone)Дроны/$ берут в руки любое оружие ближнего боя из своего инвентаря, а если у $(thing)дрона/$ его несколько, то самое мощное. $(p)Дать дрону оружие можно виджетом $(l:programming/inventory_import)\"Импорт из инвентаря\"/$. Очень советуем: без оружия он бьет слабо."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:minigun_upgrade",
+      "text": "Вставьте в $(l:tools/drone)дрон/$ $(l:base_concepts/upgrades#minigun)улучшение минигана/$, и у него появится $(l:tools/minigun)миниган/$. Дайте ему $(l:tools/minigun_ammo)боеприпасы/$ (виджетом $(l:programming/inventory_import)\"Импорт из инвентаря\"/$), и $(thing)дрон/$ будет стрелять издалека.$(p)Дальность - 16 блоков. Можно вставить до 16 $(l:base_concepts/upgrades#range)улучшений дальности/$ и довести ее до 32 блоков."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:micromissiles",
+      "text": "Дроны умеют запускать и $(l:tools/micromissiles)микроракеты/$: если $(thing)дрон/$ держит $(item)микроракеты/$, этот виджет выпустит ракету в цель. Подключенный $(l:base_concepts/entity_filter)фильтр существ/$ дрон передаст и самим микроракетам."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/attack_piece.png"
+      ],
+      "text": "$(italic)Я вернусь/$"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "СТОП! Червь",
+  "icon": "pneumaticcraft:stop_worm",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Особый компонент, который нужен только для взлома $(l:machines/security_station)станций безопасности/$. Создать его нельзя: ищите в сундуках подземелий или (изредка) в сделках жителей."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:stop_worm",
+      "text": "Если во время взлома применить $(thing)червя \"СТОП!\"/$, $(l:components/network_components#diagnostic)подпрограмма диагностики/$ станции на время перестанет вас отслеживать."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+
+{
+  "name": "Сборочная система",
+  "icon": "pneumaticcraft:assembly_controller",
+  "category": "pneumaticcraft:manufacturing",
+  "advancement": "pneumaticcraft:printed_circuit_board",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Для продвинутых материалов понадобится $(thing)сборочная система/$ - набор $(thing)сборочных машин/$. Они связываются друг с другом, если стоят рядом по горизонтали. Машина каждого вида может быть только одна (кроме $(item)сборочного входа-выхода/$, о нем ниже). Система работает на $(l:base_concepts/pressure)сжатом воздухе/$, но подавать его нужно только в сборочный контроллер."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:assembly_controller",
+      "text": "Мозг $(thing)сборочной системы/$. Он принимает $(l:manufacturing/assembly_programs)программы/$, по которым $(item)контроллер/$ управляет остальными $(thing)сборочными машинами/$.$(p)На экране контроллера видно, в порядке ли система. Подробности - в его интерфейсе."
+    },
+    {
+      "title": "Сборочный вход",
+      "type": "spotlight",
+      "item": "pneumaticcraft:assembly_io_unit_import",
+      "text": "$(item)Вход-выход/$ связывает инвентари со $(item)сборочной платформой/$. Эта рука-робот достает и по диагонали.$(p)Она либо выгружает готовые предметы, либо загружает детали для сборки. Инвентарь подойдет любой: ванильный $(item)сундук/$ или блок из другого мода."
+    },
+    {
+      "type": "text",
+      "title": "Вход-выход (прод.)",
+      "text": "$(thing)Сборочной системе/$ нужны $(italic)два/$ $(item)входа-выхода/$: один на загрузку, другой на выгрузку. $(6)Оранжевый/$ выгружает, $(9)синий/$ загружает. Каждый $(item)вход-выход/$ должен доставать до $(item)сборочной платформы/$ и до инвентаря, откуда берет или куда кладет предметы (смотря по режиму)."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:assembly_platform",
+      "text": "$(item)Сборочная платформа/$ - рабочий стол для других $(thing)сборочных машин/$. Она держит предмет, пока его сверлят или прожигают.$(p)Лучше всего поставить $(item)сборочную платформу/$ в центре: до нее должны доставать все остальные."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:assembly_drill",
+      "text": "$(item)Монтажный бур/$ - одна из тех $(thing)сборочных машин/$, которые делают саму работу. Его алмазная головка просверлит самый твердый материал.$(p)По диагонали $(item)монтажный бур/$ $(italic)не/$ достает, поэтому ставьте его вплотную к $(thing)сборочной платформе/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:assembly_laser",
+      "text": "$(item)Монтажный лазер/$ режет материалы: делит предмет на части или срезает края.$(p)Как и $(item)монтажный бур/$, по диагонали он $(italic)не/$ достает."
+    },
+    {
+      "type": "text",
+      "title": "Как работать",
+      "text": "Чтобы собрать предмет в $(thing)сборочной системе/$, вставьте $(l:manufacturing/assembly_programs)сборочную программу/$ в $(item)сборочный контроллер/$ и положите детали в инвентарь на входе.$(p)Все предметы, для которых у программы есть рецепт, обработаются сами."
+    },
+    {
+      "type": "link",
+      "flag": "mod:crafttweaker",
+      "title": "CraftTweaker",
+      "text": "$(thing)Сборочная система/$ поддерживает $(l:https://minecraft.curseforge.com/projects/crafttweaker)CraftTweaker/$: рецепты можно добавлять и удалять. Подробности - по ссылке ниже.",
+      "url": "https://docs.blamejared.com/1.16/en/mods/PneumaticCraft-Repressurized/AssemblySystem",
+      "link_text": "Документация"
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:assembly_controller",
+      "recipe2": "pneumaticcraft:assembly_platform"
+    },
+    {
+      "title": "Сборочный вход-выход",
+      "type": "crafting",
+      "recipe": "pneumaticcraft:assembly_io_unit_import",
+      "recipe2": "pneumaticcraft:assembly_io_unit_export"
+    },
+    {
+      "title": "Сборочный вход-выход",
+      "type": "crafting",
+      "recipe": "pneumaticcraft:assembly_io_unit_import_from_export",
+      "recipe2": "pneumaticcraft:assembly_io_unit_export_from_import"
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:assembly_drill",
+      "recipe2": "pneumaticcraft:assembly_laser"
+    }
+  ]
+}

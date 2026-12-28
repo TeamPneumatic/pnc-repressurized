@@ -1,0 +1,17 @@
+{
+  "name": "Ротор турбины",
+  "icon": "pneumaticcraft:turbine_rotor",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:pressure_chamber",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Компонент для создания других устройств. Сам по себе бесполезен."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание ротора турбины",
+      "recipe": "pneumaticcraft:turbine_rotor"
+    }
+  ]
+}

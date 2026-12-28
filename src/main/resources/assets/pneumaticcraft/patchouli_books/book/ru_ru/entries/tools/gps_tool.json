@@ -1,0 +1,33 @@
+{
+  "name": "Маркер GPS",
+  "icon": "pneumaticcraft:gps_tool",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:plastic",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Маркер GPS/$ запоминает координаты блока, по которому вы щелкнули $(thing)ПКМ/$. В $(pncr) они нужны много где, об этом дальше.$(p)$(thing)ПКМ/$ $(item)маркером GPS/$ в воздух открывает окно, где координаты можно изменить.$(p)Присядьте и крутите колесико мыши, чтобы быстро подвинуть точку в ту сторону, куда вы смотрите."
+    },
+    {
+      "type": "text",
+      "anchor": "variables",
+      "title": "Глобальные переменные",
+      "text": "$(l:programming/variables#global)Глобальные переменные/$ - продвинутая возможность $(l:tools/drone)дронов/$, ими управляет $(l:programming/coordinate_operator)\"Оператор координат\"/$.$(p)Щелкните $(thing)ПКМ/$ $(item)маркером GPS/$ в воздух и впишите имя переменной.$(p)Теперь эта $(thing)глобальная переменная/$ всегда равна координатам $(item)маркера GPS/$. С ней можно писать $(thing)программы для дронов/$, где область меняется на ходу."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "pneumaticcraft:machines/air_cannon",
+        "pneumaticcraft:machines/universal_sensor",
+        "pneumaticcraft:programming/programmer",
+        "pneumaticcraft:tools/amadron_tablet"
+      ],
+      "text": "Машины и инструменты, которым нужен $(item)маркер GPS/$."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание маркера GPS",
+      "recipe": "pneumaticcraft:gps_tool"
+    }
+  ]
+}

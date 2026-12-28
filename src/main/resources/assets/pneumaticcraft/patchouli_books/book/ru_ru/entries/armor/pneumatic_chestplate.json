@@ -1,0 +1,79 @@
+{
+  "name": "Пневмонагрудник",
+  "icon": "pneumaticcraft:pneumatic_chestplate",
+  "category": "pneumaticcraft:armor",
+  "advancement": "pneumaticcraft:printed_circuit_board",
+  "pages": [
+
+    {
+      "type": "text",
+      "text": "$(item)Пневмонагрудник/$ - одна из четырех частей $(thing)пневмоброни/$.$(p)$(l:base_concepts/pressure)Объем/$ у него больше, чем у трех остальных."
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:pneumatic_chestplate",
+      "text": "Создание пневмонагрудника"
+    },
+    {
+      "title": "Безопасность",
+      "type": "spotlight",
+      "item": "pneumaticcraft:security_upgrade",
+      "text": "С $(l:base_concepts/upgrades#security)улучшением безопасности/$ нагрудник защищает от огня и лавы, но расходует много воздуха: он быстро выпускает его, чтобы сбить пламя вокруг и охладить вас. Даже лава рядом понемногу застывает."
+    },
+    {
+      "type": "text",
+      "title": "Защита (прод.)",
+      "text": "Защита включается, когда огонь вот-вот вас ранит. Если вы уже защищены (например, зельем), улучшение ничего не делает."
+    },
+    {
+      "type": "spotlight",
+      "flag": "mod:immersiveengineering",
+      "title": "Электрозащита",
+      "item": "immersiveengineering:wirecoil_copper",
+      "text": "$(item)Улучшение безопасности/$ защищает и от оголенных проводов $(l:https://minecraft.curseforge.com/projects/immersive-engineering)Immersive Engineering/$: удар током вас не ранит, но нагрудник потратит воздух, тем больше, чем сильнее был бы урон. От отбрасывания это не спасает."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:magnet_upgrade",
+      "text": "С $(l:base_concepts/upgrades#magnet)улучшением притяжения/$ к вам притягиваются предметы и сферы опыта рядом, а воздуха уходит совсем мало. Радиус - 5 блоков, с дополнительными улучшениями до 10 блоков."
+    },
+    {
+      "type": "text",
+      "title": "Притяжение (прод.)",
+      "text": "Улучшение учитывает цветок $(item)Solegnolia/$ из Botania и не забирает предметы с $(item)конвейеров/$ Immersive Engineering."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:charging_upgrade",
+      "text": "С $(l:base_concepts/upgrades#charging)улучшениями зарядки/$ нагрудник накачивает воздухом другие пневмопредметы, и надетые, и в инвентаре, но не выше своего давления. Чем больше улучшений (до 6), тем быстрее."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:dispenser_upgrade",
+      "text": "С $(l:base_concepts/upgrades#dispenser)улучшением раздатчика/$ можно выстрелить предметом или блоком из левой руки: нажмите и отпустите $(thing)$(k:pneumaticcraft.chestplate.launcher)/$. Это похоже на $(l:machines/air_cannon)воздушную пушку/$. Полный заряд копится 15 тиков (0.75 секунды), если отпустить раньше, выстрел будет слабее."
+    },
+    {
+      "type": "text",
+      "title": "Раздатчик (прод.)",
+      "text": "$(li)Некоторые блоки ведут себя как в $(item)раздатчике/$, например $(item)динамит/$ и $(item)стрелы/$...$(li)Другие (например, $(item)факелы/$) летят кувырком и снова становятся блоком там, куда попали.$(li)Все остальное просто вылетает предметом."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:range_upgrade",
+      "text": "С $(l:base_concepts/upgrades#range)улучшением дальности/$ вы достаете до блоков на 3.5 блока дальше (но не в ближнем бою), пока оно включено. Правда, понемногу уходит воздух."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:air_conditioning_upgrade",
+      "flag": "mod:toughasnails",
+      "title": "Кондиционер",
+      "text": "До четырех $(l:base_concepts/upgrades#air_conditioning)улучшений кондиционирования/$ защищают от жары и холода из мода $(l:https://minecraft.curseforge.com/projects/tough-as-nails)Tough As Nails/$. Кондиционер сам включается, когда вам слишком жарко или холодно, и выключается, когда температура приходит в норму."
+    },
+    {
+      "type": "text",
+      "flag": "mod:toughasnails",
+      "title": "Кондиционер (прод.)",
+      "text": "Воздуха уходит умеренно: зависит от того, насколько нужно согреть или охладить, и от числа улучшений. Возможно, там, где вы работаете, хватит и меньше четырех."
+    }
+  ]
+}

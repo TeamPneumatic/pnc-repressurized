@@ -1,0 +1,47 @@
+{
+  "name": "Печатные платы",
+  "icon": "pneumaticcraft:printed_circuit_board",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:plastic",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Печатные платы/$ - важные компоненты многих продвинутых машин и инструментов. $(item)Плату/$ делают в несколько шагов.$(p)Сначала сделайте $(item)пустую печатную плату/$ в $(l:manufacturing/pressure_chamber)барокамере/$ (см. рядом). Дальше есть два способа, о них на следующих страницах."
+    },
+    {
+      "type": "pneumaticcraft:pressure_chamber",
+      "recipe": "pneumaticcraft:pressure_chamber/empty_pcb"
+    },
+    {
+      "type": "text",
+      "title": "Способ #1",
+      "text": "Вначале доступен только этот способ. Без автоматизации и нагрева он довольно медленный: $(item)плату/$ получают химическим путем. Засветите $(item)пустую печатную плату/$ в $(l:manufacturing/uv_light_box)УФ-коробке/$, а потом положите ее в $(l:manufacturing/etching_tank)резервуар для травления/$: получится $(item)несобранная печатная плата/$."
+    },
+    {
+      "type": "blasting",
+      "title": "Переработка брака",
+      "recipe": "pneumaticcraft:empty_pcb_from_failed_pcb",
+      "text": "Если $(item)пустая печатная плата/$ засвечена в $(l:manufacturing/uv_light_box)УФ-коробке/$ не на 100%, при травлении она может испортиться. $(item)Неисправные печатные платы/$ можно переработать в $(item)плавильной печи/$."
+    },
+    {
+      "type": "spotlight",
+      "title": "Способ #2",
+      "item": "pneumaticcraft:assembly_controller",
+      "text": "Когда у вас появится $(l:manufacturing/assembly_system)сборочная система/$, она сможет превращать $(item)пустые печатные платы/$ сразу в $(item)несобранные/$ по $(item)сборочной программе \"Прожиг\"/$. Ни $(item)УФ-коробка/$, ни $(item)резервуар для травления/$ для этого не нужны."
+    },
+    {
+      "type": "text",
+      "title": "Способ #2 (прод.)",
+      "text": "$(p)Сборочная система делает $(item)несобранные печатные платы/$ удобно и довольно быстро. Но если автоматизация и нагрев налажены хорошо, связка $(thing)УФ-коробки и резервуара для травления/$ может работать намного быстрее, особенно когда плат нужно много."
+    },
+    {
+      "type": "pneumaticcraft:assembly_system",
+      "recipe": "pneumaticcraft:assembly/unassembled_pcb"
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:printed_circuit_board",
+      "text": "Осталось добавить $(l:components/capacitor)конденсаторы/$ и $(l:components/transistor)транзисторы/$, и $(item)готовая печатная плата/$ собрана!"
+    }
+  ]
+}

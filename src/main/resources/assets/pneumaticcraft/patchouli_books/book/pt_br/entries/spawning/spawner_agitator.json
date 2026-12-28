@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "Quando colocado em um $(item)Gerador de Criaturas/$ Vanilla, este item $(thing)agita/$ o Gerador de Criaturas:$(li)O Gerador de Criaturas continuará gerando enquanto nenhum jogador estiver perto$(li)Ele impede que entidades geradas desapareçam quando os jogadores saem da área$(p)Farm de Cristura, alguém?$(p)$(thing)Clique com Shift+Direito/$ com um $(l:logistics/logistics_configurator)Configurador Logístico/$ ou outro agitador para removê-lo."
+      "text": "Quando colocado em um $(item)Gerador de Criaturas/$ Vanilla, este item $(thing)agita/$ o Gerador de Criaturas:$(li)O Gerador de Criaturas continuará gerando enquanto nenhum jogador estiver perto$(li)Ele impede que entidades geradas desapareçam quando os jogadores saem da área$(p)Farm de Cristura, alguém?$(p)$(thing)Clique com Shift+Direito/$ com um $(l:logistics/logistics_configurator)Configurador Logístico/$ para removê-lo."
     },
     {
       "type": "text",

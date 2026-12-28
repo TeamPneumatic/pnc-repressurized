@@ -1,0 +1,89 @@
+
+{
+  "name": "Барокамера",
+  "icon": "pneumaticcraft:pressure_chamber_wall",
+  "category": "pneumaticcraft:manufacturing",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Барокамера/$ - многоблочная машина, которая сжатием превращает одни материалы в другие. Она вмещает много воздуха, поэтому из нее выходит и хорошая \"батарейка\".$(p)Строить ее нужно по таким правилам:$(li)Снаружи это куб 3x3x3, 4x4x4 или 5x5x5, пустой внутри."
+    },
+    {
+      "type": "text",
+      "text": "$(li)На $(thing)ребрах/$ и в $(thing)углах/$ могут быть только $(item)барокамерные стенки/$ или $(item)барокамерное стекло/$.$(li)На $(thing)гранях/$ - $(item)барокамерные стенки/$, $(item)стекло/$, $(item)клапаны/$ или $(l:manufacturing/pressure_chamber#interface)интерфейсы/$.$(li)Нужен хотя бы один $(item)барокамерный клапан/$.$(li)Лучше поставить хотя бы два $(item)барокамерных интерфейса/$ (один внутрь, другой наружу)."
+    },
+    {
+      "type": "multiblock",
+      "name": "Барокамера",
+      "multiblock_id": "pneumaticcraft:pressure_chamber_3",
+      "text": "Барокамера 3x3x3: 1 $(item)клапан/$ и 2 $(item)интерфейса/$"
+    },
+    {
+      "type": "multiblock",
+      "name": "Барокамера",
+      "multiblock_id": "pneumaticcraft:pressure_chamber_4",
+      "text": "Барокамера 4x4x4: 2 $(item)клапана/$ и 2 $(item)интерфейса/$"
+    },
+    {
+      "type": "multiblock",
+      "name": "Барокамера",
+      "multiblock_id": "pneumaticcraft:pressure_chamber_5",
+      "text": "Барокамера 5x5x5: 4 $(item)клапана/$ и 4 $(item)интерфейса/$"
+    },
+    {
+      "type": "spotlight",
+      "anchor": "interface",
+      "item": "pneumaticcraft:pressure_chamber_interface",
+      "text": "$(item)Барокамерный интерфейс/$ автоматически загружает предметы в $(thing)барокамеру/$ и выгружает их. Подавать предметы $(italic)нужно/$ через $(item)воронки/$ или трубы из других модов. Поставьте хотя бы два интерфейса: один буквой 'I' наружу ($(thing)входной/$), другой буквой 'O' наружу ($(thing)выходной/$)."
+    },
+    {
+      "type": "text",
+      "text": "Входной интерфейс принимает только предметы, из которых в барокамере можно что-то сделать. Выходной обычно выгружает только готовые предметы, но кнопка в его интерфейсе разрешает выгружать $(italic)все/$.$(p)$(italic)Со времен 1.12.2 это изменилось и стало гораздо удобнее./$"
+    },
+    {
+      "type": "text",
+      "text": "Выходной $(item)интерфейс/$ сам выгружает предметы в инвентарь рядом. С трубами из других модов это работает, только если для интерфейса они выглядят как инвентарь.$(p)Перенос одного предмета стоит 1000 мл $(l:base_concepts/pressure)воздуха/$. Значит, на полный стак $(item)интерфейсу/$ нужно 64000 мл (4 бар в простой камере 3x3x3). Если интерфейс \"завис\", он просто ждет, пока наберется давление."
+    },
+    {
+      "type": "text",
+      "text": "$(bold)Советы/$$(li)Сжимайте не $(item)железные слитки/$, а $(item)железные блоки/$: на перенос уйдет всего 1/9 воздуха.$(li)Если нужно быстро накачать большую камеру, помогут дополнительные клапаны (и компрессоры, которым хватит на это мощности)."
+    },
+    {
+      "type": "crafting",
+      "title": "Стенка и стекло",
+      "recipe": "pneumaticcraft:pressure_chamber_wall",
+      "recipe2": "pneumaticcraft:pressure_chamber_glass"
+    },
+    {
+      "type": "crafting",
+      "title": "Интерфейс и клапан",
+      "recipe": "pneumaticcraft:pressure_chamber_interface",
+      "recipe2": "pneumaticcraft:pressure_chamber_valve_x1"
+    },
+    {
+      "type": "crafting",
+      "title": "Клапаны",
+      "recipe": "pneumaticcraft:pressure_chamber_valve_x4",
+      "recipe2": "pneumaticcraft:pressure_chamber_valve"
+    },
+    {
+      "type": "spotlight",
+      "title": "Укрепленный клапан",
+      "item": "pneumaticcraft:reinforced_pressure_chamber_valve",
+      "text": "$(item)Укрепленный барокамерный клапан/$ поднимает предел давления в барокамере с обычных 5 бар до 20 бар. В ней поместится в 4 раза больше воздуха, а может быть, откроются и $(ttcolor)$(t:Обычно всем рецептам барокамеры хватает 5 бар, но сборки могут это менять)новые рецепты/$."
+    },
+    {
+      "type": "crafting",
+      "title": "Заготовка клапана",
+      "recipe": "pneumaticcraft:unassembled_reinforced_pressure_chamber_valve",
+      "text": "$(item)Интерфейсы/$, $(item)стенки/$ и $(item)стекло/$ улучшать не нужно."
+    },
+    {
+      "type": "pneumaticcraft:assembly_system",
+      "title": "Укрепленный клапан",
+      "recipe": "pneumaticcraft:assembly/reinforced_pressure_chamber_valve"
+    }
+  ]
+}
+

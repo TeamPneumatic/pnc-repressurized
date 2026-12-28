@@ -1,0 +1,35 @@
+{
+  "name": "Всенаправленная",
+  "icon": "pneumaticcraft:omnidirectional_hopper",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Всенаправленная воронка/$ похожа на ванильную $(item)воронку/$, но ее можно повернуть в $(italic)любую/$ сторону, а не только вверх. К тому же в нее вставляют $(l:base_concepts/upgrades)улучшения/$, которые сильно ее ускоряют. $(l:base_concepts/pressure)Воздух/$ ей не нужен, поэтому она очень полезна в начале игры."
+    },
+    {
+      "title": "Воронка",
+      "type": "spotlight",
+      "item": "pneumaticcraft:omnidirectional_hopper",
+      "text": "Когда вы ставите воронку, ее $(9)вход/$ смотрит на вас, а $(6)выход/$ - на блок, к которому вы ее приставили.$(p)$(thing)ПКМ/$ $(l:tools/pneumatic_wrench)гаечным пневмоключом/$ (ключи из других модов тоже могут подойти) поворачивает вход, а $(thing)Shift + ПКМ/$ - выход."
+    },
+    {
+      "type": "text",
+      "title": "Раздатчик",
+      "flag": "pneumaticcraft:omniHopperDispenser",
+      "text": "С $(l:base_concepts/upgrades#dispenser)улучшением раздатчика/$ воронка сама выбрасывает предметы в мир со стороны $(6)выхода/$ (если там нет инвентаря).$(p)Это гораздо лучше обычного $(item)выбрасывателя/$: быстрее, точнее и удобнее в $(#f00)управлении редстоуном/$."
+    },
+    {
+      "type": "text",
+      "title": "Трекер существ",
+      "text": "С $(l:base_concepts/upgrades#entity_tracker)улучшением трекера существ/$ воронка забирает предметы у существ перед своим $(9)входом/$. Чтобы запретить это для какого-то вида, добавьте его в тег существ $(thing)pneumaticcraft:omnihopper_blacklisted/$. Жители запрещены сразу, иначе они стали бы бесконечным источником предметов."
+    },
+    {
+      "title": "Воронка",
+      "type": "crafting",
+      "text": "Создание всенаправленной воронки",
+      "recipe": "pneumaticcraft:omnidirectional_hopper"
+    }
+  ]
+}

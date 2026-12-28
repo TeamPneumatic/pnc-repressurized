@@ -1,0 +1,23 @@
+{
+  "name": "Фильтр предметов",
+  "icon": "pneumaticcraft:textures/progwidgets/item_filter_piece.png",
+  "category": "pneumaticcraft:widget_other",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)\"Фильтр предметов\"/$ нужен только как $(thing)параметр/$ для других виджетов: он говорит, какие предметы и блоки подбирать, ставить, копать и т. д.$(p)Щелкните по виджету $(thing)ПКМ/$. Найдите предмет среди всех предметов игры кнопкой $(thing)\"Поиск предмета...\"/$ или возьмите образец у себя кнопкой $(thing)\"Из инвентаря...\"/$"
+    },
+    {
+      "type": "text",
+      "text": "Дальше можно настроить, как сравнивать предметы: что делает каждый флажок, написано в его подсказке.$(p)Как обычно, фильтр $(italic)справа/$ от виджета - белый список, а $(italic)слева/$ - черный."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/item_filter_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Фильтр предметов\"/$"
+    }
+  ]
+}

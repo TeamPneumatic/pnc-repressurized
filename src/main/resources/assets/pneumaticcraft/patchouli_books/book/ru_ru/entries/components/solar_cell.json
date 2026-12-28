@@ -1,0 +1,16 @@
+{
+  "name": "Солнечный элемент",
+  "icon": "pneumaticcraft:solar_cell",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:assembly_controller",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Солнечный элемент/$ нужен для создания и починки $(l:compressors/solar_compressor)солнечных компрессоров/$."
+    },
+    {
+      "type": "pneumaticcraft:assembly_system",
+      "recipe": "pneumaticcraft:assembly/solar_cell"
+    }
+  ]
+}

@@ -17,7 +17,7 @@
     {
       "type": "text",
       "title": "Open Computers",
-      "text": "Você precisará usar um $(item)Adaptador/$ para conectar seu computador às máquinas do $(pnc); elas então aparecerão como componentes OC, que aparecem se você rodar $(thing)=components.list()/$ em um ambiente Lua do OC. Então qualquer uma das seguintes funções pode ser usada, ex: $(thing)p = components.air_compressor.getPressure()/$ recuperará a pressão atual de um $(item)Compressor de Ar/$ conectado.",
+      "text": "Você precisará usar um $(item)Adaptador/$ para conectar seu computador às máquinas do $(pncr); elas então aparecerão como componentes OC, que aparecem se você rodar $(thing)=components.list()/$ em um ambiente Lua do OC. Então qualquer uma das seguintes funções pode ser usada, ex: $(thing)p = components.air_compressor.getPressure()/$ recuperará a pressão atual de um $(item)Compressor de Ar/$ conectado.",
       "flag": "mod:opencomputers"
     },
     {

@@ -1,0 +1,21 @@
+{
+  "name": "Кусочки пазла",
+  "icon": "pneumaticcraft:textures/progwidgets/start_piece.png",
+  "category": "pneumaticcraft:programming",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Кусочки программного пазла/$, или просто $(thing)кусочки пазла/$, - это предметы, которые нужны, чтобы записать программу в $(l:tools/drone)дрон/$ в $(l:programming/programmer)программаторе/$. Они тратятся при записи, но вернутся, если записать в $(item)дрон/$ программу поменьше (или пустую).$(p)$(thing)Кусочки пазла/$ на экране $(item)программатора/$ называются $(thing)виджетами/$."
+    },
+    {
+      "type": "text",
+      "text": "Чтобы записать программу в $(l:tools/drone)дрон/$, держите $(thing)кусочки пазла/$ в своем инвентаре или положите в инвентарь рядом с $(item)программатором/$ (с любой стороны).$(p)В творческом режиме они не нужны, программировать можно бесплатно."
+    },
+    {
+      "title": "Кусочек пазла",
+      "type": "crafting",
+      "recipe": "pneumaticcraft:programming_puzzle"
+    }
+  ]
+}
