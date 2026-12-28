@@ -1,0 +1,24 @@
+{
+  "name": "Броня сжатого железа",
+  "icon": "pneumaticcraft:compressed_iron_helmet",
+  "category": "pneumaticcraft:armor",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Броня из сжатого железа/$ - броня для начала игры, чуть лучше обычной $(item)железной/$: немного выше твердость и прочность, а еще она частично гасит отбрасывание. Чинят ее на $(item)наковальне/$ $(item)слитками сжатого железа/$."
+    },
+    {
+      "title": "Шлем и нагрудник",
+      "type": "crafting",
+      "recipe": "pneumaticcraft:compressed_iron_helmet",
+      "recipe2": "pneumaticcraft:compressed_iron_chestplate"
+    },
+    {
+      "title": "Штаны и ботинки",
+      "type": "crafting",
+      "recipe": "pneumaticcraft:compressed_iron_leggings",
+      "recipe2": "pneumaticcraft:compressed_iron_boots"
+    }
+  ]
+}
