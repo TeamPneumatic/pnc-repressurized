@@ -1,0 +1,23 @@
+{
+  "name": "Condição: Widget de Dimensão",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_dimension_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Este é um widget de $(l:programming/conditions)Condição/$.$(p)O widget $(thing)Condição: Dimensão/$ permite que você verifique a dimensão atual do drone. A presença deste widget no programa do seu drone é $(o)obrigatória/$ para permitir que drones programáveis mudem de dimensão, por exemplo, ao atravessar um portal do Nether."
+    },
+    {
+      "type": "text",
+      "text": "Você pode filtrar a dimensão a ser verificada com um widget de $(l:programming/text)Texto/$ contendo o ID da dimensão, por exemplo, $(thing)minecraft:overworld/$ ou $(thing)minecraft:the_nether/$. Widgets de texto à direita funcionam como lista branca, e widgets de texto à esquerda funcionam como lista negra."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_dimension_piece.png"
+      ],
+      "text": "$(italic)É um mundo totalmente novo/$"
+    }
+  ]
+}

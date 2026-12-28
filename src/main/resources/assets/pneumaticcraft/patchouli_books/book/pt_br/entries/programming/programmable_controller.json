@@ -14,7 +14,7 @@
     },
     {
       "type": "text",
-      "text": "$(li)O $(item)Controlador Programável/$ não pode executar os seguintes widgets: Computer Piece, Entity Attack, Drone Condition: Entity, Entity Export, Entity Import, Teleport, Standby, Suicide.$(p)O $(item)Controlador Programável/$ é geralmente mais adequado para aplicações maiores, como escavar grandes áreas ou construir grandes estruturas."
+      "text": "$(li)O $(item)Controlador Programável/$ não pode executar os seguintes widgets: Entity Attack, Drone Condition: Entity, Entity Export, Entity Import, Teleport, Standby, Suicide.$(p)O $(item)Controlador Programável/$ é geralmente mais adequado para aplicações maiores, como escavar grandes áreas ou construir grandes estruturas."
     },
     {
       "type": "text",
