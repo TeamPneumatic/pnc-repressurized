@@ -1,0 +1,17 @@
+{
+  "name": "Воздушный компрессор",
+  "icon": "pneumaticcraft:air_compressor",
+  "category": "pneumaticcraft:compressors",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Воздушный компрессор/$ - простой генератор, который вырабатывает $(l:base_concepts/pressure)сжатый воздух/$. Он сжигает любое твердое топливо, которое подходит для ванильной $(item)печи/$, и дает $(ttcolor)$(t:Улучшения скорости повышают это число)базовые/$ 10 мл воздуха/тик.$(p)$(item)Ведра лавы/$ и другого жидкого топлива он $(italic)не/$ принимает: для них есть $(l:compressors/liquid_compressor)жидкостный компрессор/$."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание $(item)воздушного компрессора/$",
+      "recipe": "pneumaticcraft:air_compressor"
+    }
+  ]
+}
