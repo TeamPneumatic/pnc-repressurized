@@ -1,0 +1,17 @@
+{
+  "name": "Укрепленный сундук",
+  "icon": "pneumaticcraft:reinforced_chest",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Укрепленный сундук/$ - сундук на 36 слотов. Взрывы он выдерживает, как обсидиан, а если его сломать, все предметы останутся внутри."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание укрепленного сундука",
+      "recipe": "pneumaticcraft:reinforced_chest"
+    }
+  ]
+}

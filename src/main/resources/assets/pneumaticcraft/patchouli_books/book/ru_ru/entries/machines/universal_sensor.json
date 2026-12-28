@@ -1,0 +1,32 @@
+{
+  "name": "Универсальный датчик",
+  "icon": "pneumaticcraft:universal_sensor",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:plastic",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Универсальный датчик/$, как понятно из названия, годится для многого: он следит за тем, что происходит в мире, и выдает $(#f00)сигнал редстоуна/$.$(p)Универсальность не бесплатна: $(ttcolor)$(t:Источник постоянного сигнала воздух не тратит)почти всегда/$ датчику нужен $(l:base_concepts/pressure)воздух/$ (1 мл/тик), а еще некоторые $(l:base_concepts/upgrades)улучшения/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:universal_sensor",
+      "text": "Сейчас датчик умеет проверять больше 15 разных условий: от того, есть ли блок в заданной точке, до того, ведет ли стример трансляцию на Twitch. Все они описаны в интерфейсе $(thing)универсального датчика/$."
+    },
+    {
+      "type": "text",
+      "title": "Улучшения",
+      "text": "Чтобы открыть нужную группу датчиков, вставьте $(l:base_concepts/upgrades#entity_tracker)трекер существ/$, $(l:base_concepts/upgrades#dispenser)раздатчик/$ или $(l:base_concepts/upgrades#block_tracker)трекер блоков/$ вместе с $(l:tools/gps_tool)маркером GPS/$. Например, чтобы считать существ в радиусе, нужно $(item)улучшение трекера существ/$."
+    },
+    {
+      "type": "text",
+      "title": "Пример: счетчик",
+      "text": "Допустим, у вас полный загон животных и вы хотите забивать их, но только когда их достаточно.$(p)Вставьте $(l:base_concepts/upgrades#entity_tracker)улучшение трекера существ/$ и столько $(l:base_concepts/upgrades#range)улучшений дальности/$, чтобы хватило на загон.$(p)В интерфейсе выберите $(thing)Entity/$, затем $(thing)Within Range/$ и впишите $(l:base_concepts/entity_filter)фильтр существ/$ для ваших животных (например, 'cow')."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание универсального датчика",
+      "recipe": "pneumaticcraft:universal_sensor"
+    }
+  ]
+}

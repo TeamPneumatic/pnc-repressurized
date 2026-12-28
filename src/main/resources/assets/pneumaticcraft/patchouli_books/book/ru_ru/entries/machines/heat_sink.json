@@ -1,0 +1,30 @@
+{
+  "name": "Радиатор",
+  "icon": "pneumaticcraft:heat_sink",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Радиатор/$ отводит лишнее $(l:base_concepts/heat)тепло/$.$(p)Осторожно: $(item)радиатор/$ горячее 60°C или холоднее -60°C ранит при прикосновении!$(p)$(item)Радиатор/$ отводит тепло только от блока, на котором стоит. Чтобы поставить много $(item)радиаторов/$, добавьте граней $(l:machines/heat_pipe)тепловыми трубами/$."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/patchouli/heat_sinks.png"
+      ],
+      "border": "true",
+      "text": "$(italic)$(l:compressors/advanced_liquid_compressor)Продвинутый жидкостный компрессор/$ $(italic)с несколькими радиаторами/$"
+    },
+    {
+      "type": "text",
+      "title": "Обдув",
+      "text": "$(item)Радиатор/$ работает лучше, если его обдувает $(l:tubes/air_grate_module#active_cooling)модуль вентиляции/$. Область действия модуля видно, когда вы ставите его на $(l:tubes/pressure_tubes)напорную трубу/$. Несколько модулей охлаждают еще сильнее."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание радиатора",
+      "recipe": "pneumaticcraft:heat_sink"
+    }
+  ]
+}

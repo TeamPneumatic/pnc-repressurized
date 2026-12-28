@@ -1,0 +1,22 @@
+{
+  "name": "Теплоизоляция",
+  "icon": "pneumaticcraft:thermal_lagging",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Как вы, наверное, уже знаете, машины $(pncr), работающие с $(l:base_concepts/heat)теплом/$, отдают его воздуху, если их не закрыть. Подойдет почти любой блок, который не проводит тепло, но $(thing)теплоизоляция/$ создана как раз для этого."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:thermal_lagging",
+      "text": "У $(thing)теплоизоляции/$ есть удобное свойство: щелчки $(italic)проходят сквозь нее/$ к блоку сзади, будто ее и нет.$(p)Но если у вас в руке $(item)кирка/$ или $(item)гаечный ключ/$ либо вы $(thing)присели/$, вы попадете по самой изоляции и сможете ее снять."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание теплоизоляции",
+      "recipe": "pneumaticcraft:thermal_lagging"
+    }
+  ]
+}

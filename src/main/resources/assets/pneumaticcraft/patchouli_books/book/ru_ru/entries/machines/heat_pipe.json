@@ -1,0 +1,25 @@
+{
+  "name": "Тепловая труба",
+  "icon": "pneumaticcraft:heat_pipe",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Тепловая труба/$ - изолированный стержень из сжатого железа. Она передает тепло между блоками, но не отдает его соседнему воздуху или жидкости. Это более компактная (и дешевая) замена $(thing)блокам сжатого железа/$.$(p)Спрятать тепловые трубы поможет $(l:tools/camo_applicator)камуфликатор/$."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/patchouli/heat_sinks.png"
+      ],
+      "border": "true",
+      "text": "$(italic)TODO: картинка с тепловой трубой/$"
+    },
+    {
+      "type": "crafting",
+      "text": "Создание тепловой трубы",
+      "recipe": "pneumaticcraft:heat_pipe"
+    }
+  ]
+}

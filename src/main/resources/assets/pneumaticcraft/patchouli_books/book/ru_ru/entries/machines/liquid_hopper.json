@@ -1,0 +1,28 @@
+{
+  "name": "Воронка для жидкостей",
+  "icon": "pneumaticcraft:liquid_hopper",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Воронка для жидкостей/$ передает жидкости. Как и у $(l:machines/omnidirectional_hopper)всенаправленной воронки/$, ее вход и выход могут смотреть в любую сторону, а ставят и поворачивают ее по тем же правилам. $(l:base_concepts/upgrades#speed)Улучшения скорости/$ ускоряют передачу."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:liquid_hopper",
+      "text": "Еще $(item)воронка для жидкостей/$ пытается слить жидкость из предметов, лежащих перед ее $(9)входом/$, и наполнить предметы перед ее $(6)выходом/$. Это могут быть ведра воды и лавы или емкости из других модов."
+    },
+    {
+      "type": "text",
+      "title": "Раздатчик",
+      "flag": "pneumaticcraft:liquidHopperDispenser",
+      "text": "С $(l:base_concepts/upgrades#dispenser)улучшением раздатчика/$ $(item)воронка для жидкостей/$ забирает блоки жидкости (1000 mB) со стороны $(9)входа/$ и выливает по 1000 mB со стороны $(6)выхода/$. Так из нее получится, например, водяной насос.$(p)Еще она собирает со стороны входа $(item)сферы опыта/$ и превращает их в $(l:base_concepts/memory_essence)эссенцию памяти/$."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание воронки для жидкостей",
+      "recipe": "pneumaticcraft:liquid_hopper"
+    }
+  ]
+}
