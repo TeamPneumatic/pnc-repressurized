@@ -3,6 +3,7 @@ package me.desht.pneumaticcraft.common.thirdparty.patchouli;
 import me.desht.pneumaticcraft.api.lib.Names;
 import me.desht.pneumaticcraft.common.config.ConfigHelper;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
+import me.desht.pneumaticcraft.common.thirdparty.IDocsProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
@@ -91,8 +92,8 @@ public class PatchouliAccess {
     }
 
     static boolean openBookEntry(Identifier page) {
-        PatchouliAPI.get().openBookEntry(Patchouli.PNC_BOOK, page, 1);
-        return Objects.equals(Patchouli.PNC_BOOK, PatchouliAPI.get().getOpenBookGui());
+        PatchouliAPI.get().openBookEntry(IDocsProvider.PNC_BOOK, page, 1);
+        return Objects.equals(IDocsProvider.PNC_BOOK, PatchouliAPI.get().getOpenBookGui());
     }
 
     static IVariable getStacks(SizedIngredient ingr, HolderLookup.Provider lookup) {

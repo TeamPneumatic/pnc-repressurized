@@ -17,12 +17,14 @@
 
 package me.desht.pneumaticcraft.common.thirdparty;
 
+import me.desht.pneumaticcraft.common.config.ConfigHelper;
 import me.desht.pneumaticcraft.common.config.subconfig.ThirdPartyConfig;
 import me.desht.pneumaticcraft.common.thirdparty.cofhcore.CoFHCore;
 import me.desht.pneumaticcraft.common.thirdparty.computercraft.ComputerCraft;
 import me.desht.pneumaticcraft.common.thirdparty.curios.Curios;
 import me.desht.pneumaticcraft.common.thirdparty.ffs.FTBFilterSystem;
 import me.desht.pneumaticcraft.common.thirdparty.ftbteams.FTBTeams;
+import me.desht.pneumaticcraft.common.thirdparty.guideme.GuideME;
 import me.desht.pneumaticcraft.common.thirdparty.patchouli.Patchouli;
 import me.desht.pneumaticcraft.common.thirdparty.theoneprobe.TheOneProbe;
 import me.desht.pneumaticcraft.lib.Log;
@@ -42,7 +44,7 @@ public enum ThirdPartyManager {
     private static final IThirdParty IMPLICIT_INIT = new IThirdParty() {};
 
     private final List<IThirdParty> thirdPartyMods = new ArrayList<>();
-    private IDocsProvider docsProvider = IDocsProvider.None.INSTANCE;
+    private Map<String, IDocsProvider> docsProviders = new HashMap<>();
     private ITemperatureProvider temperatureProvider = ITemperatureProvider.None.INSTANCE;
     private final Map<ModType, List<IThirdParty>> loadedModTypes = new EnumMap<>(ModType.class);
 
@@ -51,7 +53,8 @@ public enum ThirdPartyManager {
     }
 
     public IDocsProvider getDocsProvider() {
-        return docsProvider;
+        String docsMod = ConfigHelper.common().integration.docsMod.get();
+        return docsProviders.getOrDefault(docsMod, IDocsProvider.None.INSTANCE);
     }
 
     public ITemperatureProvider getTemperatureProvider() {
@@ -83,6 +86,7 @@ public enum ThirdPartyManager {
             thirdPartyClasses.put(ModIds.FUSION, Fusion::new);
             thirdPartyClasses.put(ModIds.FFS, FTBFilterSystem::new);
             thirdPartyClasses.put(ModIds.FTB_TEAMS, FTBTeams::new);
+            thirdPartyClasses.put(ModIds.GUIDEME, GuideME::new);
             // TODO 26.1 integration
 //          thirdPartyClasses.put(ModIds.COLD_SWEAT, ColdSweat::new);
 
@@ -108,7 +112,8 @@ public enum ThirdPartyManager {
 
         List<String> modNames = new ArrayList<>();
         for (Map.Entry<String, Supplier<? extends IThirdParty>> entry : thirdPartyClasses.entrySet()) {
-            if (ThirdPartyConfig.isEnabled(entry.getKey()) && ModList.get().isLoaded(entry.getKey())) {
+            String modId = entry.getKey();
+            if (ThirdPartyConfig.isEnabled(modId) && ModList.get().isLoaded(modId)) {
                 IThirdParty mod = entry.getValue().get();
                 thirdPartyMods.add(mod);
                 if (mod.modType() != null) {
@@ -116,11 +121,11 @@ public enum ThirdPartyManager {
                 }
                 // TODO: priority system or selectable in config?  right now, last provider found wins
                 switch (mod) {
-                    case IDocsProvider doc -> docsProvider = doc;
+                    case IDocsProvider docsProvider -> docsProviders.put(modId, docsProvider);
                     case ITemperatureProvider temp -> temperatureProvider = temp;
                     default -> {}
                 }
-                modNames.add(entry.getKey());
+                modNames.add(modId);
             }
         }
 

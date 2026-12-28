@@ -90,6 +90,7 @@ public class PressureTubeBlockEntity extends AbstractAirHandlingBlockEntity impl
         super.loadAdditional(input);
 
         sidesClosed = input.getIntOr("sidesClosed", 0);
+        sidesVisuallyConnected = input.getIntOr("sidesVisuallyConnected", 0);
     }
 
     @Override
@@ -98,6 +99,9 @@ public class PressureTubeBlockEntity extends AbstractAirHandlingBlockEntity impl
 
         if (sidesClosed != 0) {
             output.putInt("sidesClosed", sidesClosed);
+        }
+        if (sidesVisuallyConnected != 0) {
+            output.putInt("sidesVisuallyConnected", sidesVisuallyConnected);
         }
     }
 

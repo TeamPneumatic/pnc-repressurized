@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "guideme"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "I": "#c:ingots/compressed_iron"
+  },
+  "pattern": [
+    "B",
+    "I"
+  ],
+  "result": {
+    "components": {
+      "guideme:guide_id": "pneumaticcraft:book"
+    },
+    "id": "guideme:guide"
+  }
+}
