@@ -1,0 +1,7 @@
+{
+  "name": "Виджеты управления",
+  "description": "Виджеты, которые влияют на ход программы.",
+  "icon": "pneumaticcraft:textures/progwidgets/start_piece.png",
+  "parent": "pneumaticcraft:programming",
+  "sortnum": 1
+}

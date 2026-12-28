@@ -1,0 +1,6 @@
+{
+  "name": "Инструменты",
+  "description": "Полезные предметы, которые держат в руках: инструменты и оружие.",
+  "icon": "pneumaticcraft:pneumatic_wrench[pneumaticcraft:air=30000]",
+  "sortnum": 6
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Программы дронов",
+  "description": "Все о программировании $(l:tools/drone)дронов/$: несколько уроков и справочник по множеству виджетов.",
+  "icon": "pneumaticcraft:programmer",
+  "sortnum": 10
+}

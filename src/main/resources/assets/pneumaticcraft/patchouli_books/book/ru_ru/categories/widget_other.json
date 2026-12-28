@@ -1,0 +1,7 @@
+{
+  "name": "Другие виджеты",
+  "description": "Все виджеты, которые не попали в остальные категории.",
+  "icon": "pneumaticcraft:textures/progwidgets/comment_piece.png",
+  "parent": "pneumaticcraft:programming",
+  "sortnum": 4
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Логистика",
+  "description": "Мощная система, которая перемещает предметы и жидкости и поддерживает их запас в инвентарях и резервуарах.",
+  "icon": "pneumaticcraft:logistics_drone[pneumaticcraft:air=120000]",
+  "sortnum": 8
+}
