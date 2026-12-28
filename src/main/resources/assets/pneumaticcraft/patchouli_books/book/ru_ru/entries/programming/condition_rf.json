@@ -1,0 +1,19 @@
+{
+  "name": "Условие - RF",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_rf_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие - RF\"/$ проверяет (на расстоянии), соответствует ли запас $(thing)Forge Energy (FE)/$ блоков в подключенной $(l:programming/area)области/$ заданному порогу.$(p)$(italic)Хоть виджет так и называется, проверяет он FE, а не RF (Redstone Flux). Название историческое./$"
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_rf_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие - RF\"/$"
+    }
+  ]
+}

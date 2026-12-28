@@ -1,0 +1,17 @@
+{
+  "name": "Жидкостный компрессор",
+  "icon": "pneumaticcraft:liquid_compressor",
+  "category": "pneumaticcraft:compressors",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Жидкостный компрессор/$ - простой генератор, который вырабатывает $(l:base_concepts/pressure)сжатый воздух/$ из жидкого топлива. Какое топливо подходит и насколько оно эффективно, показывает вкладка $(bold)\"Доступное топливо\"/$ в интерфейсе компрессора. Горячие жидкости, например лава, тоже годятся."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание $(item)жидкостного компрессора/$",
+      "recipe": "pneumaticcraft:liquid_compressor"
+    }
+  ]
+}

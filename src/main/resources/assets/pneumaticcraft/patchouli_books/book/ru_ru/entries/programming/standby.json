@@ -1,0 +1,19 @@
+{
+  "name": "Режим ожидания",
+  "icon": "pneumaticcraft:textures/progwidgets/standby_piece.png",
+  "category": "pneumaticcraft:widget_flow",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Дойдя до этого виджета, $(l:tools/drone)дрон/$ выключает пропеллеры и падает на землю. Так он экономит $(l:base_concepts/pressure)воздух/$: в режиме ожидания дрон его не расходует.$(p)При этом $(thing)дрон/$ продолжает выполнять программу. Как только какому-нибудь виджету найдется настоящее дело, $(thing)дрон/$ снова включит пропеллеры."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/standby_piece.png"
+      ],
+      "text": "$(italic)Спящая красавица/$"
+    }
+  ]
+}

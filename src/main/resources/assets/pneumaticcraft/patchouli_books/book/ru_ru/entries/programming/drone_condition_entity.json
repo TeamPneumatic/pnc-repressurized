@@ -1,0 +1,19 @@
+{
+  "name": "Дрон - Существо",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_drone_entity_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие для Дрона - Существо\"/$ проверяет, кого сейчас несет $(l:tools/drone)дрон/$. Кого именно искать, можно указать виджетом $(l:programming/text)\"Текст\"/$ с $(l:base_concepts/entity_filter)фильтром существ/$. Без виджета $(thing)\"Текст\"/$ условие истинно, если дрон несет $(italic)кого угодно/$."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_drone_entity_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие для Дрона - Существо\"/$"
+    }
+  ]
+}

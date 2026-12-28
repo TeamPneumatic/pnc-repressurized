@@ -1,0 +1,29 @@
+{
+  "name": "Импорт существ",
+  "icon": "pneumaticcraft:textures/progwidgets/entity_import_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(l:tools/drone)Дрон/$ летит к ближайшему существу в $(l:programming/area)области/$ и подхватывает его. Кого брать, указывают (если нужно) $(l:base_concepts/entity_filter)фильтром существ/$ в виджете $(l:programming/text)\"Текст\"/$.$(p)Он может подхватить и игрока, но тот легко спрыгнет с $(item)дрона/$, если $(thing)присядет/$. Впрочем, полетать на том, кем сам управляешь, бывает и полезно..."
+    },
+    {
+      "type": "text",
+      "title": "Сферы опыта",
+      "text": "Этим виджетом дроны собирают и $(thing)сферы опыта/$: им соответствует фильтр $(item)@orb/$. Сферы превращаются в $(l:base_concepts/memory_essence)эссенцию памяти/$ в баке дрона, а перелить ее в резервуар поможет виджет $(l:programming/liquid_export)\"Экспорт жидкости\"/$."
+    },
+    {
+      "type": "text",
+      "title": "Форма области",
+      "text": "Учтите: у подключенных сюда виджетов $(l:programming/area)\"Область\"/$ тип области может быть только $(thing)\"Коробка\"/$. Другую форму можно получить, сочетая области из белого и черного списков."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/entity_import_piece.png"
+      ],
+      "text": "$(italic)Похищение инопланетянами/$"
+    }
+  ]
+}

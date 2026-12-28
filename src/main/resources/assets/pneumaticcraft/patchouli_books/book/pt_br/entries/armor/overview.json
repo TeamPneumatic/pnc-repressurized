@@ -72,7 +72,7 @@
       "type": "text",
       "title": "Thaumcraft",
       "flag": "mod:thaumcraft",
-      "text": "$(l:base_concepts/upgrades#thaumcraft)Melhorias do Thaumcraft/$ fornecem à peça de armadura o desconto de vis equivalente à correspondente $(thing)armadura de Taumaturgo/$. Além disso, uma Melhoria do Thaumcraft instalada no $(l:armor/helmet)Capacete/$ age como um $(item)Óculos de Revelação/$, mostrando $(thing)nodos de aura/$ e exibindo quantidades de $(thing)aspectos/$ em Cilindros."
+      "text": "$(l:base_concepts/upgrades#thaumcraft)Melhorias do Thaumcraft/$ fornecem à peça de armadura o desconto de vis equivalente à correspondente $(thing)armadura de Taumaturgo/$. Além disso, uma Melhoria do Thaumcraft instalada no $(l:armor/pneumatic_helmet)Capacete/$ age como um $(item)Óculos de Revelação/$, mostrando $(thing)nodos de aura/$ e exibindo quantidades de $(thing)aspectos/$ em Cilindros."
     }
   ]
 }

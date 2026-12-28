@@ -1,0 +1,7 @@
+{
+  "name": "Виджеты действий",
+  "description": "Виджеты, которые так или иначе взаимодействуют с миром.",
+  "icon": "pneumaticcraft:textures/progwidgets/dig_piece.png",
+  "parent": "pneumaticcraft:programming",
+  "sortnum": 2
+}

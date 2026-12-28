@@ -1,0 +1,38 @@
+{
+  "name": "Вакуумный насос",
+  "icon": "pneumaticcraft:vacuum_pump",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:pressure_chamber",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Вакуумный насос/$ создает... вакуум. Для этого он расходует $(l:base_concepts/pressure)сжатый воздух/$.$(p)Подайте давление на $(#0c0)сторону '+'/$. Когда его станет достаточно, $(item)вакуумный насос/$ начнет работать, и давление на $(#c00)стороне '-'/$ упадет, самое большее до -1.0 бар: это и есть вакуум."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/patchouli/vacuum_pump.png"
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Применение",
+      "text": "Отрицательное давление (вакуум) пригодится, чтобы:$(li)Снимать чары: положите $(item)зачарованный предмет/$ или $(item)чародейскую книгу/$ с несколькими чарами и обычную $(item)книгу/$ в $(l:manufacturing/pressure_chamber)барокамеру/$ и создайте в ней вакуум. Случайные чары перейдут с предмета в книгу.$(li)Притягивать существ: так работает $(l:tubes/air_grate_module)модуль вентиляции/$ при отрицательном давлении."
+    },
+    {
+      "type": "text",
+      "title": "Применение (прод.)",
+      "text": "$(li)Работать со спаунерами: $(l:spawning/vacuum_trap)вакуумной ловушке/$ и $(l:spawning/spawner_extractor)экстрактору спаунера/$, без которых не сделать $(l:spawning/pressurized_spawner)герметичный спаунер/$, нужно отрицательное давление."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание вакуумного насоса",
+      "recipe": "pneumaticcraft:vacuum_pump"
+    },
+    {
+      "type": "pneumaticcraft:pressure_chamber",
+      "header": "Снятие чар вакуумом",
+      "recipe": "pneumaticcraft:pressure_chamber/pressure_chamber_disenchanting"
+    }
+  ]
+}

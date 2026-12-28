@@ -1,0 +1,6 @@
+{
+  "name": "Возобновляемое сырье",
+  "description": "Способы получать в $(pncr) возобновляемые ресурсы, в первую очередь биодизель.",
+  "icon": "pneumaticcraft:biodiesel_bucket",
+  "sortnum": 11
+}

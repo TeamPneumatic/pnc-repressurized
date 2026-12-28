@@ -1,0 +1,18 @@
+{
+  "name": "Продвинутый жидкостный",
+  "icon": "pneumaticcraft:advanced_liquid_compressor",
+  "category": "pneumaticcraft:compressors",
+  "advancement": "pneumaticcraft:advanced_pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Продвинутый жидкостный компрессор/$ - это $(l:compressors/liquid_compressor)жидкостный компрессор/$ $(l:base_concepts/pressure_tiers)уровня 2/$ с безопасным давлением до 20 бар. Он дает базовые 50 мл воздуха/тик, и его можно ускорить $(l:base_concepts/upgrades#speed)улучшениями скорости/$.$(p)Но его нужно $(l:base_concepts/heat)охлаждать/$: чем выше температура, тем ниже эффективность, вплоть до полной остановки."
+    },
+    {
+      "title": "Компрессор",
+      "type": "crafting",
+      "text": "Создание $(item)продвинутого жидкостного компрессора/$",
+      "recipe": "pneumaticcraft:advanced_liquid_compressor"
+    }
+  ]
+}

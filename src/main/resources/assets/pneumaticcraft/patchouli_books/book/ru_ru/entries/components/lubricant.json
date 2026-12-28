@@ -1,0 +1,17 @@
+{
+  "name": "Смазка",
+  "icon": "pneumaticcraft:lubricant_bucket",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:tp_plant",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Смазка/$ нужна для создания $(l:base_concepts/upgrades#speed)улучшений скорости/$.$(p)Ее делают в $(l:manufacturing/thermopneumatic_processing_plant)термопневматическом обрабатывающем заводе/$ из $(l:manufacturing/refinery)дизеля/$ (или $(l:renewables/biodiesel)биодизеля/$) и $(item)редстоуна/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:lubricant_bucket",
+      "text": "$(italic)Скользкая штука/$"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Воздушная канистра",
+  "icon": "pneumaticcraft:air_canister",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Воздушная канистра/$ нужна для создания любого предмета или инструмента, который работает под $(l:base_concepts/pressure)давлением/$. Ее можно заряжать и разряжать в $(l:machines/charging_station)станции заправки/$. Объем $(item)воздушной канистры/$ - 3000 мл, зарядить ее можно до 10 бар (она не взорвется).$(p)Воздух из $(item)воздушной канистры/$ останется в предмете, который вы из нее сделаете."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание воздушной канистры",
+      "recipe": "pneumaticcraft:air_canister"
+    }
+  ]
+}

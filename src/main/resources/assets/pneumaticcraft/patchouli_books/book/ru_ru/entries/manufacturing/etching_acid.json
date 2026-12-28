@@ -1,0 +1,16 @@
+{
+  "name": "Кислота для травления",
+  "icon": "pneumaticcraft:etching_acid_bucket",
+  "category": "pneumaticcraft:manufacturing",
+  "advancement": "pneumaticcraft:pressure_chamber",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Этой кислотой травят $(l:components/pcb)печатные платы/$. Ее делают в $(l:manufacturing/pressure_chamber)барокамере/$, а используют в $(l:manufacturing/etching_tank)резервуаре для травления/$.$(p)Как делать платы, подробно написано в статье $(l:components/pcb)\"Печатные платы\"/$."
+    },
+    {
+      "type": "pneumaticcraft:pressure_chamber",
+      "recipe": "pneumaticcraft:pressure_chamber/etching_acid"
+    }
+  ]
+}

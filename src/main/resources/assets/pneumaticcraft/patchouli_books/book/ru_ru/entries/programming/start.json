@@ -1,0 +1,19 @@
+{
+  "name": "Старт",
+  "icon": "pneumaticcraft:textures/progwidgets/start_piece.png",
+  "category": "pneumaticcraft:widget_flow",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Виджет $(thing)\"Старт\"/$ - первый в программе: с него начинается $(l:programming/flow_control)ее выполнение/$.$(p)Он $(italic)обязан/$ быть, и он может быть только один."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/start_piece.png"
+      ],
+      "text": "$(italic)Зовите меня Маклауд/$"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Текст",
+  "icon": "pneumaticcraft:textures/progwidgets/text_piece.png",
+  "category": "pneumaticcraft:widget_other",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Виджет $(thing)\"Текст\"/$ нужен только как параметр: он дает текст тем виджетам, которым тот нужен.$(p)Они перечислены на следующих страницах."
+    },
+    {
+      "type": "relations",
+      "anchor": "entity_filter",
+      "title": "Как фильтр существ",
+      "entries": [
+        "pneumaticcraft:programming/entity_attack",
+        "pneumaticcraft:programming/entity_right_click",
+        "pneumaticcraft:programming/entity_import",
+        "pneumaticcraft:programming/entity_export",
+        "pneumaticcraft:programming/drone_condition_entity"
+      ],
+      "text": "Чтобы получить черный список, подключите виджет $(thing)\"Текст\"/$ $(italic)слева/$ от этих виджетов."
+    },
+    {
+      "type": "relations",
+      "title": "Для других виджетов",
+      "entries": [
+        "pneumaticcraft:programming/edit_sign",
+        "pneumaticcraft:programming/rename",
+        "pneumaticcraft:programming/jump",
+        "pneumaticcraft:programming/label",
+        "pneumaticcraft:programming/wait",
+        "pneumaticcraft:programming/conditions"
+      ]
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/text_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Текст\"/$"
+    }
+  ]
+}

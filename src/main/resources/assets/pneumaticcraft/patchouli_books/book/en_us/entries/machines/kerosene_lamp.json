@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "A $(item)Kerosene Lamp/$ is a powerful light source that runs on.. you guessed it, $(l:manufacturing/refinery)Kerosene/$. It is similar to the long range light sources you might be used to, like $(thing)Thaumcraft's Arcane Lamp)/$.$(p)$(italic)Technically, the lamp will run on any burnable fuel, but Kerosene is more efficient than any other fuel in this lamp, even LPG./$"
+      "text": "A $(item)Kerosene Lamp/$ is a powerful light source that runs on.. you guessed it, $(l:manufacturing/refinery)Kerosene/$. It is similar to the long range light sources you might be used to, like $(thing)Thaumcraft's Arcane Lamp/$.$(p)$(italic)Technically, the lamp will run on any burnable fuel, but Kerosene is more efficient than any other fuel in this lamp, even LPG./$"
     },
     {
       "type": "text",

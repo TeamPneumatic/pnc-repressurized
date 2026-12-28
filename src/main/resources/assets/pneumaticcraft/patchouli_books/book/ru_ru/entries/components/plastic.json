@@ -1,0 +1,70 @@
+{
+  "name": "Пластик",
+  "icon": "pneumaticcraft:plastic_bucket",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:tp_plant",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Пластик/$ - важный компонент многих рецептов $(pncr).$(p)$(item)Расплавленный пластик/$ делают в $(l:manufacturing/thermopneumatic_processing_plant)термопневматическом обрабатывающем заводе/$ из $(l:manufacturing/refinery)сжиженного газа/$ и $(item)угля/$ или из $(l:renewables/biodiesel)биодизеля/$ и $(item)древесного угля/$."
+    },
+    {
+      "type": "pneumaticcraft:thermo_plant",
+      "recipe": "pneumaticcraft:thermo_plant/plastic_from_lpg"
+    },
+    {
+      "type": "pneumaticcraft:thermo_plant",
+      "recipe": "pneumaticcraft:thermo_plant/plastic_from_biodiesel"
+    },
+    {
+      "type": "spotlight",
+      "title": "Пластиковый лист",
+      "item": "pneumaticcraft:plastic",
+      "flag": "pneumaticcraft:inWorldPlasticSolidification",
+      "text": "Чтобы $(item)расплавленный пластик/$ застыл, просто вылейте его в мир: примерно через полсекунды он превратится в $(item)пластиковый лист/$. Это легко автоматизировать: нужны $(l:machines/liquid_hopper)воронка для жидкостей/$ с $(l:base_concepts/upgrades#dispenser)улучшением раздатчика/$ и $(l:machines/omnidirectional_hopper)всенаправленная воронка/$."
+    },
+    {
+      "type": "spotlight",
+      "title": "Пластиковый лист",
+      "item": "pneumaticcraft:plastic",
+      "flag": "!pneumaticcraft:inWorldPlasticSolidification",
+      "text": "Чтобы получить $(item)пластиковые листы/$, положите ведро или $(l:machines/tanks)резервуар/$ с $(item)расплавленным пластиком/$ в инвентарь с $(l:semiblocks/heat_frame)тепловой рамкой/$ и охладите рамку, лучше всего ниже -80°C (чем холоднее, тем лучше). $(item)Расплавленный пластик/$ будет расходоваться из ведра или резервуара, и с каждых 1000 mB есть шанс получить второй $(item)пластиковый лист/$."
+    },
+    {
+      "type": "text",
+      "title": "Больше пластика",
+      "flag": "pneumaticcraft:inWorldPlasticSolidification",
+      "text": "$(item)Пластиковые листы/$ можно получить и по-другому: положите ведро или $(l:machines/tanks)резервуар/$ с $(item)расплавленным пластиком/$ в инвентарь с $(l:semiblocks/heat_frame)тепловой рамкой/$ и охладите рамку, лучше всего ниже -80°C (чем холоднее, тем лучше). $(item)Расплавленный пластик/$ будет расходоваться из ведра или резервуара, и с каждых 1000 mB есть шанс получить второй $(item)пластиковый лист/$."
+    },
+    {
+      "type": "text",
+      "title": "О резервуарах",
+      "text": "У жидкостных резервуаров $(pncr) есть слоты, и на них можно поставить $(thing)тепловую рамку/$, но пластик внутри она так не охладит. Резервуар должен лежать предметом в инвентаре (сундуке и т. п.), на котором стоит тепловая рамка."
+    },
+    {
+      "type": "spotlight",
+      "title": "Пластиковый кирпич™",
+      "item": "pneumaticcraft:plastic_brick_red",
+      "text": "Эти кирпичи делают из $(item)пластиковых листов/$ и любого красителя. Из них хорошо строить.$(p)Не наступайте на них босиком: это невероятно больно!$(p)$(italic)Совместимо с кирпичиками других ведущих марок./$"
+    },
+    {
+      "type": "spotlight",
+      "title": "Гладкий кирпич™",
+      "item": "pneumaticcraft:smooth_plastic_brick_red",
+      "text": "Из гладкого $(item)пластикового кирпича/$ тоже хорошо строить.$(p)А еще это отличный пол: по нему вы ходите быстрее!"
+    },
+    {
+      "title": "Пластиковые кирпичи™",
+      "type": "crafting",
+      "recipe": "pneumaticcraft:plastic_brick_red",
+      "recipe2": "pneumaticcraft:smooth_plastic_brick_red",
+      "text": "Рецепты для других цветов угадаете сами"
+    },
+    {
+      "type": "smelting",
+      "recipe": "pneumaticcraft:plastic_sheet_from_brick",
+      "recipe2": "pneumaticcraft:plastic_sheet_from_smooth_brick",
+      "text": "Кирпичи можно переплавить обратно в пластиковые листы"
+    }
+  ]
+}

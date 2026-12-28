@@ -12,7 +12,7 @@
       "type": "text",
       "anchor": "variables",
       "title": "Vinculando Variáveis Globais",
-      "text": "$(l:programming/variables#global)Variáveis Globais/$ são um recurso avançado de $(l:base_concepts/drone)Drone/$, acessado via $(l:programming/coordinate_operator)Operador de Coordenadas/$.$(p)$(thing)Clicar com o botão direito/$ com uma $(item)Ferramenta GPS/$ no ar permite que um nome de variável seja inserido.$(p)Agora, essa $(thing)Variável Global/$ rastreará o valor da coordenada selecionada da $(item)Ferramenta GPS/$. Isso pode ser usado para criar $(thing)programas de Drone/$ que usam áreas dinâmicas."
+      "text": "$(l:programming/variables#global)Variáveis Globais/$ são um recurso avançado de $(l:tools/drone)Drone/$, acessado via $(l:programming/coordinate_operator)Operador de Coordenadas/$.$(p)$(thing)Clicar com o botão direito/$ com uma $(item)Ferramenta GPS/$ no ar permite que um nome de variável seja inserido.$(p)Agora, essa $(thing)Variável Global/$ rastreará o valor da coordenada selecionada da $(item)Ferramenta GPS/$. Isso pode ser usado para criar $(thing)programas de Drone/$ que usam áreas dinâmicas."
     },
     {
       "type": "relations",

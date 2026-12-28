@@ -1,0 +1,38 @@
+{
+    "name": "Основные материалы",
+    "icon": "pneumaticcraft:ingot_iron_compressed",
+    "category": "pneumaticcraft:base_concepts",
+    "pages": [
+        {
+            "type": "text",
+            "text": "$(pncr) не добавляет новых руд. Для начала хватит обычных $(item)железных слитков/$: из них получают $(item)слитки сжатого железа$(), которые нужны для множества рецептов мода.$(p)Бросьте $(item)железные слитки/$ на землю и устройте рядом взрыв. Лучше всего подойдет $(item)динамит/$, но сработает и любой другой взрыв."
+        },
+        {
+            "type": "image",
+            "images": [
+                "pneumaticcraft:textures/patchouli/compressed_iron.png"
+            ],
+            "text": "$(italic)    Отойдите подальше/$"
+        },
+        {
+            "type": "spotlight",
+            "anchor": "compressed_iron_ingot",
+            "item": "pneumaticcraft:ingot_iron_compressed",
+            "text": "Осторожно: при взрыве пропадает около 20% слитков. Чтобы ничего не терять, делайте $(item)слитки сжатого железа/$ в $(l:manufacturing/pressure_chamber)барокамере/$. Правда, для самой $(thing)барокамеры/$ тоже нужны $(item)слитки сжатого железа/$, так что небольших потерь в начале не избежать."
+        },
+        {
+            "type": "pneumaticcraft:pressure_chamber",
+            "recipe": "pneumaticcraft:pressure_chamber/compressed_iron_ingot"
+        },
+        {
+            "type": "crafting",
+            "anchor": "compressed_iron_block",
+            "recipe": "pneumaticcraft:compressed_iron_block_from_ingot",
+            "text": "$(item)Блок сжатого железа/$ отлично $(l:base_concepts/heat)проводит тепло/$. С ним у горячей машины больше граней, на которые можно поставить $(l:machines/heat_sink)радиаторы/$. См. также $(l:machines/heat_pipe)тепловые трубы/$."
+        },
+        {
+            "type": "pneumaticcraft:pressure_chamber",
+            "recipe": "pneumaticcraft:pressure_chamber/compressed_iron_block"
+        }
+    ]
+}

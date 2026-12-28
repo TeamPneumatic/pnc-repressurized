@@ -1,0 +1,33 @@
+{
+  "name": "Дрон-фермер",
+  "icon": "pneumaticcraft:harvesting_drone[pneumaticcraft:air=120000]",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:pressure_chamber",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Дрон-фермер/$ - особый $(l:tools/drone)дрон/$, который нельзя программировать. Он $(l:programming/harvest)собирает урожай и рубит деревья/$ в кубе 17x17x17 вокруг блока, на который его поставили. Выпавшие предметы он $(italic)не/$ подбирает."
+    },
+    {
+      "type": "spotlight",
+      "title": "Автозарядка",
+      "item": "pneumaticcraft:charging_station",
+      "text": "Как и всем дронам, ему нужно $(l:base_concepts/pressure)давление/$. Когда воздуха мало, он сам ищет $(l:tools/drone#charging)станцию заправки с улучшением раздатчика/$."
+    },
+    {
+      "type": "entity",
+      "entity": "pneumaticcraft:harvesting_drone",
+      "offset": -0.3
+    },
+    {
+      "type": "text",
+      "title": "Мотыга",
+      "text": "Запустите $(item)дрона-фермера/$ щелчком $(thing)Shift + ПКМ/$ на инвентарь, где лежит (только) $(item)мотыга/$, любая: дрон будет сажать растения заново, а без мотыги работать не станет. Если сажать заново не нужно, запустите его на любой другой блок."
+    },
+    {
+      "type": "crafting",
+      "text": "Дроны-фермеры научились рубить деревья мотыгой, а не топором: вот такие они умные.",
+      "recipe": "pneumaticcraft:harvesting_drone"
+    }
+  ]
+}

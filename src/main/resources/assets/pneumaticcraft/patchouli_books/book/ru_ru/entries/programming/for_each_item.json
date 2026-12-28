@@ -1,0 +1,24 @@
+{
+  "name": "Для каждого предмета",
+  "icon": "pneumaticcraft:textures/progwidgets/for_each_item.png",
+  "category": "pneumaticcraft:widget_flow",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Этот продвинутый виджет выполняет часть программы для каждого подключенного $(l:programming/item_filter)фильтра предметов/$. Он записывает фильтр в указанную переменную и переходит к $(l:programming/label)ярлыку/$ с именем из виджета $(l:programming/text)\"Текст\"/$. Когда та часть программы закончится (то есть дойдет до конца, откуда обычно возвращаются к виджету $(l:programming/start)\"Старт\"/$), он берет следующий $(thing)фильтр предметов/$."
+    },
+    {
+      "type": "text",
+      "title": "Как прервать",
+      "text": "Чтобы прервать перебор, запишите в переменную виджета $(thing)\"Для каждого предмета\"/$ пустой фильтр (виджетом $(l:programming/item_assign)\"Назначение предмета\"/$). Вернувшись к виджету $(thing)\"Для каждого предмета\"/$, программа заметит это и закончит перебор."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/for_each_item.png"
+      ],
+      "text": "$(italic)Виджет \"Для каждого предмета\"/$"
+    }
+  ]
+}

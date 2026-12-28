@@ -1,0 +1,45 @@
+{
+  "name": "Дрон-защитник",
+  "icon": "pneumaticcraft:guard_drone[pneumaticcraft:air=120000]",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:pressure_chamber",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Дрон-защитник/$ - особый $(l:tools/drone)дрон/$, который нельзя программировать. Запустите его на любой инвентарь: он возьмет оттуда один предмет как оружие и будет атаковать мобов рядом."
+    },
+    {
+      "type": "spotlight",
+      "title": "Автозарядка",
+      "item": "pneumaticcraft:charging_station",
+      "text": "Как и всем дронам, ему нужно $(l:base_concepts/pressure)давление/$. Когда воздуха мало, он сам ищет $(l:tools/drone#charging)станцию заправки с улучшением раздатчика/$."
+    },
+    {
+      "type": "text",
+      "title": "Дальность",
+      "text": "$(thing)Дрон-защитник/$ нападает на враждебных мобов в пределах 16 блоков по горизонтали, 8 блоков вверх и 5 блоков вниз от места запуска.$(p)По вертикали дальность меньше, чтобы он не замечал мобов в глубоких пещерах и не телепортировался к ним: это тратит воздух, а вы потом гадаете, куда делся дрон."
+    },
+    {
+      "type": "spotlight",
+      "title": "Оружие",
+      "item": "minecraft:netherite_sword",
+      "text": "$(thing)Дрону-защитнику/$ все равно, что лежит в инвентаре, поэтому позаботьтесь о хорошем оружии ближнего боя. Если оно сломается, а замены нет, дрон продолжит драться без оружия, но толку от этого мало."
+    },
+    {
+      "type": "spotlight",
+      "title": "Дальний бой",
+      "item": "pneumaticcraft:minigun_upgrade",
+      "text": "Можно вставить в дрон $(l:base_concepts/upgrades#minigun)улучшение минигана/$. Тогда вместо оружия положите в инвентарь $(l:tools/minigun_ammo)боеприпасы для минигана/$."
+    },
+    {
+      "type": "entity",
+      "entity": "pneumaticcraft:guard_drone",
+      "offset": -0.3
+    },
+    {
+      "type": "crafting",
+      "text": "Создание дрона-защитника",
+      "recipe": "pneumaticcraft:guard_drone"
+    }
+  ]
+}

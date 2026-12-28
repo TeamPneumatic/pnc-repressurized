@@ -1,0 +1,79 @@
+{
+  "name": "Пневмоброня: обзор",
+  "icon": "minecraft:written_book",
+  "category": "pneumaticcraft:armor",
+  "priority": "true",
+  "advancement": "pneumaticcraft:printed_circuit_board",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Что будет, если скрестить $(pncr) с интерфейсом $(thing)Железного человека/$? $(thing)Пневмоброня/$!$(p)Хоть она и вдохновлена игрушкой Тони Старка, неуязвимым она вас не сделает: сама по себе она лишь немного крепче и прочнее $(thing)железной брони/$."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/patchouli/pneumatic_armor.png"
+      ],
+      "border": "true",
+      "text": "Железный человек"
+    },
+    {
+      "type": "text",
+      "text": "Зато ее можно очень сильно улучшить. Чтобы вставить улучшения (и накачать броню воздухом), положите ее в $(l:machines/charging_station)станцию заправки/$.$(p)На следующих страницах описаны улучшения, общие для всех частей. Остальные - в статьях о каждой части брони."
+    },
+    {
+      "type": "text",
+      "text": "Надетая часть брони $(thing)загружается/$ несколько секунд. Клавиша $(thing)$(k:pneumaticcraft.armor.options)/$ открывает окно, где настраивают улучшения и интерфейс брони. Чем больше улучшений, тем больше там настроек.$(p)Любое улучшение можно включить и выключить флажком, а каждому флажку назначить клавишу, чтобы переключать его, не открывая окна."
+    },
+    {
+      "type": "spotlight",
+      "item": "minecraft:anvil",
+      "title": "Починка",
+      "text": "Чтобы ваша ценная броня оставалась целой:$(li)чините ее на $(thing)наковальне/$ слитками сжатого железа$(li)вставьте в каждую часть $(thing)улучшение срока службы/$, и она будет чиниться сама$(li)наложите на каждую часть чары $(thing)\"Починка\"/$"
+    },
+    {
+      "type": "text",
+      "title": "Цвета",
+      "text": "Обычно броня серая, но любую часть можно перекрасить: у каждой есть $(thing)основной/$ и $(thing)дополнительный/$ цвет, а у шлема еще и цвет $(thing)окуляра/$.$(p)Цвета меняют в окне $(bold)\"Цвета...\"/$ из главного меню брони. Улучшения для этого не нужны, это встроенная возможность!"
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:speed_upgrade",
+      "text": "$(l:base_concepts/upgrades#speed)Улучшения скорости/$ ускоряют загрузку каждой части брони. Кроме того, $(l:armor/pneumatic_helmet)шлем/$ быстрее захватывает цели $(l:base_concepts/upgrades#entity_tracker)трекером существ/$ и $(l:base_concepts/upgrades#block_tracker)трекером блоков/$, а в $(l:armor/pneumatic_leggings)штанах/$ вы быстрее бегаете, но $(l:base_concepts/pressure)расходуя воздух/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:volume_upgrade",
+      "text": "$(l:base_concepts/upgrades#volume)Улучшения объема/$ увеличивают $(l:base_concepts/pressure)запас воздуха/$ каждой части: она дольше заряжается, но и давление падает медленнее. Можно вставить до 25, но каждое следующее дает все меньше."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:armor_upgrade",
+      "text": "$(l:base_concepts/upgrades#armor)Улучшения брони/$ повышают защиту и твердость каждой части. С 2 улучшениями она не хуже $(thing)алмазной брони/$, а с 4, это предел, уже лучше $(thing)алмазной/$."
+    },
+    {
+      "title": "Срок службы",
+      "type": "spotlight",
+      "item": "pneumaticcraft:item_life_upgrade",
+      "text": "$(l:base_concepts/upgrades#item_life)Улучшения срока службы/$ понемногу чинят броню, расходуя $(l:base_concepts/pressure)воздух/$. В каждую часть можно вставить до 5: с каждым починка быстрее, но и воздуха на нее уходит больше."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:gilded_upgrade",
+      "text": "$(l:base_concepts/upgrades#gilded)Улучшение позолоты/$ можно вставить в любую часть брони, и $(thing)пиглины/$ поверят, что на вас $(thing)золотая броня/$. Глупенькие пиглины."
+    },
+    {
+      "type": "spotlight",
+      "flag": "mod:mekanism",
+      "title": "Радиация Mekanism",
+      "item": "pneumaticcraft:radiation_shielding_upgrade",
+      "text": "$(l:base_concepts/upgrades#radiation_shielding)Улучшение радиационной защиты/$ защищает от радиации Mekanism так же, как $(l:https://wiki.aidancbrady.com/wiki/Radiation_Shielding_Unit)Radiation Shielding Unit/$ из самого Mekanism. Полная защита будет, только если такое улучшение есть в каждой части брони."
+    },
+    {
+      "type": "text",
+      "title": "Thaumcraft",
+      "flag": "mod:thaumcraft",
+      "text": "$(l:base_concepts/upgrades#thaumcraft)Улучшение Таумкрафт/$ дает части брони такую же скидку на вис, как у $(thing)брони тауматурга/$. А в $(l:armor/pneumatic_helmet)шлеме/$ оно еще и заменяет $(item)Goggles of Revealing/$: видны $(thing)узлы ауры/$ и количество $(thing)аспектов/$ в сосудах."
+    }
+  ]
+}

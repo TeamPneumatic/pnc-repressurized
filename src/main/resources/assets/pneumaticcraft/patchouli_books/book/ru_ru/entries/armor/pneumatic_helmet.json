@@ -1,0 +1,79 @@
+{
+  "name": "Пневмошлем",
+  "icon": "pneumaticcraft:pneumatic_helmet",
+  "category": "pneumaticcraft:armor",
+  "advancement": "pneumaticcraft:printed_circuit_board",
+  "pages": [
+
+    {
+      "type": "text",
+      "text": "$(item)Пневмошлем/$ - одна из четырех частей $(thing)пневмоброни/$.$(p)Долгое время других и не было."
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:pneumatic_helmet",
+      "text": "Создание пневмошлема"
+    },
+    {
+      "title": "Трекер существ",
+      "type": "spotlight",
+      "anchor": "entity_tracker",
+      "item": "pneumaticcraft:entity_tracker_upgrade",
+      "text": "С улучшением $(l:base_concepts/upgrades#entity_tracker)трекера существ/$ видны все живые существа в радиусе 16 блоков, даже сквозь стены. Если агрессивный моб нацелится на вас, вы получите предупреждение и успеете подготовиться к бою (или сбежать!). В меню можно выбрать, за кем следить, $(l:base_concepts/entity_filter)фильтром существ/$."
+    },
+    {
+      "title": "Трекер блоков",
+      "type": "spotlight",
+      "item": "pneumaticcraft:block_tracker_upgrade",
+      "text": "С улучшением $(l:base_concepts/upgrades#block_tracker)трекера блоков/$ видны особые блоки в радиусе 30 блоков, даже сквозь стены. Это:$(li)любые инвентари (видно содержимое)$(li)спаунеры мобов (видно время до появления)$(li)блоки с чешуйницами$(li)рамки портала Края$(li)динамит$(li)крюки"
+    },
+    {
+      "type": "text",
+      "title": "Трекер (прод.)",
+      "text": "Некоторых из этих блоков бывает очень много (инвентари в доме, блоки с чешуйницами в крепости). Если блоков одного вида слишком много, подписи сами исчезают. Но о любом все равно можно узнать, наведя на него прицел. А в настройках можно снять флажки с тех, что вам не нужны."
+    },
+    {
+      "title": "Трекер координат",
+      "type": "spotlight",
+      "item": "pneumaticcraft:coordinate_tracker_upgrade",
+      "text": "Улучшение $(l:base_concepts/upgrades#coordinate_tracker)трекера координат/$ прокладывает кратчайший путь к выбранной точке, используя поиск пути самого Minecraft.$(p)Это выручит, если вы заблудились в пещере: откройте меню брони ($(thing)$(k:pneumaticcraft.armor.options)/$) и выберите $(bold)\"Навигация к поверхности...\"/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:search_upgrade",
+      "text": "Знакомо ли вам, когда нужный предмет теряется где-то на базе среди множества сундуков? Тогда $(l:base_concepts/upgrades#search)улучшение поиска/$ для вас. Найдите предмет в меню (прокруткой или по названию) и положите его в слот цели."
+    },
+    {
+      "type": "text",
+      "title": "Поиск (прод.)",
+      "text": "Теперь этот предмет на земле или в любом инвентаре в радиусе 16 блоков $(thing)подсвечен зеленым/$. Чем большая часть найденного лежит в одном месте, тем больше пятно.$(p)Для предметов на земле нужно еще и улучшение $(l:base_concepts/upgrades#entity_tracker)трекера существ/$, а для предметов в инвентарях - $(l:base_concepts/upgrades#block_tracker)трекера блоков/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:dispenser_upgrade",
+      "text": "$(l:base_concepts/upgrades#dispenser)Улучшение раздатчика/$ вместе с $(l:base_concepts/upgrades#entity_tracker)улучшением трекера существ/$ позволяет отлаживать $(l:tools/drone)дронов/$. Посмотрите на $(item)дрон/$ и нажмите $(thing)$(k:pneumaticcraft.helmet.debugging.drone)/$: рамка вокруг него станет красной. Затем откройте меню брони ($(thing)$(k:pneumaticcraft.armor.options)/$) и перейдите на страницу $(bold)\"Отладка дронов\"/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:range_upgrade",
+      "text": "Каждое $(l:base_concepts/upgrades#range)улучшение дальности/$ увеличивает радиус $(l:base_concepts/upgrades#entity_tracker)трекера существ/$ на 16 блоков, а $(l:base_concepts/upgrades#block_tracker)трекера блоков/$ на 5 блоков. Можно вставить до 5.$(p)Расход воздуха шлема при этом растет."
+    },
+    {
+      "title": "Ночное зрение",
+      "type": "spotlight",
+      "item": "pneumaticcraft:night_vision_upgrade",
+      "text": "$(l:base_concepts/upgrades#night_vision)Улучшение ночного зрения/$ делает то, что обещает: вы видите в темноте. $(l:base_concepts/pressure)Воздуха/$ уходит совсем мало."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:scuba_upgrade",
+      "text": "С $(l:base_concepts/upgrades#scuba)улучшением акваланга/$ вы дышите под водой воздухом из запаса шлема. А еще сквозь маску под водой видно намного лучше: вместе с $(l:base_concepts/upgrades#night_vision)улучшением ночного зрения/$ виды бывают потрясающие."
+    },
+    {
+      "title": "Эндер-визор",
+      "type": "spotlight",
+      "item": "pneumaticcraft:ender_visor_upgrade",
+      "text": "$(l:base_concepts/upgrades#ender_visor)Улучшение эндер-визора/$ - плод передовых исследований $(thing)тыквы/$. С ним $(thing)эндермены/$ не злятся, когда вы на них смотрите, а видно при этом куда лучше, чем с настоящей тыквой на голове. Его можно включать и выключать."
+    }
+  ]
+}

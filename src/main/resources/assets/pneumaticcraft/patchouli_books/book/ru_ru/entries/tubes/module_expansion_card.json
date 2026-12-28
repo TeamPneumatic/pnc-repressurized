@@ -1,0 +1,18 @@
+{
+  "name": "Карта расширения",
+  "icon": "pneumaticcraft:module_expansion_card",
+  "category": "pneumaticcraft:tubes",
+  "advancement": "pneumaticcraft:printed_circuit_board",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Карта расширения модуля/$ - это плата, которую вставляют в $(l:tubes/tube_modules)модули труб/$, чтобы расширить их возможности. Щелкните картой $(thing)ПКМ/$ по модулю, чтобы установить ее.$(p)Что именно она дает, написано в статьях об отдельных модулях."
+    },
+    {
+      "title": "Карта расширения",
+      "type": "crafting",
+      "text": "Создание карты расширения модуля",
+      "recipe": "pneumaticcraft:module_expansion_card"
+    }
+  ]
+}

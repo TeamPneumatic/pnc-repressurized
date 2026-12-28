@@ -1,0 +1,24 @@
+{
+  "name": "Логистический ключ",
+  "icon": "pneumaticcraft:logistics_configurator",
+  "category": "pneumaticcraft:logistics",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Логистический пневмоключ/$ нужен прежде всего для настройки $(l:logistics/overview)системы логистики/$.$(p)$(thing)ПКМ/$ по $(l:logistics/frames)логистической рамке/$ открывает ее настройки и фильтры.$(p)$(thing)Shift + ПКМ/$ снимает рамку с инвентаря."
+    },
+    {
+      "title": "Логистический ключ",
+      "type": "spotlight",
+      "item": "pneumaticcraft:logistics_configurator",
+      "text": "$(item)Логистическим пневмоключом/$ можно снимать ($(thing)Shift + ПКМ/$) и другие псевдоблоки, например $(l:semiblocks/transfer_gadget)гаджет передачи/$ и $(l:semiblocks/crop_support)опору для растений/$."
+    },
+    {
+      "title": "Логистический ключ",
+      "type": "crafting",
+      "text": "Создание логистического пневмоключа",
+      "recipe": "pneumaticcraft:logistics_configurator"
+    }
+  ]
+}

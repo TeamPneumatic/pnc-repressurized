@@ -1,0 +1,18 @@
+{
+  "name": "Комплект: Укрепление",
+  "icon": "pneumaticcraft:reinforced_chest_kit",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Комплект улучшения/$ превращает любой деревянный сундук в $(l:machines/reinforced_chest)укрепленный/$ прямо на месте, вместе с содержимым. Щелкните комплектом по деревянному сундуку $(thing)Shift + ПКМ/$.$(p)Сам $(item)деревянный сундук/$ вернется вам предметом."
+    },
+    {
+      "title": "Комплект: Укрепление",
+      "type": "crafting",
+      "text": "Создание комплекта улучшения.$(p)Укрепленный сундук должен быть совсем пустым.",
+      "recipe": "pneumaticcraft:reinforced_chest_kit"
+    }
+  ]
+}

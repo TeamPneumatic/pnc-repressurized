@@ -1,0 +1,23 @@
+{
+  "name": "Модуль: Зарядка",
+  "icon": "pneumaticcraft:charging_module",
+  "category": "pneumaticcraft:tubes",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Этот модуль заряжает воздухом (или разряжает) предметы в инвентаре, на который направлен. Это может быть сундук с пневмоинструментами или с $(l:components/air_canister)воздушными канистрами/$ для передачи воздуха на большие расстояния (скажем, через эндер-сундук).$(p)Если направить модуль на $(l:machines/aerial_interface)воздушный интерфейс/$, он будет заряжать предметы прямо в вашем инвентаре."
+    },
+    {
+      "title": "Карта расширения",
+      "type": "spotlight",
+      "item": "pneumaticcraft:module_expansion_card",
+      "text": "$(l:tubes/module_expansion_card)Карта расширения модуля/$ ускоряет модуль зарядки с 10 мл/тик (на предмет) до 100 мл/тик (на предмет)."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание модуля зарядки",
+      "recipe": "pneumaticcraft:charging_module"
+    }
+  ]
+}

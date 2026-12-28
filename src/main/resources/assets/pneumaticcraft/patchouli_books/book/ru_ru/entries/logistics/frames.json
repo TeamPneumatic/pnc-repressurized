@@ -1,0 +1,55 @@
+{
+  "name": "Логистические рамки",
+  "icon": "pneumaticcraft:logistics_frame_passive_provider",
+  "category": "pneumaticcraft:logistics",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Логистические рамки/$ ставят на инвентари и резервуары, чтобы подключить их к $(thing)системе логистики/$.$(p)Рамку настраивают, щелкая по ней $(thing)ПКМ/$ $(l:logistics/logistics_configurator)логистическим пневмоключом/$, а снимают щелчком $(thing)Shift + ПКМ/$. Рамку в руке тоже можно настроить: щелкните ПКМ."
+    },
+    {
+      "type": "text",
+      "text": "У рамок есть такие настройки:$(li)$(thing)Фильтр/$ есть у всех рамок: он определяет, какие предметы и жидкости они отдают и принимают. См. также $(l:tools/tag_filter)фильтры тегов/$.$(li)На боковой вкладке $(thing)\"Фильтр\"/$ выбирают, сравнивать ли $(thing)компоненты предмета/$ или $(thing)ID мода/$, а также белый это список (как вначале) или черный."
+    },
+    {
+      "type": "text",
+      "text": "$(li)У $(l:logistics/frames#requester)рамок запроса/$ есть вкладка $(thing)\"Мин. размер заказа\"/$: сколько предметов или жидкости перевозить за раз, не меньше. Так дроны не будут летать туда-сюда по мелочам.$(li)Любую рамку можно сделать $(thing)невидимой/$: ее увидит только игрок с логистическим предметом в руке (рамкой или пневмоключом). ЛКМ проходит сквозь невидимую рамку к блоку под ней."
+    },
+    {
+      "type": "crafting",
+      "anchor": "active_provider",
+      "title": "Активный поставщик",
+      "recipe": "pneumaticcraft:logistics_frame_active_provider",
+      "text": "$(item)Рамка активного поставщика/$ отдает предметы и жидкости $(l:logistics/frames#requester)рамкам запроса/$, $(l:logistics/frames#storage)рамкам хранения/$ и $(l:logistics/frames#default_storage)рамкам хранения по умолчанию/$."
+    },
+    {
+      "type": "crafting",
+      "anchor": "passive_provider",
+      "title": "Пассивный поставщик",
+      "recipe": "pneumaticcraft:logistics_frame_passive_provider",
+      "text": "$(item)Рамка пассивного поставщика/$ отдает предметы и жидкости только $(l:logistics/frames#requester)рамкам запроса/$."
+    },
+    {
+      "type": "crafting",
+      "anchor": "storage",
+      "title": "Рамка хранения",
+      "recipe": "pneumaticcraft:logistics_frame_storage",
+      "text": "$(item)Рамка хранения/$ принимает предметы и жидкости от $(l:logistics/frames#active_provider)рамок активного поставщика/$ и отдает их $(l:logistics/frames#requester)рамкам запроса/$."
+    },
+    {
+      "type": "crafting",
+      "anchor": "default_storage",
+      "title": "Хранение по умолч.",
+      "recipe": "pneumaticcraft:logistics_frame_default_storage",
+      "text": "$(item)Рамка хранения по умолчанию/$ принимает предметы и жидкости от $(l:logistics/frames#active_provider)рамок активного поставщика/$ и отдает их $(l:logistics/frames#requester)рамкам запроса/$ и $(l:logistics/frames#storage)рамкам хранения/$. Приоритет у нее ниже, чем у рамок хранения: сначала всегда заполняются они."
+    },
+    {
+      "type": "crafting",
+      "anchor": "requester",
+      "title": "Рамка запроса",
+      "recipe": "pneumaticcraft:logistics_frame_requester",
+      "text": "$(item)Рамка запроса/$ заказывает предметы и жидкости из любых других инвентарей с рамками. В ее настройках укажите, сколько чего держать $(thing)в запасе/$."
+    }
+  ]
+}

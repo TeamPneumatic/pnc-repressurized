@@ -1,0 +1,16 @@
+{
+  "name": "Эссенция памяти",
+  "icon": "pneumaticcraft:memory_essence_bucket",
+  "category": "pneumaticcraft:base_concepts",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Эссенция памяти/$ - это воспоминания и опыт игрока в жидком виде. Ее можно извлечь и сохранить, а потом потратить на обычное зачарование или на некоторые рецепты $(pncr).$(p)Получить $(item)эссенцию памяти/$ можно двумя способами:$(li)1. С помощью $(l:tools/memory_stick)карты памяти/$$(li)2. С помощью $(l:machines/aerial_interface)воздушного интерфейса/$."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:memory_essence_bucket",
+      "text": "$(italic)Опыт не пропьешь/$"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Бросить предметы",
+  "icon": "pneumaticcraft:textures/progwidgets/item_drop_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(l:tools/drone)Дрон/$ бросает предметы из своего инвентаря в подключенной $(l:programming/area)области/$. Щелкните по виджету $(thing)\"Бросить предметы\"/$ $(thing)ПКМ/$, чтобы указать, сколько бросать в каждой точке, и выбрать способ: $(thing)\"Случайный\"/$ - немного в сторону (как ванильный $(item)выбрасыватель/$), $(thing)\"Прямо вниз\"/$ - ровно вниз."
+    },
+    {
+      "type": "text",
+      "text": "Можно подключить $(l:programming/item_filter)фильтр предметов/$, тогда дрон бросит только подходящие.$(p)Виджет заканчивает работу, когда у $(item)дрона/$ не осталось нужных предметов или $(item)дрон/$ побывал во всех точках области."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/item_drop_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Бросить предметы\"/$"
+    }
+  ]
+}

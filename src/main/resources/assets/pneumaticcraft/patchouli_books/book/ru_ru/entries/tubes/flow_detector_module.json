@@ -1,0 +1,21 @@
+{
+  "name": "Модуль: Поток",
+  "icon": "pneumaticcraft:flow_detector_module",
+  "category": "pneumaticcraft:tubes",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Детектор потока - $(l:tubes/tube_modules#inline)проходной/$ модуль, который измеряет $(thing)поток воздуха/$ в трубе. От потока зависит $(#f00)сигнал редстоуна/$, который он выдает:$(p)  $(formula)0.2 * поток (мл/тик)/$$(p)Например, при потоке 20 мл/тик уровень сигнала равен 20*0.2=4."
+    },
+    {
+      "type": "text",
+      "text": "$(thing)Поток/$ и $(l:base_concepts/pressure)давление/$ - разные величины. Поток показывает, сколько воздуха проходит по трубе за тик. Если, скажем, $(l:machines/elevators)лифт/$ стоит, поток равен 0, а когда едет, он расходует воздух, и поток уже не нулевой. Так модуль показывает, тратит ли машина воздух.$(p)$(l:tubes/module_expansion_card)Карта расширения модуля/$ к детектору потока не подходит."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание детектора потока",
+      "recipe": "pneumaticcraft:flow_detector_module"
+    }
+  ]
+}

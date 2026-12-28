@@ -1,0 +1,75 @@
+{
+  "name": "Условия",
+  "icon": "minecraft:comparator",
+  "category": "pneumaticcraft:programming",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Условия/$ - это виджеты, которые что-то проверяют и, если проверка удалась, переходят в другую часть программы.$(p)Каждому $(thing)условию/$ нужен виджет $(l:programming/text)\"Текст\"/$ (он всегда подключается в самом нижнем ряду) с $(thing)именем ярлыка/$."
+    },
+    {
+      "type": "text",
+      "text": "Если условие $(thing)истинно/$, $(l:programming/flow_control)программа/$ переходит к $(l:programming/label)ярлыку/$, имя которого написано в виджете $(thing)\"Текст\"/$ $(italic)справа/$. Если $(thing)ложно/$ - к $(thing)ярлыку/$ из виджета $(thing)\"Текст\"/$ $(italic)слева/$.$(p)Если $(thing)условие/$ не находит нужного виджета $(thing)\"Текст\"/$, программа просто идет к следующему виджету ($(italic)снизу/$)."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/patchouli/condition_widget.png"
+      ],
+      "border": "true",
+      "text": "$(italic)Условие \"Редстоун\": дрон уничтожит себя, если сигнал >= 10/$"
+    },
+    {
+      "type": "text",
+      "text": "Почти по любому $(thing)условию/$ можно щелкнуть $(thing)ПКМ/$, чтобы его настроить. Обычно там есть варианты '='/'>=' и поле для числа.$(p)Так задают условия (например, на число предметов в сундуке): ровно 10 (режим '=' и число 10), больше 20 (режим '>=' и число '21') или меньше 12 (режим '>=' и число '12', но условие должно быть $(thing)ложно/$)."
+    },
+    {
+      "type": "text",
+      "title": "Измерение",
+      "text": "У всех $(thing)условий/$ (кроме $(l:programming/condition_item)\"Условие - Предметный фильтр\"/$) есть поле $(thing)\"Измерение\"/$. Впишите туда имя $(l:programming/variables)переменной/$, и дрон запишет измеренное число в ее поле X.$(p)Потом ее можно использовать как любую другую: например, измерить уровень жидкости в резервуаре и написать его на табличке."
+    },
+    {
+      "type": "text",
+      "title": "Измерение (прод.)",
+      "text": "Если переменная для измерения указана, условие может обойтись без виджетов \"Текст\" (обычно нужен хотя бы один). Тогда оно просто измеряет, а программа, как обычно, идет вниз.$(p)Давление записывается в миллибарах (например, 5.5 бар - это 5500)."
+    },
+    {
+      "type": "text",
+      "title": "Виды условий",
+      "text": "Условия делятся на $(thing)условия для мира/$ и $(thing)условия для дрона/$.$(p)Условия для мира проверяют то, что вокруг: сколько предметов в $(item)сундуке/$, есть ли где-то блок.$(p)$(thing)Условия для дрона/$ проверяют самого $(l:tools/drone)дрона/$: есть ли у него предмет, какое у него давление."
+    },
+    {
+      "type": "text",
+      "text": "У всех $(thing)условий для мира/$, которые проверяют блоки, есть выбор $(thing)\"Любой блок/Все блоки\"/$. Он важен, когда блоков несколько.$(li)$(thing)\"Любой блок\"/$: условие $(thing)истинно/$, если подходит хотя бы $(italic)один/$ блок в $(l:programming/area)области/$.$(li)$(thing)\"Все блоки\"/$: условие $(thing)истинно/$, только если подходят $(italic)все/$ блоки."
+    },
+    {
+      "type": "relations",
+      "title": "Условия для мира",
+      "entries": [
+        "pneumaticcraft:programming/condition_block",
+        "pneumaticcraft:programming/condition_coordinate",
+        "pneumaticcraft:programming/condition_entity",
+        "pneumaticcraft:programming/condition_item",
+        "pneumaticcraft:programming/condition_item_inventory",
+        "pneumaticcraft:programming/condition_liquid_inventory",
+        "pneumaticcraft:programming/condition_pressure",
+        "pneumaticcraft:programming/condition_redstone",
+        "pneumaticcraft:programming/condition_rf",
+        "pneumaticcraft:programming/condition_dimension"
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Условия для дрона",
+      "entries": [
+        "pneumaticcraft:programming/drone_condition_item",
+        "pneumaticcraft:programming/drone_condition_liquid",
+        "pneumaticcraft:programming/drone_condition_entity",
+        "pneumaticcraft:programming/drone_condition_pressure",
+        "pneumaticcraft:programming/drone_condition_rf"
+      ]
+    }
+  ]
+}
+

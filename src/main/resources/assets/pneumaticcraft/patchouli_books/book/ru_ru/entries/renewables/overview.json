@@ -1,0 +1,40 @@
+{
+  "name": "Биодизель: обзор",
+  "icon": "minecraft:book",
+  "category": "pneumaticcraft:renewables",
+  "priority": "true",
+  "advancement": "pneumaticcraft:tp_plant",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это очень краткое руководство по возобновляемому $(thing)биодизелю/$. Идите по шагам, а за подробностями заглядывайте в другие статьи раздела (некоторые откроются, когда вы пройдете нужные шаги)."
+    },
+    {
+      "title": "Дрожжи",
+      "type": "spotlight",
+      "item": "pneumaticcraft:yeast_culture_bucket",
+      "text": "Шаг 1a: сделайте $(thing)дрожжевую культуру/$ из грибов и воды в $(l:manufacturing/thermopneumatic_processing_plant)термопневматическом обрабатывающем заводе/$. Температура ТПЗ должна быть от 30°C до 60°C: насколько это просто, зависит от биома и высоты."
+    },
+    {
+      "type": "spotlight",
+      "item": "minecraft:sugar",
+      "text": "Шаг 1b (необязательный): когда у вас будет хотя бы ведро дрожжевой культуры, можно быстро получить еще. Вылейте ее в мир, бросьте в лужу сахар и вылейте рядом ведро воды: культура распространится и на воду."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:ethanol_bucket",
+      "text": "Шаг 2: сделайте $(thing)этанол/$ из $(thing)дрожжевой культуры/$ и $(thing)сахара/$ в $(l:manufacturing/thermopneumatic_processing_plant)термопневматическом обрабатывающем заводе/$. Температура важна так же, как в шаге 1a."
+    },
+    {
+      "title": "Растительное масло",
+      "type": "spotlight",
+      "item": "pneumaticcraft:vegetable_oil_bucket",
+      "text": "Шаг 3: сделайте $(thing)растительное масло/$: выжмите $(thing)семена/$ или $(thing)урожай/$ в $(l:manufacturing/thermopneumatic_processing_plant)термопневматическом обрабатывающем заводе/$ под небольшим давлением."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:biodiesel_bucket",
+      "text": "Шаг 4: соедините $(thing)этанол/$ и $(thing)растительное масло/$ в $(l:manufacturing/fluid_mixer)смешивателе жидкостей/$. Поздравляем, у вас есть возобновляемое топливо!"
+    }
+  ]
+}

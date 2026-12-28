@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "$(item)灯油ランプ/$はご想像のとおり$(l:manufacturing/refinery)灯油/$で動作する強力な光源です。これは$(thing)ThaumcraftのArcane Lamp)/$のような、使い慣れている長距離光源に似ています。$(p)$(italic)技術的にはランプはどの燃焼燃料でも動作しますが、このランプでは灯油が他のどの燃料よりも効率的です。LPGでさえもです。/$"
+      "text": "$(item)灯油ランプ/$はご想像のとおり$(l:manufacturing/refinery)灯油/$で動作する強力な光源です。これは$(thing)ThaumcraftのArcane Lamp/$のような、使い慣れている長距離光源に似ています。$(p)$(italic)技術的にはランプはどの燃焼燃料でも動作しますが、このランプでは灯油が他のどの燃料よりも効率的です。LPGでさえもです。/$"
     },
     {
       "type": "text",

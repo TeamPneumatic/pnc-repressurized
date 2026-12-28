@@ -1,0 +1,22 @@
+{
+  "name": "Вихревая пушка",
+  "icon": "pneumaticcraft:vortex_cannon[pneumaticcraft:air=30000]",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Вихревая пушка/$ стреляет $(thing)вихрями/$: воздух в них закручен так, что почти не встречает трения и долго держит форму.$(p)Порывом можно отбросить врага, подтолкнуть животное, вырвать растения и листву или остричь овцу."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:vortex_cannon",
+      "text": "Чем выше давление в $(item)вихревой пушке/$, тем сильнее удар и тем дальше она бьет.$(p)Можно и самому попасть в выпущенный вихрь: отличный способ быстро добраться куда-нибудь. Но берегитесь: от падения он не защищает!"
+    },
+    {
+      "type": "crafting",
+      "text": "Создание вихревой пушки",
+      "recipe": "pneumaticcraft:vortex_cannon"
+    }
+  ]
+}

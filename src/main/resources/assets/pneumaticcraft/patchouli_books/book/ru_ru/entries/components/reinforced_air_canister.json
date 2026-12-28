@@ -1,0 +1,22 @@
+{
+  "name": "Укрепленная канистра",
+  "icon": "pneumaticcraft:reinforced_air_canister",
+  "category": "pneumaticcraft:components",
+  "advancement": "pneumaticcraft:advanced_pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Как и ее младшая сестра, $(l:components/air_canister)воздушная канистра/$, $(thing)укрепленная воздушная канистра/$ хранит воздух, ее тоже заряжают и разряжают в $(l:machines/charging_station)станции заправки/$. Но объем у нее больше, 6000 мл, а зарядить ее можно до 20 бар (она не взорвется)."
+    },
+    {
+      "type": "text",
+      "text": "Из $(thing)укрепленных воздушных канистр/$ выходит отличный склад воздуха: положите их в инвентарь, например в сундук, и подключите к нему $(l:tubes/pressure_tubes)напорную трубу/$ с $(l:tubes/charging_module)модулем зарядки/$. А с $(l:machines/aerial_interface)воздушным интерфейсом/$ и (ванильным) $(thing)эндер-сундуком/$ становится еще интереснее..."
+    },
+    {
+      "title": "Укрепленная канистра",
+      "type": "crafting",
+      "text": "Создание укрепленной воздушной канистры",
+      "recipe": "pneumaticcraft:reinforced_air_canister"
+    }
+  ]
+}

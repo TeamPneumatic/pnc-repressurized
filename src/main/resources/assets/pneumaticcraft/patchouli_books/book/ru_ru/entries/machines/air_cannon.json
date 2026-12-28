@@ -1,0 +1,22 @@
+{
+  "name": "Воздушная пушка",
+  "icon": "pneumaticcraft:air_cannon",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Воздушная пушка/$ стреляет предметами по воздуху на довольно большие расстояния. Вместо пороха у нее $(l:base_concepts/pressure)сжатый воздух/$.$(p)Чтобы навести $(item)воздушную пушку/$, нужен $(l:tools/gps_tool)маркер GPS/$ (после наводки его можно забрать).$(p)Пушка стреляет по $(#f00)импульсу редстоуна/$."
+    },
+    {
+      "type": "text",
+      "title": "Улучшения",
+      "text": "С $(l:base_concepts/upgrades#dispenser)улучшением раздатчика/$ $(item)воздушная пушка/$ обращается с некоторыми предметами как ванильный $(item)раздатчик/$, например с динамитом и огненными шарами.$(p)С $(l:base_concepts/upgrades#entity_tracker)улучшением трекера существ/$ $(item)воздушная пушка/$ стреляет не предметами, а ближайшим существом (в том числе вами!)."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание воздушной пушки",
+      "recipe": "pneumaticcraft:air_cannon"
+    }
+  ]
+}

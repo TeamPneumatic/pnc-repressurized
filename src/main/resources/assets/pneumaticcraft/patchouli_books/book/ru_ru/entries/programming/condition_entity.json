@@ -1,0 +1,23 @@
+{
+  "name": "Условие - Существо",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_entity_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие - Существо\"/$ считает существ в подключенной $(l:programming/area)области/$. Каких именно, можно указать виджетом $(l:programming/text)\"Текст\"/$ с $(l:base_concepts/entity_filter)фильтром существ/$."
+    },
+    {
+      "type": "text",
+      "text": "Учтите: у подключенных сюда виджетов $(l:programming/area)\"Область\"/$ тип области может быть только $(thing)\"Коробка\"/$. Другую форму можно получить, сочетая области из белого и черного списков."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_entity_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие - Существо\"/$"
+    }
+  ]
+}

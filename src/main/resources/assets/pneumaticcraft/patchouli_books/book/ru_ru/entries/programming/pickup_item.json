@@ -1,0 +1,23 @@
+{
+  "name": "Поднять предметы",
+  "icon": "pneumaticcraft:textures/progwidgets/item_pick_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(l:tools/drone)Дрон/$ подбирает предметы, лежащие в мире, и кладет их в свой инвентарь. Учтите: у подключенных сюда виджетов $(l:programming/area)\"Область\"/$ тип области может быть только $(thing)\"Коробка\"/$. Форму посложнее можно получить, сочетая области из белого и черного списков."
+    },
+    {
+      "type": "text",
+      "text": "Что подбирать, можно указать $(l:programming/item_filter)фильтром предметов/$ (помните: черный список - $(thing)слева/$).$(p)Виджет заканчивает работу, когда подбирать больше нечего или предметы (подходящие под фильтр) не помещаются в инвентарь дрона."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/item_pick_piece.png"
+      ],
+      "text": "$(italic)Дай. Дай. Дай./$"
+    }
+  ]
+}

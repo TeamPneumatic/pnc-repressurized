@@ -1,0 +1,22 @@
+{
+  "name": "Пневмодинамо",
+  "icon": "pneumaticcraft:pneumatic_dynamo",
+  "category": "pneumaticcraft:machines",
+  "advancement": "pneumaticcraft:advanced_pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Пневмодинамо/$ превращает $(l:base_concepts/pressure)сжатый воздух/$ в $(thing)Forge Energy/$, совместимую с $(thing)Redstone Flux/$ и энергией других модов. Обычно оно вырабатывает 40 FE/тик, а с $(l:base_concepts/upgrades#speed)улучшениями скорости/$ больше. Отдает $(item)пневмодинамо/$ вдвое быстрее, чем вырабатывает: обычно 80 FE/тик, и улучшения скорости повышают и это число."
+    },
+    {
+      "type": "spotlight",
+      "item": "pneumaticcraft:pneumatic_dynamo",
+      "text": "На эффективность сильно влияет $(l:base_concepts/heat)температура/$. Пневмодинамо нужно $(thing)охлаждать/$: чем выше температура, тем ниже эффективность, вплоть до полной остановки."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание пневмодинамо",
+      "recipe": "pneumaticcraft:pneumatic_dynamo"
+    }
+  ]
+}

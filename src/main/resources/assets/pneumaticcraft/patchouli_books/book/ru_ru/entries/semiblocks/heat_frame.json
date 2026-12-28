@@ -1,0 +1,25 @@
+{
+  "name": "Тепловая рамка",
+  "icon": "pneumaticcraft:heat_frame",
+  "category": "pneumaticcraft:semiblocks",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Рамку можно закрепить на любом $(thing)инвентаре/$. При нагреве от соседнего $(l:base_concepts/heat)источника тепла/$ она переплавляет предметы в этом инвентаре, а при охлаждении замораживает их. Для готового предмета в инвентаре должно быть место. Чем сильнее нагрев, тем быстрее идет переплавка: до 1 предмета в секунду. С охлаждением так же: чем холоднее рамка, тем быстрее она замораживает."
+    },
+    {
+      "type": "link",
+      "flag": "mod:crafttweaker",
+      "title": "CraftTweaker",
+      "text": "$(thing)Тепловая рамка/$ поддерживает $(l:https://minecraft.curseforge.com/projects/crafttweaker)CraftTweaker/$: рецепты охлаждения можно добавлять и удалять (для переплавки берутся обычные рецепты $(item)печи/$). Подробности - по ссылке ниже.",
+      "url": "https://crafttweaker.readthedocs.io/en/latest/#Mods/PneumaticCraft_Repressurized/Heat_Frame_Cooling/",
+      "link_text": "Документация"
+    },
+    {
+      "type": "crafting",
+      "text": "Создание тепловой рамки",
+      "recipe": "pneumaticcraft:heat_frame"
+    }
+  ]
+}

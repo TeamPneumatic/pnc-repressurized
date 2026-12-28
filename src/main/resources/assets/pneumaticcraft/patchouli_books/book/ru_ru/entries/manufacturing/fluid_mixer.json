@@ -1,0 +1,17 @@
+{
+  "name": "Смешиватель жидкостей",
+  "icon": "pneumaticcraft:fluid_mixer",
+  "category": "pneumaticcraft:manufacturing",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Смешиватель жидкостей/$ под $(l:base_concepts/pressure)давлением/$ превращает две жидкости в новую жидкость, предмет или то и другое. В основном он нужен для $(l:renewables/biodiesel)биодизеля/$.$(p)Чем выше давление, тем быстрее он работает (и тем быстрее тратит воздух)."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание смешивателя жидкостей",
+      "recipe": "pneumaticcraft:fluid_mixer"
+    }
+  ]
+}

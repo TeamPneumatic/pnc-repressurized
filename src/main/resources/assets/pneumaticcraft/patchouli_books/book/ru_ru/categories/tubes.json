@@ -1,0 +1,6 @@
+{
+  "name": "Трубы и модули",
+  "description": "Сжатый воздух в $(pncr) передается по напорным трубам.",
+  "icon": "pneumaticcraft:pressure_tube",
+  "sortnum": 2
+}

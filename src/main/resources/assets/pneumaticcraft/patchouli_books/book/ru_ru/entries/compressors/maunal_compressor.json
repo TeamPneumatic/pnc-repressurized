@@ -1,0 +1,17 @@
+{
+  "name": "Ручной компрессор",
+  "icon": "pneumaticcraft:manual_compressor",
+  "category": "pneumaticcraft:compressors",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Ручной компрессор/$ - компрессор для начала игры, который получает $(l:base_concepts/pressure)сжатый воздух/$ из ручного труда и голода. Удерживайте на нем ПКМ, чтобы качать и сжимать воздух. Чем выше давление в компрессоре, тем дольше длится каждое качание, пока накачать больше не станет невозможно."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание $(item)ручного компрессора/$",
+      "recipe": "pneumaticcraft:manual_compressor"
+    }
+  ]
+}

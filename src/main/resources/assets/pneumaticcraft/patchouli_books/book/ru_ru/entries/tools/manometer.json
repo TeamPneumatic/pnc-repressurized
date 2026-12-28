@@ -1,0 +1,23 @@
+{
+  "name": "Манометр",
+  "icon": "pneumaticcraft:manometer[pneumaticcraft:air=30000]",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Манометр показывает $(l:base_concepts/pressure)давление/$ в пневмосети. А у некоторых машин и труб он показывает и кое-что еще: например, у $(l:tubes/safety_module)предохранительного клапана/$ - порог. Если вы не дружите с математикой редстоуна, он вам пригодится."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание манометра",
+      "recipe": "pneumaticcraft:manometer"
+    },
+    {
+      "type": "text",
+      "title": "Другие моды",
+      "flag": "|mod:theoneprobe,mod:hwyla",
+      "text": "Если установлен $(thing)The One Probe/$ или $(thing)WAILA/HWYLA/$, пользы от $(item)манометра/$ немного."
+    }
+  ]
+}

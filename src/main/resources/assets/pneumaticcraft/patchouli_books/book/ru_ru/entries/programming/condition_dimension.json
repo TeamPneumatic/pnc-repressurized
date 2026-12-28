@@ -1,0 +1,23 @@
+{
+  "name": "Условие - Измерение",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_dimension_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие - Измерение\"/$ проверяет, в каком измерении сейчас дрон. Этот виджет $(o)обязательно/$ должен быть в программе, чтобы программируемый дрон мог переходить в другие измерения, например через портал в Незер."
+    },
+    {
+      "type": "text",
+      "text": "Нужное измерение задают виджетом $(l:programming/text)\"Текст\"/$ с ID, например $(thing)minecraft:overworld/$ или $(thing)minecraft:the_nether/$. Виджеты \"Текст\" справа - белый список, слева - черный."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_dimension_piece.png"
+      ],
+      "text": "$(italic)Совсем другой мир/$"
+    }
+  ]
+}

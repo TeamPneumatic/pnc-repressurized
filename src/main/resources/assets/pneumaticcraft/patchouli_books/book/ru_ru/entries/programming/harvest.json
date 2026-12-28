@@ -1,0 +1,29 @@
+{
+  "name": "Собирать урожай",
+  "icon": "pneumaticcraft:textures/progwidgets/harvest_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Дрон собирает созревший урожай и рубит деревья в $(l:programming/area)области/$. Выпавшие предметы он $(italic)не/$ подбирает: добавьте виджет $(l:programming/pickup_item)\"Поднять предметы\"/$ или собирайте их иначе, например другим $(item)дроном/$.$(p)Какие растения собирать, можно указать $(l:programming/item_filter)фильтром предметов/$ (ставьте в него семена)."
+    },
+    {
+      "type": "text",
+      "title": "Мотыга",
+      "text": "$(item)Дрон/$ может $(l:programming/inventory_import)взять/$ $(item)мотыгу/$. С ней он сажает растения заново (мотыга при этом изнашивается).$(p)Флажок $(item)\"Требовать мотыгу\"/$ в окне виджета разрешает $(item)дрону/$ работать $(italic)только/$ с мотыгой: если она сломается, дрон сможет взять другую и продолжить."
+    },
+    {
+      "type": "text",
+      "title": "Предел",
+      "text": "Щелкните по виджету $(thing)\"Собирать урожай\"/$ $(thing)ПКМ/$, чтобы ограничить число действий.$(p)Например, если поставить 1, $(item)дрон/$ каждый раз будет собирать один блок и переходить к следующему виджету."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/harvest_piece.png"
+      ],
+      "text": "$(italic)Прочь с моей земли/$"
+    }
+  ]
+}

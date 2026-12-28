@@ -1,0 +1,19 @@
+{
+  "name": "Дрон - Предметы",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_drone_inventory_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)\"Условие для Дрона - Предметы\"/$ проверяет, сколько предметов в инвентаре $(l:tools/drone)дрона/$. Считаются те, что подходят под $(l:programming/item_filter)фильтр предметов/$, а без фильтра - все."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_drone_inventory_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие для Дрона - Предметы\"/$"
+    }
+  ]
+}

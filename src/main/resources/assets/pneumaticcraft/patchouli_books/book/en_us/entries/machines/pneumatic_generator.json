@@ -16,7 +16,7 @@
     },
     {
       "type": "text",
-      "text": "An important factor that influences efficiency is the Generator's $(l:base_concepts/heat)temperature/$. The Generator needs to be $(thing)cooled/$, or its efficiency will drop as the temperature rises, up to the point where no air is generated at all."
+      "text": "An important factor that influences efficiency is the Generator's $(l:base_concepts/heat)temperature/$. The Generator needs to be $(thing)cooled/$, or its efficiency will drop as the temperature rises, up to the point where no energy is generated at all."
     },
     {
       "type": "crafting",

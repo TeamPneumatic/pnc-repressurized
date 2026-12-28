@@ -1,0 +1,34 @@
+{
+  "name": "Закваска",
+  "icon": "pneumaticcraft:sourdough",
+  "category": "pneumaticcraft:renewables",
+  "advancement": "pneumaticcraft:yeast_culture",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Закваску/$ делают из $(l:renewables/yeast_culture)дрожжевой культуры/$ и $(thing)пшеничной муки/$. Из нее пекут $(item)хлеб на закваске/$: он питательнее (и вкуснее!) скучного ванильного $(item)хлеба/$. А еще она нужна для $(item)темпуры из лосося/$."
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:sourdough",
+      "text": "$(italic)Тесто любит, когда его мнут/$"
+    },
+    {
+      "type": "pneumaticcraft:pressure_chamber",
+      "recipe": "pneumaticcraft:pressure_chamber/wheat_flour"
+    },
+    {
+      "type": "smelting",
+      "recipe": "pneumaticcraft:sourdough_bread"
+    },
+    {
+      "title": "Сырая темпура",
+      "type": "crafting",
+      "recipe": "pneumaticcraft:raw_salmon_tempura"
+    },
+    {
+      "type": "pneumaticcraft:thermo_plant",
+      "recipe": "pneumaticcraft:thermo_plant/salmon_tempura"
+    }
+  ]
+}
