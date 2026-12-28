@@ -1,0 +1,31 @@
+{
+  "name": "Область",
+  "icon": "pneumaticcraft:textures/progwidgets/area_piece.png",
+  "category": "pneumaticcraft:widget_other",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Виджет $(thing)\"Область\"/$ нужен только как параметр для других виджетов: он говорит им, с каким местом (может быть, всего с одним блоком) работать. Для него понадобится $(l:tools/gps_tool)маркер GPS/$ и/или $(l:tools/gps_area_tool)маркер GPS (область)/$.$(p)Настроить область можно тремя способами:"
+    },
+    {
+      "type": "text",
+      "text": "1. Щелкните $(thing)ПКМ/$ по виджету в $(l:programming/programmer)программаторе/$, и откроется окно настройки. Границы области задают две кнопки $(thing)GPS/$ (в новом окне выберите $(l:tools/gps_tool)маркер GPS/$ из инвентаря), а $(thing)\"Тип области\"/$ и его параметры - переключатели ниже."
+    },
+    {
+      "type": "text",
+      "text": "2. Отметьте точки в мире $(l:tools/gps_tool)маркером GPS/$ или $(l:tools/gps_area_tool)маркером GPS (область)/$, а в $(l:programming/programmer)программаторе/$: $(li)$(thing)ЛКМ/$ любым $(item)маркером/$ по виджету $(thing)\"Область\"/$ запишет в него точки$(li)$(thing)ЛКМ/$ $(item)маркером GPS/$ по пустому месту создаст виджет $(l:programming/coordinate)\"Координаты\"/$$(li)$(thing)Shift + ЛКМ/$ $(item)маркером GPS/$ по пустому месту создаст виджет $(thing)\"Область\"/$$(li)$(thing)ЛКМ/$ $(item)маркером GPS (область)/$ по пустому месту создаст виджет $(thing)\"Область\"/$."
+    },
+    {
+      "type": "text",
+      "text": "3. Способ посложнее: $(thing)переменные/$, которые создает $(l:programming/coordinate_operator)\"Оператор координат\"/$. Они доступны, если в $(l:programming/programmer)программаторе/$ включена сложность $(thing)\"Продвинутый\"/$: рядом с кнопками GPS появятся списки. Выберите там имя переменной, и угол области возьмет координаты из нее."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/area_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Область\"/$"
+    }
+  ]
+}

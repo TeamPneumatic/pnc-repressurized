@@ -1,0 +1,19 @@
+{
+  "name": "ПКМ по существам",
+  "icon": "pneumaticcraft:textures/progwidgets/entity_right_click_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(l:tools/drone)Дрон/$ щелкает $(thing)ПКМ/$ предметом из первого слота по каждому существу в $(l:programming/area)области/$, по одному разу. Так можно стричь овец, доить коров, разводить животных и многое другое!$(p)Учтите: у подключенных сюда виджетов $(l:programming/area)\"Область\"/$ тип области может быть только $(thing)\"Коробка\"/$. Другую форму можно получить, сочетая области из белого и черного списков."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/entity_right_click_piece.png"
+      ],
+      "text": "$(italic)Тык/$"
+    }
+  ]
+}

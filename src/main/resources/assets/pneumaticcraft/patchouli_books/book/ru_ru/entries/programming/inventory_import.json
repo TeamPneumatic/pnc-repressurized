@@ -1,0 +1,23 @@
+{
+  "name": "Импорт из инвентаря",
+  "icon": "pneumaticcraft:textures/progwidgets/inventory_import_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(l:tools/drone)Дрон/$ летит к ближайшему инвентарю в $(l:programming/area)области/$, забирает оттуда предметы и кладет их в инвентарь $(item)дрона/$.$(p)Щелкните по виджету $(thing)ПКМ/$, чтобы выбрать сторону, с которой $(item)дрон/$ будет их брать, и указать, сколько предметов самое большее."
+    },
+    {
+      "type": "text",
+      "text": "Можно подключить сколько угодно (или ни одного) $(l:programming/item_filter)фильтров предметов/$. Помните: $(italic)справа/$ белый список, $(italic)слева/$ черный.$(p)Виджет заканчивает работу, когда инвентарь $(item)дрона/$ полон или когда нужных предметов больше нет."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/inventory_import_piece.png"
+      ],
+      "text": "$(italic)Это я возьму, спасибо/$"
+    }
+  ]
+}

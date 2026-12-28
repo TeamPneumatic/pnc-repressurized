@@ -1,0 +1,19 @@
+{
+  "name": "Условие - Жидкость",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_liquid_inventory_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие - Жидкость\"/$ проверяет (на расстоянии), сколько жидкости в резервуарах или блоках жидкости в подключенной $(l:programming/area)области/$. Считается только та, что подходит под $(l:programming/liquid_filter)фильтр жидкостей/$, а без фильтра - любая."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_liquid_inventory_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие - Жидкость\"/$"
+    }
+  ]
+}

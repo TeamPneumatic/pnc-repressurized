@@ -1,0 +1,23 @@
+{
+  "name": "Экспорт жидкости",
+  "icon": "pneumaticcraft:textures/progwidgets/liquid_export_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Обратный виджету $(l:programming/liquid_import)\"Импорт жидкости\"/$: $(l:tools/drone)дрон/$ летит к ближайшему резервуару в $(l:programming/area)области/$ и сливает туда жидкость из своего бака.$(p)Еще $(item)дрон/$ может вылить ее в мир: включите флажок $(thing)\"Выливать в мир\"/$ в окне виджета. Осторожно, при этом $(item)дроны/$ легко запирают сами себя!"
+    },
+    {
+      "type": "text",
+      "text": "В окне виджета можно выбрать, с каких сторон резервуара сливать жидкость и сколько самое большее (в mB).$(p)Какую жидкость отдавать, укажет $(ttcolor)$(t:Справа - белый список, слева - черный)подключенный/$ $(l:programming/liquid_filter)фильтр жидкостей/$.$(p)Виджет заканчивает работу, когда бак $(item)дрона/$ пуст (или в нем нет нужной жидкости) или когда в области ее некуда слить."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/liquid_export_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Экспорт жидкости\"/$"
+    }
+  ]
+}

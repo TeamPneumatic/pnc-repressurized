@@ -1,0 +1,19 @@
+{
+  "name": "Комментарий",
+  "icon": "pneumaticcraft:textures/progwidgets/comment_piece.png",
+  "category": "pneumaticcraft:widget_other",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Этот виджет добавляет в программу $(thing)комментарии/$ и ни на что не влияет. $(l:programming/puzzle_pieces)Кусочки пазла/$ на него не тратятся."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/comment_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Комментарий\"/$"
+    }
+  ]
+}

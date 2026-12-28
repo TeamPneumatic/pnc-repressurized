@@ -1,0 +1,23 @@
+{
+  "name": "Назначение предмета",
+  "icon": "pneumaticcraft:textures/progwidgets/item_assign_piece.png",
+  "category": "pneumaticcraft:widget_other",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Продвинутый виджет $(thing)\"Назначение предмета\"/$ записывает предмет в $(l:programming/variables)переменную/$. В переменных бывают координаты или предметы, здесь речь о предметах.$(p)О координатах и о переменных вообще написано в статье $(l:programming/coordinate_operator)\"Оператор координат\"/$."
+    },
+    {
+      "type": "text",
+      "text": "Чтобы записать предмет в $(thing)переменную/$, подключите $(italic)справа/$ от виджета $(thing)\"Назначение предмета\"/$ $(l:programming/item_filter)фильтр предметов/$ с нужным предметом. Имя переменной укажите, щелкнув по виджету $(thing)\"Назначение предмета\"/$ $(thing)ПКМ/$. Записывается только сам предмет, без настроек фильтра.$(p)Без $(thing)фильтра предметов/$ в переменную попадет предмет, который дрон держит в руке."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/item_assign_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Назначение предмета\"/$"
+    }
+  ]
+}

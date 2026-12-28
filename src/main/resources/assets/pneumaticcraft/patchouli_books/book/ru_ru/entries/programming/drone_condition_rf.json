@@ -1,0 +1,19 @@
+{
+  "name": "Дрон - RF",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_drone_rf_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие для Дрона - RF\"/$ проверяет, сколько $(thing)Forge Energy (FE)/$ у $(l:tools/drone)дрона/$.$(p)$(italic)Хоть виджет так и называется, проверяет он FE, а не RF (Redstone Flux). Название историческое./$"
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_drone_rf_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие для Дрона - RF\"/$"
+    }
+  ]
+}

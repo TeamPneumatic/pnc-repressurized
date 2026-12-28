@@ -1,0 +1,23 @@
+{
+  "name": "Импорт жидкости",
+  "icon": "pneumaticcraft:textures/progwidgets/liquid_import_piece.png",
+  "category": "pneumaticcraft:widget_interact",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "С виджетом $(thing)\"Импорт жидкости\"/$ $(l:tools/drone)дрон/$ летит к ближайшему резервуару в $(l:programming/area)области/$ и набирает оттуда жидкость в свой бак.$(p)Он может забирать и блоки жидкости прямо из мира, то есть $(item)дрон/$ становится переносным насосом."
+    },
+    {
+      "type": "text",
+      "text": "Щелкните по виджету $(thing)ПКМ/$, чтобы выбрать, с каких сторон брать жидкость и сколько самое большее за раз (в mB).$(p)Какую жидкость брать, укажет $(ttcolor)$(t:Справа - белый список, слева - черный)подключенный/$ $(l:programming/liquid_filter)фильтр жидкостей/$.$(p)Виджет заканчивает работу, когда бак $(item)дрона/$ полон или нужной жидкости больше нет."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/liquid_import_piece.png"
+      ],
+      "text": "$(italic)Хлюп/$"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Условие - Редстоун",
+  "icon": "pneumaticcraft:textures/progwidgets/condition_redstone_piece.png",
+  "category": "pneumaticcraft:widget_cond",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это виджет $(l:programming/conditions)условия/$.$(p)$(thing)\"Условие - Редстоун\"/$ проверяет (на расстоянии), соответствует ли сигнал редстоуна блоков в подключенной $(l:programming/area)области/$ заданному порогу."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/condition_redstone_piece.png"
+      ],
+      "text": "$(italic)Виджет \"Условие - Редстоун\"/$"
+    }
+  ]
+}

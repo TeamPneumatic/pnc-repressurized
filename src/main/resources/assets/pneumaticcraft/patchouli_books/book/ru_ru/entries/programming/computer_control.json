@@ -1,0 +1,20 @@
+{
+  "name": "Управление с ПК",
+  "icon": "pneumaticcraft:textures/progwidgets/computer_control_piece.png",
+  "category": "pneumaticcraft:widget_other",
+  "flag": "|mod:computercraft,mod:opencomputers",
+  "advancement": "pneumaticcraft:programmer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Виджет $(thing)\"Управление с компьютера\"/$ позволяет управлять $(l:tools/drone)дронами/$ (и $(l:programming/programmable_controller)программируемыми контроллерами/$) с компьютеров $(thing)ComputerCraft/$ или $(thing)OpenComputers/$. Как это делать, написано в статье $(l:machines/drone_interface)\"Интерфейс дрона\"/$."
+    },
+    {
+      "type": "image",
+      "images": [
+        "pneumaticcraft:textures/progwidgets/computer_control_piece.png"
+      ],
+      "text": "$(italic)Где мой разум?/$"
+    }
+  ]
+}
