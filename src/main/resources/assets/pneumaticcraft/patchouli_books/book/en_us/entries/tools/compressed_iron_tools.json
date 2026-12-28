@@ -1,0 +1,37 @@
+{
+  "name": "Compressed Iron Tools",
+  "icon": "pneumaticcraft:compressed_iron_pickaxe",
+  "category": "pneumaticcraft:tools",
+  "advancement": "pneumaticcraft:root",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Compressed Iron tools are a small but easily accessible upgrade over basic vanilla Iron tools, worth making in the early game. They have more durability, mine a little faster, and do a little more damage in combat, with the same enchantability as Iron tools."
+    },
+    {
+      "type": "crafting",
+      "recipe": "pneumaticcraft:compressed_iron_pickaxe",
+      "text": "Crafting a Compressed Iron Pickaxe"
+    },
+    {
+      "type": "crafting",
+      "text": "Crafting a Compressed Iron Axe",
+      "recipe": "pneumaticcraft:compressed_iron_axe"
+    },
+    {
+      "type": "crafting",
+      "text": "Crafting a Compressed Iron Sword",
+      "recipe": "pneumaticcraft:compressed_iron_sword"
+    },
+    {
+      "type": "crafting",
+      "text": "Crafting a Compressed Iron Shovel",
+      "recipe": "pneumaticcraft:compressed_iron_shovel"
+    },
+    {
+      "type": "crafting",
+      "text": "Crafting a Compressed Iron Hoe",
+      "recipe": "pneumaticcraft:compressed_iron_hoe"
+    }
+  ]
+}
