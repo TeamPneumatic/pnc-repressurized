@@ -1,0 +1,31 @@
+{
+  "name": "Модуль: Давление",
+  "icon": "pneumaticcraft:pressure_gauge_module",
+  "category": "pneumaticcraft:tubes",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Этот модуль показывает $(l:base_concepts/pressure)давление/$ в трубе, на которой стоит. Еще он выдает (в одну сторону) $(#f00)сигнал редстоуна/$, сила которого равна:$(p)$(formula)  сила = 2 x давление/$$(p)Например, при давлении 3.5 бар уровень сигнала равен 7."
+    },
+    {
+      "title": "Карта расширения",
+      "type": "spotlight",
+      "item": "pneumaticcraft:module_expansion_card",
+      "text": "$(l:tubes/module_expansion_card)Карта расширения модуля/$ открывает у датчика давления интерфейс (ПКМ), где можно гораздо точнее настроить $(#f00)сигнал редстоуна/$. По умолчанию там задают порог: ниже него сигнала нет, выше - сигнал полный (или наоборот). Флажок $(bold)\"Продвинутая конфигурация\"/$ открывает еще больше настроек (см. дальше)."
+    },
+    {
+      "type": "image",
+      "images": [
+          "pneumaticcraft:textures/patchouli/pressure_gauge_gui.png"
+      ],
+      "text": "$(italic)<10 бар: сигнал 0, >20 бар: сигнал 15, 10-20 бар: по шкале (например, 12 бар: сигнал 3)/$",
+      "anchor": "img"
+    },
+    {
+      "type": "crafting",
+      "text": "Создание модуля датчика давления",
+      "recipe": "pneumaticcraft:pressure_gauge_module"
+    }
+  ]
+}

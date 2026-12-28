@@ -1,0 +1,17 @@
+{
+  "name": "Развязка труб",
+  "icon": "pneumaticcraft:tube_junction",
+  "category": "pneumaticcraft:tubes",
+  "advancement": "pneumaticcraft:pressure_tube",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Развязка труб/$ - очень простое устройство: две $(l:tubes/pressure_tubes)напорные трубы/$ (любого $(l:base_concepts/pressure_tiers)уровня/$) пересекаются в нем, не смешивая воздух."
+    },
+    {
+      "type": "crafting",
+      "text": "Создание развязки труб",
+      "recipe": "pneumaticcraft:tube_junction"
+    }
+  ]
+}
