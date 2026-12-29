@@ -38,7 +38,7 @@ public class ConfigHelper {
     static final Lazy<Item> PLASTIC_ITEM = Lazy.of(ConfigHelper::computePlasticItem);
 
     private static Item computePlasticItem() {
-        String idStr = ConfigHolder.common.recipes.plasticSolidifcationItem.get();
+        String idStr = ConfigHolder.common.recipes.plasticSolidificationItem.get();
         try {
             Identifier itemId = Identifier.parse(idStr);
             return BuiltInRegistries.ITEM.getOptional(itemId).orElseThrow();
