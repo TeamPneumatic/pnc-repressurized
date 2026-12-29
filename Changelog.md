@@ -6,6 +6,22 @@ Changes are in reverse chronological order; newest changes at the top.
 
 # Minecraft 26.1.2
 
+## [26.1.2.2]
+
+### Added
+* Added ability to set which item drops from in-world plastic solidification
+  * This can be altered via the `plastic_solidification_item` setting in common config
+* Added Patchouli manual page for the new Compressed Iron tools
+
+### Changed
+* Removed the `pneumaticcraft:copper_nugget` item
+  * There's now a vanilla version of this item
+* Brought ru_ru translation up-to-date, and added a ru_ru translation of the Patchouli manual
+  * Also fixed a few typos & broken links in the en_us version of the manual
+  * Thanks @Rainy1127
+* Updated pt_br translation
+  * Thanks @Rakjsu
+
 ## [26.1.2.1]
 
 ### Added
