@@ -19,6 +19,7 @@ package me.desht.pneumaticcraft.common.thirdparty.jei;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Either;
+import me.desht.pneumaticcraft.common.config.ConfigHelper;
 import me.desht.pneumaticcraft.common.registry.ModFluids;
 import me.desht.pneumaticcraft.common.registry.ModItems;
 import me.desht.pneumaticcraft.lib.Textures;
@@ -41,7 +42,7 @@ public class JEIPlasticSolidifyingCategory extends AbstractPNCCategory<JEIPlasti
         super(RecipeTypes.PLASTIC_SOLIDIFYING,
                 xlate("pneumaticcraft.gui.jei.title.plasticSolidifying"),
                 guiHelper().createDrawable(Textures.GUI_JEI_MISC_RECIPES, 0, 0, 82, 18),
-                guiHelper().createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModItems.PLASTIC.get()))
+                guiHelper().createDrawableIngredient(VanillaTypes.ITEM_STACK, ConfigHelper.getPlasticSolidificationItem().getDefaultInstance())
         );
     }
 
@@ -63,14 +64,15 @@ public class JEIPlasticSolidifyingCategory extends AbstractPNCCategory<JEIPlasti
     }
 
     public static List<PlasticSolidifyingRecipe> getAllRecipes() {
+        ItemStack plasticStack = ConfigHelper.getPlasticSolidificationItem().getDefaultInstance();
         return ImmutableList.of(
                 new PlasticSolidifyingRecipe(
                         Either.right(FluidIngredient.of(ModFluids.PLASTIC.get())),
-                        new ItemStack(ModItems.PLASTIC.get())
+                        plasticStack
                 ),
                 new PlasticSolidifyingRecipe(
                         Either.left(Ingredient.of(ModItems.PLASTIC_BUCKET.get())),
-                        new ItemStack(ModItems.PLASTIC.get())
+                        plasticStack
                 )
         );
     }

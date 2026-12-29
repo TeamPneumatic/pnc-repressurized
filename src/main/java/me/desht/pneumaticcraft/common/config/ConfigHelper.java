@@ -19,6 +19,12 @@ package me.desht.pneumaticcraft.common.config;
 
 import me.desht.pneumaticcraft.api.drone.IProgWidget;
 import me.desht.pneumaticcraft.client.pneumatic_armor.ComponentInit;
+import me.desht.pneumaticcraft.common.registry.ModItems;
+import me.desht.pneumaticcraft.lib.Log;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.common.util.Lazy;
 
 public class ConfigHelper {
     public static ClientConfig client() {
@@ -27,6 +33,19 @@ public class ConfigHelper {
 
     public static CommonConfig common() {
         return ConfigHolder.common;
+    }
+
+    static final Lazy<Item> PLASTIC_ITEM = Lazy.of(ConfigHelper::computePlasticItem);
+
+    private static Item computePlasticItem() {
+        String idStr = ConfigHolder.common.recipes.plasticSolidifcationItem.get();
+        try {
+            Identifier itemId = Identifier.parse(idStr);
+            return BuiltInRegistries.ITEM.getOptional(itemId).orElseThrow();
+        } catch (Exception e) {
+            Log.error("invalid or unknown item ID {}", idStr);
+            return ModItems.PLASTIC.get();
+        }
     }
 
     public static void setProgrammerDifficulty(IProgWidget.WidgetDifficulty difficulty) {
@@ -60,5 +79,9 @@ public class ConfigHelper {
     public static void setComponentInit(ComponentInit when) {
         ConfigHolder.client.armor.componentInitMessages.set(when);
         ConfigHolder.saveClient();
+    }
+
+    public static Item getPlasticSolidificationItem() {
+        return PLASTIC_ITEM.get();
     }
 }

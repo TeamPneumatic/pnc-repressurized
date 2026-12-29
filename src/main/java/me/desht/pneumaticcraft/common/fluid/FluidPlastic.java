@@ -26,6 +26,7 @@ import me.desht.pneumaticcraft.common.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -50,7 +51,8 @@ public abstract class FluidPlastic {
         @Override
         public void tick(ServerLevel worldIn, BlockPos pos, BlockState blockState, FluidState state) {
             if (ConfigHelper.common().recipes.inWorldPlasticSolidification.get()) {
-                ItemEntity item = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, new ItemStack(ModItems.PLASTIC.get()));
+                Item plastic = ConfigHelper.getPlasticSolidificationItem();
+                ItemEntity item = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, new ItemStack(plastic));
                 worldIn.addFreshEntity(item);
                 worldIn.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             }

@@ -68,6 +68,7 @@ public class ConfigHolder {
         AerialInterfaceBlockEntity.clearDimensionBlacklist();
         PressureDisenchantingRecipe.clearCachedBlacklist();
         AerialInterfaceBlockEntity.onConfigRefresh();
+        ConfigHelper.PLASTIC_ITEM.invalidate();
     }
 
     static void saveClient() {

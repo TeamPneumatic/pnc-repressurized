@@ -1089,6 +1089,7 @@
    "pneumaticcraft.config.common.minigun_properties.weighted_ammo_damage_multiplier" : "Weighted Ammo damage multiplier",
    "pneumaticcraft.config.common.minigun_properties.weighted_ammo_range_multiplier" : "Weighted Ammo range multiplier",
    "pneumaticcraft.config.common.recipes.in_world_plastic_solidification" : "In-world plastic solidification?",
+   "pneumaticcraft.config.common.recipes.plastic_solidification_item" : "Plastic Solidification Item",
    "pneumaticcraft.config.common.recipes.in_world_yeast_crafting" : "In-world Yeast crafting?",
    "pneumaticcraft.config.common.villagers.mechanic_house_weight" : "Mechanic Villager house weight",
    "pneumaticcraft.config.common.villagers.mechanic_trades" : "Mechanic trades",

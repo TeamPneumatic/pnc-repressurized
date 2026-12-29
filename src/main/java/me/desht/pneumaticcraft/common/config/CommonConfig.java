@@ -138,6 +138,7 @@ public class CommonConfig {
     }
     public static class Recipes {
         public ModConfigSpec.BooleanValue inWorldPlasticSolidification;
+        public ModConfigSpec.ConfigValue<String> plasticSolidifcationItem;
         public ModConfigSpec.BooleanValue inWorldYeastCrafting;
     }
     public static class Amadron {
@@ -615,6 +616,10 @@ public class CommonConfig {
                 .comment("Does Molten Plastic solidify to Plastic Sheets when poured into the world? If set to false, then Heat Frame cooling is the only other way to make Plastic Sheets (by default).")
                 .translation("pneumaticcraft.config.common.recipes.in_world_plastic_solidification")
                 .define("in_world_plastic_solidification", true);
+        recipes.plasticSolidifcationItem = builder
+                .comment("If 'in_world_plastic_solidification' is true, defines the item ID for the item that is created when plastic solidifies in-world")
+                .translation("pneumaticcraft.config.common.recipes.plastic_solidification_item")
+                .define("plastic_solidification_item", "pneumaticcraft:plastic");
         recipes.inWorldYeastCrafting = builder
                 .comment("Is in-world Yeast crafting allowed (making more Yeast Culture by pouring Water next to a Yeast Culture block with Sugar in it)? If set to false, then the default TPP Mushroom & Water -> Yeast Culture recipe is the only way to get Yeast Culture.")
                 .translation("pneumaticcraft.config.common.recipes.in_world_yeast_crafting")
