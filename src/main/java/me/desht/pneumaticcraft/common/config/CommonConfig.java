@@ -19,6 +19,7 @@ package me.desht.pneumaticcraft.common.config;
 
 import com.google.common.collect.Lists;
 import me.desht.pneumaticcraft.common.util.WildcardedRLMatcher;
+import me.desht.pneumaticcraft.lib.ModIds;
 import me.desht.pneumaticcraft.lib.PneumaticValues;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -94,6 +95,7 @@ public class CommonConfig {
         public ModConfigSpec.DoubleValue coldSweatMaxBlockEffect;
         public ModConfigSpec.DoubleValue coldSweatAirConEfficiency;
         public ModConfigSpec.BooleanValue curiosAerialInterfaceAccess;
+        public ModConfigSpec.ConfigValue<String> docsMod;
     }
     public static class Advanced {
         public ModConfigSpec.BooleanValue disableKeroseneLampFakeAirBlock;
@@ -605,6 +607,10 @@ public class CommonConfig {
                 .comment("If true, Aerial Interfaces can access a player's curios slots")
                 .translation("pneumaticcraft.config.common.integration.curios_aerial_interface_access")
                 .define("curios_aerial_interface_access", true);
+        integration.docsMod = builder
+                .comment("The mod to use for showing widget docs when presing 'I' in the Progammer GUI. Supported mods are 'guideme' and 'patchouli'.")
+                .translation("pneumaticcraft.config.common.integration.docs_mod")
+                .define("docs_mod", ModIds.GUIDEME);
 //        integration.cofhHoldingMultiplier = builder
 //                .comment("Volume boost multiplier for pressurizable items with the CoFH Holding enchantment; air volume is multiplied by (1 + level_of_holding_enchantment) x this value. Set to 0 to disallow pressurizable items being enchanted with the Holding enchantment at all.")
 //                .translation("pneumaticcraft.config.common.integration.cofh_holding_multiplier")

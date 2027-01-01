@@ -1,0 +1,19 @@
+{
+  "item_settings": {
+    "display_name": {
+      "type": "translatable",
+      "translate": "pneumaticcraft.guideme.book.name"
+    },
+    "model": "pneumaticcraft:item/manual_guideme"
+  },
+  "custom_colors": {
+    "pneumaticcraft:title": {
+      "dark_mode": "#80A0FF",
+      "light_mode": "#2060A0"
+    },
+    "pneumaticcraft:entity_filter": {
+      "dark_mode": "#E08080",
+      "light_mode": "#602020"
+    }
+  }
+}

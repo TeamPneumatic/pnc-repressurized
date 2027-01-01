@@ -18,12 +18,16 @@
 package me.desht.pneumaticcraft.common.thirdparty;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 
+import static me.desht.pneumaticcraft.api.PneumaticRegistry.RL;
 import static me.desht.pneumaticcraft.common.util.PneumaticCraftUtils.xlate;
 
 public interface IDocsProvider {
+    Identifier PNC_BOOK = RL("book");
+
     default void showWidgetDocs(String path) {
         showDocsPage("programming/" + path);
     }

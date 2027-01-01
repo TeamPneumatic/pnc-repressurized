@@ -6,6 +6,7 @@ import me.desht.pneumaticcraft.common.capabilities.AirHandlerItemStack;
 import me.desht.pneumaticcraft.common.item.*;
 import me.desht.pneumaticcraft.common.item.minigun.AbstractGunAmmoItem;
 import me.desht.pneumaticcraft.common.semiblock.SemiblockItem;
+import me.desht.pneumaticcraft.common.thirdparty.guideme.GuideMEAccess;
 import me.desht.pneumaticcraft.common.thirdparty.patchouli.PatchouliBookCrafting;
 import me.desht.pneumaticcraft.lib.ModIds;
 import net.minecraft.core.registries.Registries;
@@ -45,6 +46,9 @@ public class ModCreativeModeTab {
                 .collect(Collectors.toCollection(ArrayList::new));
         if (ModList.get().isLoaded(ModIds.PATCHOULI)) {
             items.add(PatchouliBookCrafting.makeGuideBook());
+        }
+        if (ModList.get().isLoaded(ModIds.GUIDEME)) {
+            items.add(GuideMEAccess.makeGuideBook());
         }
         output.acceptAll(items);
     }

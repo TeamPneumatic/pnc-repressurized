@@ -129,8 +129,9 @@ public class ModModelProvider extends ModelProvider {
             }
         }
 
-        // the patchouli manual: not a pneumaticcraft item, but needs a client item file generated for it
+        // the patchouli & GuideME manuals: not pneumaticcraft items, but need a client item file generated for them
         output.register(RL("manual"), new ClientItem(ItemModelUtils.plainModel(RL("item/manual")), ClientItem.Properties.DEFAULT));
+        output.register(RL("manual_guideme"), new ClientItem(ItemModelUtils.plainModel(RL("item/manual_guideme")), ClientItem.Properties.DEFAULT));
     }
 
     private void fluidTank(ItemModelOutput output, ItemLike item, String modelName) {

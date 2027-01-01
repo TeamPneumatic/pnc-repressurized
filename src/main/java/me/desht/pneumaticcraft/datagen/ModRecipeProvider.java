@@ -18,6 +18,7 @@ import me.desht.pneumaticcraft.common.recipes.special.GunAmmoPotionCrafting;
 import me.desht.pneumaticcraft.common.registry.ModBlocks;
 import me.desht.pneumaticcraft.common.registry.ModFluids;
 import me.desht.pneumaticcraft.common.registry.ModItems;
+import me.desht.pneumaticcraft.common.thirdparty.guideme.GuideMEAccess;
 import me.desht.pneumaticcraft.common.thirdparty.patchouli.PatchouliBookCrafting;
 import me.desht.pneumaticcraft.common.upgrades.ModUpgrades;
 import me.desht.pneumaticcraft.common.util.PneumaticCraftUtils;
@@ -1371,9 +1372,23 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // specials
         if (ModList.get().isLoaded(ModIds.PATCHOULI)) {
-            shapeless(PatchouliBookCrafting.makeGuideBookTemplate(), ModItems.COMPRESSED_IRON_INGOT.get(), Items.BOOK)
-                    .save(consumer.withConditions(new ModLoadedCondition(ModIds.PATCHOULI)));
+            shaped(RecipeCategory.MISC, PatchouliBookCrafting.makeGuideBookTemplate())
+                    .pattern("BI")
+                    .define('B', Items.BOOK)
+                    .define('I', PneumaticCraftTags.Items.INGOTS_COMPRESSED_IRON)
+                    .unlockedBy("has_" + safeName(ModItems.COMPRESSED_IRON_INGOT.asItem()), has(ModItems.COMPRESSED_IRON_INGOT.asItem()))
+                    .save(consumer.withConditions(new ModLoadedCondition(ModIds.GUIDEME)));
         }
+        if (ModList.get().isLoaded(ModIds.GUIDEME)) {
+            shaped(RecipeCategory.MISC, GuideMEAccess.makeGuideBookTemplate())
+                    .pattern("B")
+                    .pattern("I")
+                    .define('B', Items.BOOK)
+                    .define('I', PneumaticCraftTags.Items.INGOTS_COMPRESSED_IRON)
+                    .unlockedBy("has_" + safeName(ModItems.COMPRESSED_IRON_INGOT.asItem()), has(ModItems.COMPRESSED_IRON_INGOT.asItem()))
+                    .save(consumer.withConditions(new ModLoadedCondition(ModIds.GUIDEME)));
+        }
+
         SpecialRecipeBuilder.special(() -> new DroneColorCrafting(CraftingBookCategory.MISC))
                 .save(consumer, recipeId("drone_color"));
         SpecialRecipeBuilder.special(() -> new DroneUpgradeCrafting(CraftingBookCategory.MISC))
@@ -1747,7 +1762,6 @@ public class ModRecipeProvider extends RecipeProvider {
     private <T extends ItemLike> ShapelessRecipeBuilder shapeless(T result, T required, Object... ingredients) {
         return shapeless(result, 1, required, ingredients);
     }
-
 
     private ShapelessRecipeBuilder shapeless(ItemStackTemplate result, ItemLike required, Object... ingredients) {
         return shapelessStack(result, required, ingredients);
